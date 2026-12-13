@@ -1,0 +1,14 @@
+{
+    "name": "GTA.Police",
+    "rootNamespace": "GTA.Police",
+    "references": ["GTA.Core"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

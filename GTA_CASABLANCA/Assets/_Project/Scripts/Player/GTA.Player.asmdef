@@ -1,0 +1,14 @@
+{
+    "name": "GTA.Player",
+    "rootNamespace": "GTA.Player",
+    "references": ["GTA.Core","GTA.Interaction","Unity.InputSystem","Unity.Cinemachine"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

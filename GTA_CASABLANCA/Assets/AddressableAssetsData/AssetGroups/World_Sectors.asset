@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: World_Sectors
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: World_Sectors
+  m_GUID: 87ceeb961cb728a479add492d8c7e4db
+  m_SerializeEntries:
+  - m_GUID: 4a989a0c193016142b9e757b6e8ee3f5
+    m_Address: Sector_X2_Y5
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7741ae6f50ee118459a3e0773d61217b
+    m_Address: Sector_X3_Y4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 9c2bba7c54713bb4596ef327ba7e1e7d
+    m_Address: Sector_X2_Y6
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c02a0829690ab6e478f5f8aaf05e214f
+    m_Address: Sector_X4_Y4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e7564b699aff9874898668cfe0113501
+    m_Address: Sector_X3_Y3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f393d34901a781547beb42439fd11359
+    m_Address: Sector_X4_Y3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 55bbc708f7fab0443ba95141e17ec868, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 82118b1728fffb344af18672d92e850d, type: 2}
+    - {fileID: 11400000, guid: ccbaf6712cbbb3246a8ce25c75b0941d, type: 2}
+    m_SchemaDisplayOrder:
+    - World_Sectors_BundledAssetGroupSchema
+    - World_Sectors_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

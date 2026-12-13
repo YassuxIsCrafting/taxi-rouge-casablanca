@@ -1,0 +1,664 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ff179f489628fc458ec676d338e6bbd, type: 3}
+  m_Name: Casablanca_World
+  m_EditorClassIdentifier: GTA.World::GTA.World.WorldSectorGrid
+  cityName: Casablanca
+  geoReference:
+    originLatitude: 33.5624
+    originLongitude: -7.59114
+  sectorSize: 2000
+  areaMin: {x: -8000, y: -8000}
+  columns: 8
+  rows: 8
+  attribution: "Map data \xA9 OpenStreetMap contributors (ODbL 1.0). Elevation: Copernicus DEM GLO-30."
+  sectors:
+  - col: 0
+    row: 0
+    boundsMin: {x: -8000, y: -8000}
+    boundsMax: {x: -6000, y: -6000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 37
+    roads: 250
+    trees: 16
+  - col: 1
+    row: 0
+    boundsMin: {x: -6000, y: -8000}
+    boundsMax: {x: -4000, y: -6000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 117
+    roads: 378
+    trees: 0
+  - col: 2
+    row: 0
+    boundsMin: {x: -4000, y: -8000}
+    boundsMax: {x: -2000, y: -6000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 68
+    roads: 290
+    trees: 538
+  - col: 3
+    row: 0
+    boundsMin: {x: -2000, y: -8000}
+    boundsMax: {x: 0, y: -6000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 182
+    roads: 231
+    trees: 0
+  - col: 4
+    row: 0
+    boundsMin: {x: 0, y: -8000}
+    boundsMax: {x: 2000, y: -6000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 58
+    roads: 54
+    trees: 0
+  - col: 5
+    row: 0
+    boundsMin: {x: 2000, y: -8000}
+    boundsMax: {x: 4000, y: -6000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 0
+    roads: 71
+    trees: 66
+  - col: 6
+    row: 0
+    boundsMin: {x: 4000, y: -8000}
+    boundsMax: {x: 6000, y: -6000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 12
+    roads: 190
+    trees: 0
+  - col: 7
+    row: 0
+    boundsMin: {x: 6000, y: -8000}
+    boundsMax: {x: 8000, y: -6000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 0
+    roads: 46
+    trees: 0
+  - col: 0
+    row: 1
+    boundsMin: {x: -8000, y: -6000}
+    boundsMax: {x: -6000, y: -4000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 230
+    roads: 423
+    trees: 0
+  - col: 1
+    row: 1
+    boundsMin: {x: -6000, y: -6000}
+    boundsMax: {x: -4000, y: -4000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 243
+    roads: 688
+    trees: 0
+  - col: 2
+    row: 1
+    boundsMin: {x: -4000, y: -6000}
+    boundsMax: {x: -2000, y: -4000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 279
+    roads: 396
+    trees: 35
+  - col: 3
+    row: 1
+    boundsMin: {x: -2000, y: -6000}
+    boundsMax: {x: 0, y: -4000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 75
+    roads: 181
+    trees: 0
+  - col: 4
+    row: 1
+    boundsMin: {x: 0, y: -6000}
+    boundsMax: {x: 2000, y: -4000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 43
+    roads: 148
+    trees: 54
+  - col: 5
+    row: 1
+    boundsMin: {x: 2000, y: -6000}
+    boundsMax: {x: 4000, y: -4000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 21
+    roads: 146
+    trees: 0
+  - col: 6
+    row: 1
+    boundsMin: {x: 4000, y: -6000}
+    boundsMax: {x: 6000, y: -4000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 7
+    roads: 103
+    trees: 0
+  - col: 7
+    row: 1
+    boundsMin: {x: 6000, y: -6000}
+    boundsMax: {x: 8000, y: -4000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 5
+    roads: 272
+    trees: 0
+  - col: 0
+    row: 2
+    boundsMin: {x: -8000, y: -4000}
+    boundsMax: {x: -6000, y: -2000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 587
+    roads: 836
+    trees: 1
+  - col: 1
+    row: 2
+    boundsMin: {x: -6000, y: -4000}
+    boundsMax: {x: -4000, y: -2000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 1148
+    roads: 823
+    trees: 0
+  - col: 2
+    row: 2
+    boundsMin: {x: -4000, y: -4000}
+    boundsMax: {x: -2000, y: -2000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 1232
+    roads: 521
+    trees: 0
+  - col: 3
+    row: 2
+    boundsMin: {x: -2000, y: -4000}
+    boundsMax: {x: 0, y: -2000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 624
+    roads: 884
+    trees: 0
+  - col: 4
+    row: 2
+    boundsMin: {x: 0, y: -4000}
+    boundsMax: {x: 2000, y: -2000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 1085
+    roads: 1203
+    trees: 0
+  - col: 5
+    row: 2
+    boundsMin: {x: 2000, y: -4000}
+    boundsMax: {x: 4000, y: -2000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 405
+    roads: 574
+    trees: 0
+  - col: 6
+    row: 2
+    boundsMin: {x: 4000, y: -4000}
+    boundsMax: {x: 6000, y: -2000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 29
+    roads: 399
+    trees: 0
+  - col: 7
+    row: 2
+    boundsMin: {x: 6000, y: -4000}
+    boundsMax: {x: 8000, y: -2000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 14
+    roads: 234
+    trees: 0
+  - col: 0
+    row: 3
+    boundsMin: {x: -8000, y: -2000}
+    boundsMax: {x: -6000, y: 0}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 537
+    roads: 929
+    trees: 0
+  - col: 1
+    row: 3
+    boundsMin: {x: -6000, y: -2000}
+    boundsMax: {x: -4000, y: 0}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 1547
+    roads: 721
+    trees: 372
+  - col: 2
+    row: 3
+    boundsMin: {x: -4000, y: -2000}
+    boundsMax: {x: -2000, y: 0}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 2595
+    roads: 592
+    trees: 0
+  - col: 3
+    row: 3
+    boundsMin: {x: -2000, y: -2000}
+    boundsMax: {x: 0, y: 0}
+    imported: 1
+    sceneAddress: Sector_X3_Y3
+    scenePath: Assets/_Project/Scenes/Sectors/Sector_X3_Y3.unity
+    buildings: 1544
+    roads: 1224
+    trees: 0
+  - col: 4
+    row: 3
+    boundsMin: {x: 0, y: -2000}
+    boundsMax: {x: 2000, y: 0}
+    imported: 1
+    sceneAddress: Sector_X4_Y3
+    scenePath: Assets/_Project/Scenes/Sectors/Sector_X4_Y3.unity
+    buildings: 631
+    roads: 1386
+    trees: 0
+  - col: 5
+    row: 3
+    boundsMin: {x: 2000, y: -2000}
+    boundsMax: {x: 4000, y: 0}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 1613
+    roads: 1029
+    trees: 0
+  - col: 6
+    row: 3
+    boundsMin: {x: 4000, y: -2000}
+    boundsMax: {x: 6000, y: 0}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 310
+    roads: 794
+    trees: 0
+  - col: 7
+    row: 3
+    boundsMin: {x: 6000, y: -2000}
+    boundsMax: {x: 8000, y: 0}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 14
+    roads: 320
+    trees: 0
+  - col: 0
+    row: 4
+    boundsMin: {x: -8000, y: 0}
+    boundsMax: {x: -6000, y: 2000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 2062
+    roads: 1429
+    trees: 2
+  - col: 1
+    row: 4
+    boundsMin: {x: -6000, y: 0}
+    boundsMax: {x: -4000, y: 2000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 2482
+    roads: 1668
+    trees: 155
+  - col: 2
+    row: 4
+    boundsMin: {x: -4000, y: 0}
+    boundsMax: {x: -2000, y: 2000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 2796
+    roads: 933
+    trees: 127
+  - col: 3
+    row: 4
+    boundsMin: {x: -2000, y: 0}
+    boundsMax: {x: 0, y: 2000}
+    imported: 1
+    sceneAddress: Sector_X3_Y4
+    scenePath: Assets/_Project/Scenes/Sectors/Sector_X3_Y4.unity
+    buildings: 955
+    roads: 1591
+    trees: 0
+  - col: 4
+    row: 4
+    boundsMin: {x: 0, y: 0}
+    boundsMax: {x: 2000, y: 2000}
+    imported: 1
+    sceneAddress: Sector_X4_Y4
+    scenePath: Assets/_Project/Scenes/Sectors/Sector_X4_Y4.unity
+    buildings: 498
+    roads: 936
+    trees: 0
+  - col: 5
+    row: 4
+    boundsMin: {x: 2000, y: 0}
+    boundsMax: {x: 4000, y: 2000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 890
+    roads: 1240
+    trees: 30
+  - col: 6
+    row: 4
+    boundsMin: {x: 4000, y: 0}
+    boundsMax: {x: 6000, y: 2000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 1491
+    roads: 1220
+    trees: 19
+  - col: 7
+    row: 4
+    boundsMin: {x: 6000, y: 0}
+    boundsMax: {x: 8000, y: 2000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 1212
+    roads: 582
+    trees: 0
+  - col: 0
+    row: 5
+    boundsMin: {x: -8000, y: 2000}
+    boundsMax: {x: -6000, y: 4000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 1682
+    roads: 828
+    trees: 24
+  - col: 1
+    row: 5
+    boundsMin: {x: -6000, y: 2000}
+    boundsMax: {x: -4000, y: 4000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 3258
+    roads: 2828
+    trees: 1064
+  - col: 2
+    row: 5
+    boundsMin: {x: -4000, y: 2000}
+    boundsMax: {x: -2000, y: 4000}
+    imported: 1
+    sceneAddress: Sector_X2_Y5
+    scenePath: Assets/_Project/Scenes/Sectors/Sector_X2_Y5.unity
+    buildings: 1862
+    roads: 1393
+    trees: 334
+  - col: 3
+    row: 5
+    boundsMin: {x: -2000, y: 2000}
+    boundsMax: {x: 0, y: 4000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 1059
+    roads: 1003
+    trees: 28
+  - col: 4
+    row: 5
+    boundsMin: {x: 0, y: 2000}
+    boundsMax: {x: 2000, y: 4000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 476
+    roads: 653
+    trees: 0
+  - col: 5
+    row: 5
+    boundsMin: {x: 2000, y: 2000}
+    boundsMax: {x: 4000, y: 4000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 704
+    roads: 834
+    trees: 2
+  - col: 6
+    row: 5
+    boundsMin: {x: 4000, y: 2000}
+    boundsMax: {x: 6000, y: 4000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 993
+    roads: 713
+    trees: 0
+  - col: 7
+    row: 5
+    boundsMin: {x: 6000, y: 2000}
+    boundsMax: {x: 8000, y: 4000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 710
+    roads: 609
+    trees: 0
+  - col: 0
+    row: 6
+    boundsMin: {x: -8000, y: 4000}
+    boundsMax: {x: -6000, y: 6000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 232
+    roads: 245
+    trees: 0
+  - col: 1
+    row: 6
+    boundsMin: {x: -6000, y: 4000}
+    boundsMax: {x: -4000, y: 6000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 988
+    roads: 634
+    trees: 12
+  - col: 2
+    row: 6
+    boundsMin: {x: -4000, y: 4000}
+    boundsMax: {x: -2000, y: 6000}
+    imported: 1
+    sceneAddress: Sector_X2_Y6
+    scenePath: Assets/_Project/Scenes/Sectors/Sector_X2_Y6.unity
+    buildings: 429
+    roads: 645
+    trees: 38
+  - col: 3
+    row: 6
+    boundsMin: {x: -2000, y: 4000}
+    boundsMax: {x: 0, y: 6000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 78
+    roads: 205
+    trees: 0
+  - col: 4
+    row: 6
+    boundsMin: {x: 0, y: 4000}
+    boundsMax: {x: 2000, y: 6000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 112
+    roads: 254
+    trees: 0
+  - col: 5
+    row: 6
+    boundsMin: {x: 2000, y: 4000}
+    boundsMax: {x: 4000, y: 6000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 289
+    roads: 328
+    trees: 0
+  - col: 6
+    row: 6
+    boundsMin: {x: 4000, y: 4000}
+    boundsMax: {x: 6000, y: 6000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 473
+    roads: 759
+    trees: 1
+  - col: 7
+    row: 6
+    boundsMin: {x: 6000, y: 4000}
+    boundsMax: {x: 8000, y: 6000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 427
+    roads: 914
+    trees: 159
+  - col: 0
+    row: 7
+    boundsMin: {x: -8000, y: 6000}
+    boundsMax: {x: -6000, y: 8000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 0
+    roads: 0
+    trees: 0
+  - col: 1
+    row: 7
+    boundsMin: {x: -6000, y: 6000}
+    boundsMax: {x: -4000, y: 8000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 0
+    roads: 0
+    trees: 0
+  - col: 2
+    row: 7
+    boundsMin: {x: -4000, y: 6000}
+    boundsMax: {x: -2000, y: 8000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 0
+    roads: 0
+    trees: 0
+  - col: 3
+    row: 7
+    boundsMin: {x: -2000, y: 6000}
+    boundsMax: {x: 0, y: 8000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 0
+    roads: 4
+    trees: 0
+  - col: 4
+    row: 7
+    boundsMin: {x: 0, y: 6000}
+    boundsMax: {x: 2000, y: 8000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 0
+    roads: 0
+    trees: 0
+  - col: 5
+    row: 7
+    boundsMin: {x: 2000, y: 6000}
+    boundsMax: {x: 4000, y: 8000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 9
+    roads: 16
+    trees: 0
+  - col: 6
+    row: 7
+    boundsMin: {x: 4000, y: 6000}
+    boundsMax: {x: 6000, y: 8000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 290
+    roads: 161
+    trees: 0
+  - col: 7
+    row: 7
+    boundsMin: {x: 6000, y: 6000}
+    boundsMax: {x: 8000, y: 8000}
+    imported: 0
+    sceneAddress: 
+    scenePath: 
+    buildings: 408
+    roads: 215
+    trees: 4

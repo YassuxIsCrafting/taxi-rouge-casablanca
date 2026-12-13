@@ -1,0 +1,14 @@
+{
+    "name": "GTA.UI",
+    "rootNamespace": "GTA.UI",
+    "references": ["GTA.Core","GTA.SaveSystem","Unity.InputSystem"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

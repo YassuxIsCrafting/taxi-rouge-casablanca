@@ -1,0 +1,1 @@
+{"sector":{"col":0,"row":2},"coordinates":"local CRS metres (x east, y north, z up), same origin as the meshes; z_up before glTF axis change","trees":[{"x":-6311.29,"y":-2439.53,"z":67.44,"height":10.7,"species":"conifer","shade":0.58,"source":"osm","osm_id":11368345781}]}

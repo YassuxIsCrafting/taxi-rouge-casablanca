@@ -1,0 +1,56 @@
+# Sources et licences des assets
+
+Tout asset externe ajouté au projet **doit** être listé ici avec sa source, sa licence et ses obligations.
+
+## 1. Carte de Casablanca (fournie par le propriétaire du projet)
+
+| | |
+|---|---|
+| Dossier | `Gen-map_export/` (originaux non modifiés) ; copies importées : `GTA_CASABLANCA/Assets/_Project/Art/Environment/Casablanca_Map/Tiles/` |
+| Générateur | gen-map, version « run33 · 82b9819 », preset A — https://github.com/charliesome/gen-map |
+| Contenu | 64 tuiles GLB (glTF 2.0 binaire, textures PNG intégrées), `features.json` par tuile, instances d'arbres, heightmaps 16 bits, `scene_manifest.json` |
+| Emprise | 16 × 16 km centrés sur 33.5624 N, 7.59114 W ; secteurs de 2 km ; projection Transverse Mercator locale |
+| Date des données OSM | 2026-12-13 (Overpass API) |
+
+### Données OpenStreetMap — ODbL 1.0
+- Attribution obligatoire : **« © contributeurs OpenStreetMap »**, licence ODbL 1.0
+  (https://www.openstreetmap.org/copyright · https://opendatacommons.org/licenses/odbl/1-0/).
+- Les modèles 3D générés sont des *Produced Works* : publiables (dans le jeu) avec l'attribution ci-dessus.
+  L'attribution figure dans le menu principal et dans `WorldSectorGrid.attribution` (écran de crédits à venir).
+- `features.json`, les *extras* glTF et les identifiants/tags OSM sont du **contenu de base de données** : s'ils sont
+  partagés en tant que données (ex. dépôt public), ils restent sous ODbL (attribution + partage à l'identique).
+  Le dépôt GitHub est actuellement **privé**.
+
+### Élévation — Copernicus DEM GLO-30
+- « Contains modified Copernicus data (2021), Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space
+  GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. »
+- Le champ `asset.copyright` des GLB mentionne aussi « Terrain Tiles (AWS Open Data, Mapzen Joerd) » :
+  attribution correspondante : https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+- Usage : non destiné à la navigation, à l'arpentage ou à l'ingénierie (fourni « en l'état »).
+
+Texte complet d'origine : [`Gen-map_export/LICENSE_CREDITS.txt`](Gen-map_export/LICENSE_CREDITS.txt).
+
+## 2. Packages Unity (Unity Package Manager, registre officiel Unity)
+
+| Package | Version | Licence |
+|---|---|---|
+| Universal RP | 17.6.0 | Unity Companion License |
+| Input System | 1.20.1 | Unity Companion License |
+| Cinemachine | 3.1.8 | Unity Companion License |
+| AI Navigation | 2.0.17 | Unity Companion License |
+| Addressables | 5.0.0 | Unity Companion License |
+| Test Framework | 1.8.0 | Unity Companion License |
+| glTFast (`com.unity.cloud.gltfast`) | 6.22.0 | Apache 2.0 |
+| Pipeline (`com.unity.pipeline`, outillage CLI) | 1.1.0 | Unity Companion License |
+
+## 3. Assets créés pour le projet
+
+| Asset | Auteur | Licence |
+|---|---|---|
+| `Art/Materials/MapOverrides/OSM_Water.mat` | créé par script (`MapSectorImporter`) | propriété du projet |
+| Scènes, scripts, réglages | projet GTA CASABLANCA | propriété du projet |
+| Police `LegacyRuntime.ttf` (menu) | ressource intégrée à Unity | licence de l'éditeur Unity |
+
+## 4. Aucun autre asset externe
+
+Aucun modèle, texture, son ou animation tiers n'a été téléchargé à ce stade. Aucun asset d'un jeu existant n'est utilisé.

@@ -1,0 +1,14 @@
+{
+    "name": "GTA.Interaction",
+    "rootNamespace": "GTA.Interaction",
+    "references": ["GTA.Core"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

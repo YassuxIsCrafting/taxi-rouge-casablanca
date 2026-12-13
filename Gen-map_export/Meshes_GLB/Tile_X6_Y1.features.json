@@ -1,0 +1,950 @@
+{
+ "sector": {
+  "col": 6,
+  "row": 1
+ },
+ "features": [
+  {
+   "fid": 1,
+   "osm_id": 1587065532,
+   "type": "building",
+   "height": 8,
+   "z_min": 133.59134097900306,
+   "z_max": 143.59134097900306
+  },
+  {
+   "fid": 2,
+   "osm_id": 1587065533,
+   "type": "building",
+   "height": 8,
+   "z_min": 133.49104114910264,
+   "z_max": 143.49104114910264
+  },
+  {
+   "fid": 3,
+   "osm_id": 421817456,
+   "type": "building",
+   "height": 8,
+   "z_min": 147.06423378512108,
+   "z_max": 157.06423378512108
+  },
+  {
+   "fid": 4,
+   "osm_id": 421817522,
+   "type": "building",
+   "height": 8,
+   "z_min": 139.00114742114175,
+   "z_max": 149.00114742114175
+  },
+  {
+   "fid": 5,
+   "osm_id": 1587065528,
+   "type": "building",
+   "height": 8,
+   "z_min": 138.72332261004686,
+   "z_max": 148.72332261004686
+  },
+  {
+   "fid": 6,
+   "osm_id": 1587065529,
+   "type": "building",
+   "height": 7,
+   "z_min": 136.56594764218676,
+   "z_max": 145.56594764218676
+  },
+  {
+   "fid": 7,
+   "osm_id": 1587065530,
+   "type": "building",
+   "height": 8,
+   "z_min": 137.35913978952746,
+   "z_max": 147.35913978952746
+  },
+  {
+   "fid": 8,
+   "osm_id": 391848426,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 145.62735404671534,
+   "z_max": 147.8690616282027
+  },
+  {
+   "fid": 9,
+   "osm_id": 391848457,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 144.88893458102436,
+   "z_max": 146.67418662600932
+  },
+  {
+   "fid": 10,
+   "osm_id": 90217883,
+   "type": "road",
+   "highway": "tertiary",
+   "z_min": 118.25988794185244,
+   "z_max": 118.92476543122723
+  },
+  {
+   "fid": 11,
+   "osm_id": 90217886,
+   "type": "road",
+   "name": "طريق مديونة",
+   "highway": "trunk",
+   "z_min": 135.80974638520456,
+   "z_max": 144.7118893590476
+  },
+  {
+   "fid": 12,
+   "osm_id": 90217892,
+   "type": "road",
+   "name": "طريق مديونة",
+   "highway": "trunk",
+   "z_min": 135.42907993441574,
+   "z_max": 143.14859696003776
+  },
+  {
+   "fid": 13,
+   "osm_id": 421817433,
+   "type": "road",
+   "highway": "service",
+   "z_min": 135.46013854700246,
+   "z_max": 135.7909678140263
+  },
+  {
+   "fid": 14,
+   "osm_id": 726779096,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 114.5622770777983,
+   "z_max": 133.53549226187567
+  },
+  {
+   "fid": 15,
+   "osm_id": 1058460267,
+   "type": "road",
+   "highway": "track",
+   "z_min": 139.88144920981244,
+   "z_max": 144.15501190970627
+  },
+  {
+   "fid": 16,
+   "osm_id": 392187162,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 131.02339861003583,
+   "z_max": 133.23365900825917
+  },
+  {
+   "fid": 17,
+   "osm_id": 392187188,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 138.9153621279731,
+   "z_max": 141.32147142362896
+  },
+  {
+   "fid": 18,
+   "osm_id": 576036585,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 139.93088168853615,
+   "z_max": 146.2846905789937
+  },
+  {
+   "fid": 19,
+   "osm_id": 576084245,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 130.45672464216105,
+   "z_max": 136.0037254198568
+  },
+  {
+   "fid": 20,
+   "osm_id": 726173821,
+   "type": "road",
+   "highway": "service",
+   "z_min": 146.09169646945924,
+   "z_max": 146.30343865827612
+  },
+  {
+   "fid": 21,
+   "osm_id": 1363054686,
+   "type": "road",
+   "highway": "service",
+   "z_min": 147.24971490199982,
+   "z_max": 147.4693517881218
+  },
+  {
+   "fid": 22,
+   "osm_id": 1363054687,
+   "type": "road",
+   "highway": "service",
+   "z_min": 146.44718691231594,
+   "z_max": 148.2020180650335
+  },
+  {
+   "fid": 23,
+   "osm_id": 1375113244,
+   "type": "road",
+   "name": "طريق مديونة",
+   "highway": "trunk",
+   "z_min": 145.74477375338006,
+   "z_max": 146.26071159587207
+  },
+  {
+   "fid": 24,
+   "osm_id": 1375113245,
+   "type": "road",
+   "name": "طريق مديونة",
+   "highway": "trunk",
+   "z_min": 144.89961935443947,
+   "z_max": 145.77800487315943
+  },
+  {
+   "fid": 25,
+   "osm_id": 1375113246,
+   "type": "road",
+   "name": "طريق مديونة",
+   "highway": "trunk",
+   "z_min": 144.9078362888824,
+   "z_max": 146.04772077137457
+  },
+  {
+   "fid": 26,
+   "osm_id": 204659755,
+   "type": "road",
+   "highway": "service",
+   "z_min": 127.76142795821956,
+   "z_max": 128.85347856562055
+  },
+  {
+   "fid": 27,
+   "osm_id": 234617481,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 145.01180672996009,
+   "z_max": 145.47311851307316
+  },
+  {
+   "fid": 28,
+   "osm_id": 234617490,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 144.00032465855693,
+   "z_max": 148.9959677535786
+  },
+  {
+   "fid": 29,
+   "osm_id": 234617516,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 134.03566012430187,
+   "z_max": 145.07213249491235
+  },
+  {
+   "fid": 30,
+   "osm_id": 234617562,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 146.39060227759634,
+   "z_max": 148.32987307278535
+  },
+  {
+   "fid": 31,
+   "osm_id": 275484305,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 137.20331390136596,
+   "z_max": 137.66963827412565
+  },
+  {
+   "fid": 32,
+   "osm_id": 391668687,
+   "type": "road",
+   "highway": "service",
+   "z_min": 114.90823831847204,
+   "z_max": 132.6587397753146
+  },
+  {
+   "fid": 33,
+   "osm_id": 391668692,
+   "type": "road",
+   "highway": "service",
+   "z_min": 127.39203713869584,
+   "z_max": 132.96947967994814
+  },
+  {
+   "fid": 34,
+   "osm_id": 391668696,
+   "type": "road",
+   "highway": "service",
+   "z_min": 120.04427634535075,
+   "z_max": 132.52409347994214
+  },
+  {
+   "fid": 35,
+   "osm_id": 391668701,
+   "type": "road",
+   "highway": "service",
+   "z_min": 121.33735758444456,
+   "z_max": 123.26698331320509
+  },
+  {
+   "fid": 36,
+   "osm_id": 391668703,
+   "type": "road",
+   "highway": "service",
+   "z_min": 126.0051479332324,
+   "z_max": 130.78533587757002
+  },
+  {
+   "fid": 37,
+   "osm_id": 391668706,
+   "type": "road",
+   "highway": "service",
+   "z_min": 118.70212012627925,
+   "z_max": 135.43806490189374
+  },
+  {
+   "fid": 38,
+   "osm_id": 391668717,
+   "type": "road",
+   "highway": "service",
+   "z_min": 121.44174771844122,
+   "z_max": 127.88128927154396
+  },
+  {
+   "fid": 39,
+   "osm_id": 391668725,
+   "type": "road",
+   "highway": "service",
+   "z_min": 127.76038829533887,
+   "z_max": 132.53762408997503
+  },
+  {
+   "fid": 40,
+   "osm_id": 391668728,
+   "type": "road",
+   "highway": "service",
+   "z_min": 124.89262370994474,
+   "z_max": 126.98158523347756
+  },
+  {
+   "fid": 41,
+   "osm_id": 466542900,
+   "type": "road",
+   "highway": "service",
+   "z_min": 120.3313783885615,
+   "z_max": 122.57904282662717
+  },
+  {
+   "fid": 42,
+   "osm_id": 466542902,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 116.31250292354592,
+   "z_max": 116.52055924627057
+  },
+  {
+   "fid": 43,
+   "osm_id": 466542905,
+   "type": "road",
+   "highway": "service",
+   "z_min": 114.94084147628466,
+   "z_max": 116.67935183654195
+  },
+  {
+   "fid": 44,
+   "osm_id": 466949463,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 144.962063617189,
+   "z_max": 145.77435702855576
+  },
+  {
+   "fid": 45,
+   "osm_id": 470810575,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 137.2388601007854,
+   "z_max": 140.96734552949158
+  },
+  {
+   "fid": 46,
+   "osm_id": 526327014,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 134.8873367165321,
+   "z_max": 135.75451687561872
+  },
+  {
+   "fid": 47,
+   "osm_id": 576034237,
+   "type": "road",
+   "highway": "service",
+   "z_min": 131.57342919985356,
+   "z_max": 135.6238328035398
+  },
+  {
+   "fid": 48,
+   "osm_id": 576079717,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 135.43106616870847,
+   "z_max": 147.38939833649835
+  },
+  {
+   "fid": 49,
+   "osm_id": 576079720,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 143.01902598827076,
+   "z_max": 144.64538433205007
+  },
+  {
+   "fid": 50,
+   "osm_id": 576084238,
+   "type": "road",
+   "highway": "service",
+   "z_min": 131.82094930698477,
+   "z_max": 133.300974224013
+  },
+  {
+   "fid": 51,
+   "osm_id": 576084239,
+   "type": "road",
+   "highway": "service",
+   "z_min": 131.41725090513933,
+   "z_max": 131.919105886642
+  },
+  {
+   "fid": 52,
+   "osm_id": 576084240,
+   "type": "road",
+   "highway": "service",
+   "z_min": 131.04319775124904,
+   "z_max": 132.92217957412183
+  },
+  {
+   "fid": 53,
+   "osm_id": 576084241,
+   "type": "road",
+   "highway": "service",
+   "z_min": 129.42762506667904,
+   "z_max": 131.10353272381045
+  },
+  {
+   "fid": 54,
+   "osm_id": 576084242,
+   "type": "road",
+   "highway": "service",
+   "z_min": 128.7376339975671,
+   "z_max": 129.63687163012446
+  },
+  {
+   "fid": 55,
+   "osm_id": 576084244,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 135.60667355890766,
+   "z_max": 137.5158025041637
+  },
+  {
+   "fid": 56,
+   "osm_id": 719435529,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 143.35523700059463,
+   "z_max": 145.43546785402856
+  },
+  {
+   "fid": 57,
+   "osm_id": 719435530,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 141.79122145769733,
+   "z_max": 143.98935071707342
+  },
+  {
+   "fid": 58,
+   "osm_id": 719435531,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 141.1912543989909,
+   "z_max": 147.35038629122369
+  },
+  {
+   "fid": 59,
+   "osm_id": 719435532,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 145.58116864065147,
+   "z_max": 147.4229836766477
+  },
+  {
+   "fid": 60,
+   "osm_id": 719435533,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 146.81396064969266,
+   "z_max": 148.48159902436277
+  },
+  {
+   "fid": 61,
+   "osm_id": 719443664,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 142.84605366363212,
+   "z_max": 145.12179442035603
+  },
+  {
+   "fid": 62,
+   "osm_id": 719443665,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 136.76387633308727,
+   "z_max": 144.04574844524177
+  },
+  {
+   "fid": 63,
+   "osm_id": 719443666,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 138.58582155044456,
+   "z_max": 141.26652955245498
+  },
+  {
+   "fid": 64,
+   "osm_id": 719443667,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 138.00049315273782,
+   "z_max": 143.88726527273317
+  },
+  {
+   "fid": 65,
+   "osm_id": 719443668,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 137.6097035002318,
+   "z_max": 142.80380254378332
+  },
+  {
+   "fid": 66,
+   "osm_id": 719443669,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 141.77128016718962,
+   "z_max": 145.44084137675338
+  },
+  {
+   "fid": 67,
+   "osm_id": 719443670,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 138.73891495101407,
+   "z_max": 144.4819420283966
+  },
+  {
+   "fid": 68,
+   "osm_id": 719443671,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 143.62123924305007,
+   "z_max": 145.66443984465334
+  },
+  {
+   "fid": 69,
+   "osm_id": 719443672,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 145.15477685916628,
+   "z_max": 146.3352551750757
+  },
+  {
+   "fid": 70,
+   "osm_id": 719443673,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 144.14938744861564,
+   "z_max": 145.5459543458075
+  },
+  {
+   "fid": 71,
+   "osm_id": 719443674,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 138.23591295498176,
+   "z_max": 145.0423836460456
+  },
+  {
+   "fid": 72,
+   "osm_id": 719884520,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 134.5563253800194,
+   "z_max": 136.40169033584584
+  },
+  {
+   "fid": 73,
+   "osm_id": 726779091,
+   "type": "road",
+   "highway": "track",
+   "z_min": 118.96364796390755,
+   "z_max": 127.43366209406865
+  },
+  {
+   "fid": 74,
+   "osm_id": 726779092,
+   "type": "road",
+   "highway": "service",
+   "z_min": 132.03924254859285,
+   "z_max": 143.99676727375447
+  },
+  {
+   "fid": 75,
+   "osm_id": 726779093,
+   "type": "road",
+   "highway": "service",
+   "z_min": 129.099352161899,
+   "z_max": 133.55541190126647
+  },
+  {
+   "fid": 76,
+   "osm_id": 726779094,
+   "type": "road",
+   "highway": "service",
+   "z_min": 124.32510748969152,
+   "z_max": 125.79611628854055
+  },
+  {
+   "fid": 77,
+   "osm_id": 726779095,
+   "type": "road",
+   "highway": "service",
+   "z_min": 122.75913037522967,
+   "z_max": 126.47019135298864
+  },
+  {
+   "fid": 78,
+   "osm_id": 726779097,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 134.09569925616438,
+   "z_max": 141.7904805786838
+  },
+  {
+   "fid": 79,
+   "osm_id": 726779098,
+   "type": "road",
+   "highway": "track",
+   "z_min": 132.81286421235922,
+   "z_max": 134.66320982839758
+  },
+  {
+   "fid": 80,
+   "osm_id": 726779100,
+   "type": "road",
+   "highway": "track",
+   "z_min": 133.5952951097169,
+   "z_max": 136.55706424882118
+  },
+  {
+   "fid": 81,
+   "osm_id": 726779101,
+   "type": "road",
+   "highway": "track",
+   "z_min": 133.15223396185522,
+   "z_max": 134.61194698088127
+  },
+  {
+   "fid": 82,
+   "osm_id": 726779102,
+   "type": "road",
+   "highway": "track",
+   "z_min": 133.93461063262845,
+   "z_max": 137.27968465069603
+  },
+  {
+   "fid": 83,
+   "osm_id": 726780465,
+   "type": "road",
+   "highway": "service",
+   "z_min": 125.1785682730425,
+   "z_max": 130.69179514349736
+  },
+  {
+   "fid": 84,
+   "osm_id": 726780466,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 123.59807025600956,
+   "z_max": 134.9464568095635
+  },
+  {
+   "fid": 85,
+   "osm_id": 726784088,
+   "type": "road",
+   "highway": "service",
+   "z_min": 143.5288332688024,
+   "z_max": 145.61713467824913
+  },
+  {
+   "fid": 86,
+   "osm_id": 726826263,
+   "type": "road",
+   "highway": "track",
+   "z_min": 133.29317362555201,
+   "z_max": 138.13412472762369
+  },
+  {
+   "fid": 87,
+   "osm_id": 726826264,
+   "type": "road",
+   "highway": "track",
+   "z_min": 135.53062010964678,
+   "z_max": 136.65816903636733
+  },
+  {
+   "fid": 88,
+   "osm_id": 726826265,
+   "type": "road",
+   "highway": "track",
+   "z_min": 133.90743107155683,
+   "z_max": 134.1662658098189
+  },
+  {
+   "fid": 89,
+   "osm_id": 727818456,
+   "type": "road",
+   "highway": "track",
+   "z_min": 134.49114330698515,
+   "z_max": 136.61417353109334
+  },
+  {
+   "fid": 90,
+   "osm_id": 728070141,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 135.9118905698316,
+   "z_max": 140.16310520659601
+  },
+  {
+   "fid": 91,
+   "osm_id": 728075471,
+   "type": "road",
+   "highway": "track",
+   "z_min": 140.63982644353666,
+   "z_max": 143.87993601761775
+  },
+  {
+   "fid": 92,
+   "osm_id": 728091682,
+   "type": "road",
+   "highway": "track",
+   "z_min": 146.6489558627552,
+   "z_max": 150.7071939153046
+  },
+  {
+   "fid": 93,
+   "osm_id": 728821728,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 115.70008424239242,
+   "z_max": 116.03704162424994
+  },
+  {
+   "fid": 94,
+   "osm_id": 728821729,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 115.44018525447841,
+   "z_max": 118.1773834804693
+  },
+  {
+   "fid": 95,
+   "osm_id": 729919423,
+   "type": "road",
+   "highway": "track",
+   "z_min": 115.18449250446507,
+   "z_max": 117.19041666227453
+  },
+  {
+   "fid": 96,
+   "osm_id": 734241019,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 117.80261305001677,
+   "z_max": 120.32796376810543
+  },
+  {
+   "fid": 97,
+   "osm_id": 745102395,
+   "type": "road",
+   "highway": "service",
+   "z_min": 138.58967411059734,
+   "z_max": 139.97953752218686
+  },
+  {
+   "fid": 98,
+   "osm_id": 745102403,
+   "type": "road",
+   "highway": "service",
+   "z_min": 117.85190508486164,
+   "z_max": 119.74768416371963
+  },
+  {
+   "fid": 99,
+   "osm_id": 1106725202,
+   "type": "road",
+   "highway": "service",
+   "z_min": 114.73353832630666,
+   "z_max": 116.2393330951961
+  },
+  {
+   "fid": 100,
+   "osm_id": 1106725203,
+   "type": "road",
+   "highway": "service",
+   "z_min": 114.7457633116861,
+   "z_max": 116.75782448995547
+  },
+  {
+   "fid": 101,
+   "osm_id": 1106725204,
+   "type": "road",
+   "highway": "service",
+   "z_min": 114.89265261183415,
+   "z_max": 117.36150062933712
+  },
+  {
+   "fid": 102,
+   "osm_id": 1111870662,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 134.39882737589198,
+   "z_max": 136.12950721011464
+  },
+  {
+   "fid": 103,
+   "osm_id": 1111870669,
+   "type": "road",
+   "highway": "secondary_link",
+   "z_min": 131.30581055499098,
+   "z_max": 131.31902080651093
+  },
+  {
+   "fid": 104,
+   "osm_id": 1111870669,
+   "type": "road",
+   "highway": "secondary_link",
+   "z_min": 128.8348990321542,
+   "z_max": 129.49181569592935
+  },
+  {
+   "fid": 105,
+   "osm_id": 1111870670,
+   "type": "road",
+   "highway": "service",
+   "z_min": 128.83196298089243,
+   "z_max": 129.17434391806378
+  },
+  {
+   "fid": 106,
+   "osm_id": 1229166877,
+   "type": "road",
+   "highway": "service",
+   "z_min": 114.69361706726463,
+   "z_max": 116.13689140483879
+  },
+  {
+   "fid": 107,
+   "osm_id": 1375113243,
+   "type": "road",
+   "name": "طريق مديونة",
+   "highway": "trunk",
+   "z_min": 142.9063217074767,
+   "z_max": 144.94569098267408
+  },
+  {
+   "fid": 108,
+   "osm_id": 1375113247,
+   "type": "road",
+   "name": "طريق مديونة",
+   "highway": "trunk",
+   "z_min": 142.8023356091448,
+   "z_max": 144.88890492054455
+  },
+  {
+   "fid": 109,
+   "osm_id": 1375113248,
+   "type": "road",
+   "name": "طريق مديونة",
+   "highway": "trunk",
+   "z_min": 144.58270378657483,
+   "z_max": 146.16666120350118
+  },
+  {
+   "fid": 110,
+   "osm_id": 1587065525,
+   "type": "road",
+   "highway": "corridor",
+   "z_min": 135.85931560367533,
+   "z_max": 135.90050449001635
+  },
+  {
+   "fid": 111,
+   "osm_id": 1587065526,
+   "type": "fence",
+   "kind": "wall",
+   "height": 1.8
+  },
+  {
+   "fid": 112,
+   "osm_id": 1587065527,
+   "type": "fence",
+   "kind": "wall",
+   "height": 1.8
+  },
+  {
+   "fid": 113,
+   "osm_id": 1587065524,
+   "type": "parking"
+  },
+  {
+   "fid": 114,
+   "osm_id": 131947481,
+   "type": "powerline",
+   "kind": "tower_line",
+   "height": 28,
+   "name": "225000 V"
+  },
+  {
+   "fid": 115,
+   "osm_id": 1207867848,
+   "type": "powerline",
+   "kind": "pole_line",
+   "height": 9
+  },
+  {
+   "fid": 116,
+   "osm_id": 734241050,
+   "type": "orchard"
+  },
+  {
+   "fid": 117,
+   "osm_id": 392187159,
+   "type": "field"
+  },
+  {
+   "fid": 118,
+   "osm_id": 734241037,
+   "type": "field"
+  },
+  {
+   "fid": 119,
+   "osm_id": 1106725201,
+   "type": "cemetery"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+# GTA CASABLANCA
+
+Jeu d'action-aventure en monde ouvert situé à **Casablanca (Maroc)**, inspiré de GTA IV et des GTA modernes.
+Projet original : aucun asset, nom de personnage ou contenu d'un jeu existant n'est utilisé.
+
+| | |
+|---|---|
+| Moteur | Unity **6000.6.8f1** (Unity 6.6) — voir « Version de Unity » |
+| Rendu | Universal Render Pipeline 17.6 (profil PC) |
+| Plateforme | PC Windows (consoles prévues plus tard) |
+| Carte | Export gen-map de Casablanca (OSM + Copernicus DEM), 16 × 16 km, 64 tuiles de 2 km |
+| État | **Fondations** : architecture, streaming, 6 tuiles importées, aucun gameplay encore |
+
+![Centre-ville de Casablanca dans Unity](Docs/Screenshots/casablanca_downtown_hassan2.png)
+
+## Organisation du dépôt
+
+```
+GTA Casablanca/                 ← racine du dépôt Git
+├── GTA_CASABLANCA/             ← projet Unity
+│   └── Assets/_Project/        ← tout le contenu du jeu (voir PROJECT_ARCHITECTURE.md)
+├── Gen-map_export/             ← carte source fournie (originaux NON modifiés)
+│   ├── Meshes_GLB/*.glb        ← 64 tuiles (1,8 Go) — ignorées par Git, importées tuile par tuile
+│   ├── Meshes_GLB/*.features.json, Instances/, Heightmaps/, scene_manifest.json, LICENSE_CREDITS.txt
+├── Docs/                       ← captures et rapports
+├── README.md · PROJECT_ARCHITECTURE.md · ASSET_SOURCES.md · DEVELOPMENT_ROADMAP.md · TEST_REPORT.md
+```
+
+## Démarrer
+
+1. Installer Unity **6000.6.8f1** via Unity Hub (ou `unity install 6000.6.8f1`).
+2. Ouvrir le dossier `GTA_CASABLANCA` (premier import : plusieurs minutes, ~3 Go de cache `Library/`).
+3. Ouvrir `Assets/_Project/Scenes/Casablanca_Map.unity` : les secteurs importés s'ouvrent automatiquement
+   (édition multi-scènes, désactivable dans **GTA ▸ World ▸ Auto-open Sectors**).
+4. **Play** depuis `Bootstrap` pour le flux complet (Bootstrap → Menu → Carte), ou directement depuis `Casablanca_Map`.
+   Caméra de développement : clic droit = regarder, WASD = avancer, Q/E = descendre/monter, Maj = rapide, molette = vitesse.
+
+## Importer d'autres tuiles (tuile par tuile)
+
+La carte source reste dans `Gen-map_export/`. Pour ajouter un quartier :
+
+- Menu **GTA ▸ World ▸ Import Central Sectors**, ou
+- via la CLI : `unity command script eval --code "GTA.Editor.MapSectorImporter.ImportSector(2,4)"`
+
+Chaque import copie le GLB dans `Assets/_Project/Art/Environment/Casablanca_Map/Tiles/`, crée la scène
+`Scenes/Sectors/Sector_Xc_Yr.unity` (orientation vérifiée, colliders, layers, flags statiques), l'enregistre dans
+Addressables et met à jour `Settings/World/Casablanca_World.asset`. Puis commit + push de la tuile.
+
+Tuiles importées : **X3_Y3, X4_Y3, X3_Y4, X4_Y4** (centre géométrique) et **X2_Y5, X2_Y6** (centre-ville,
+Twin Center, Place Mohammed V, ancienne Médina, Mosquée Hassan II, front de mer).
+
+## Version de Unity
+
+Le cahier des charges demandait Unity 6.3 LTS (6000.3.30f1). Elle n'était pas installée et, à ta demande, le projet utilise
+la version déjà présente **6000.6.8f1** (branche « Supported », non LTS). Passer à une LTS plus tard (ex. 6000.7 LTS)
+se fera par `unity projects upgrade`.
+
+## Documentation
+
+- [PROJECT_ARCHITECTURE.md](PROJECT_ARCHITECTURE.md) — systèmes, assemblies, streaming, conventions
+- [ASSET_SOURCES.md](ASSET_SOURCES.md) — sources et licences (OSM/ODbL, Copernicus)
+- [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) — étapes suivantes
+- [TEST_REPORT.md](TEST_REPORT.md) — vérifications effectuées et limites connues

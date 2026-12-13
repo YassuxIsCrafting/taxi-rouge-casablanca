@@ -1,0 +1,417 @@
+{
+ "sector": {
+  "col": 7,
+  "row": 0
+ },
+ "features": [
+  {
+   "fid": 1,
+   "osm_id": 305443586,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 163.631123035892,
+   "z_max": 168.4856864384707
+  },
+  {
+   "fid": 2,
+   "osm_id": 725887857,
+   "type": "road",
+   "highway": "service",
+   "z_min": 163.35600215045264,
+   "z_max": 165.92200716897574
+  },
+  {
+   "fid": 3,
+   "osm_id": 725887872,
+   "type": "road",
+   "highway": "service",
+   "z_min": 163.35089961537244,
+   "z_max": 170.28293799357272
+  },
+  {
+   "fid": 4,
+   "osm_id": 725887873,
+   "type": "road",
+   "highway": "service",
+   "z_min": 163.02864146184004,
+   "z_max": 166.54800386439007
+  },
+  {
+   "fid": 5,
+   "osm_id": 725887875,
+   "type": "road",
+   "highway": "service",
+   "z_min": 157.47524538958876,
+   "z_max": 170.29526843523524
+  },
+  {
+   "fid": 6,
+   "osm_id": 725887876,
+   "type": "road",
+   "highway": "service",
+   "z_min": 152.25595108459675,
+   "z_max": 153.33817143305157
+  },
+  {
+   "fid": 7,
+   "osm_id": 725887877,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 150.17899198399567,
+   "z_max": 163.84484786953385
+  },
+  {
+   "fid": 8,
+   "osm_id": 1057867370,
+   "type": "road",
+   "highway": "track",
+   "z_min": 164.71366659883523,
+   "z_max": 165.00982363062693
+  },
+  {
+   "fid": 9,
+   "osm_id": 360961668,
+   "type": "road",
+   "name": "Autoroute Tit Mellil - Berrechid الطريق السيار تيط مليل - برشيد",
+   "highway": "motorway",
+   "z_min": 139.7918274250748,
+   "z_max": 169.53130509942815
+  },
+  {
+   "fid": 10,
+   "osm_id": 466949537,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 155.0597464308838,
+   "z_max": 156.12964878681908
+  },
+  {
+   "fid": 11,
+   "osm_id": 467023460,
+   "type": "road",
+   "highway": "trunk",
+   "z_min": 156.27954441958573,
+   "z_max": 163.09012580417533
+  },
+  {
+   "fid": 12,
+   "osm_id": 467023467,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 156.3515473625525,
+   "z_max": 156.39760710635466
+  },
+  {
+   "fid": 13,
+   "osm_id": 576084255,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 153.1570198851199,
+   "z_max": 155.1667798039551
+  },
+  {
+   "fid": 14,
+   "osm_id": 626052230,
+   "type": "road",
+   "highway": "track",
+   "z_min": 156.93076343483398,
+   "z_max": 165.53086474750975
+  },
+  {
+   "fid": 15,
+   "osm_id": 724373316,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 162.57869146777875,
+   "z_max": 171.31076830727397
+  },
+  {
+   "fid": 16,
+   "osm_id": 724410810,
+   "type": "road",
+   "highway": "track",
+   "z_min": 156.77199318149445,
+   "z_max": 167.55050651417835
+  },
+  {
+   "fid": 17,
+   "osm_id": 724410811,
+   "type": "road",
+   "highway": "track",
+   "z_min": 155.2667493821117,
+   "z_max": 168.15366194107452
+  },
+  {
+   "fid": 18,
+   "osm_id": 724410812,
+   "type": "road",
+   "highway": "track",
+   "z_min": 156.69352420925836,
+   "z_max": 158.66923102234745
+  },
+  {
+   "fid": 19,
+   "osm_id": 724539522,
+   "type": "road",
+   "highway": "track",
+   "z_min": 170.79575115580974,
+   "z_max": 173.33024587669212
+  },
+  {
+   "fid": 20,
+   "osm_id": 725887859,
+   "type": "road",
+   "highway": "track",
+   "z_min": 170.13006730243393,
+   "z_max": 170.8166495274086
+  },
+  {
+   "fid": 21,
+   "osm_id": 725887860,
+   "type": "road",
+   "highway": "track",
+   "z_min": 159.35726327528596,
+   "z_max": 172.30631942471624
+  },
+  {
+   "fid": 22,
+   "osm_id": 725887863,
+   "type": "road",
+   "highway": "service",
+   "z_min": 162.98502605842708,
+   "z_max": 165.94438110459618
+  },
+  {
+   "fid": 23,
+   "osm_id": 725887864,
+   "type": "road",
+   "highway": "service",
+   "z_min": 160.5489975586763,
+   "z_max": 163.40518510708222
+  },
+  {
+   "fid": 24,
+   "osm_id": 725887865,
+   "type": "road",
+   "highway": "track",
+   "z_min": 159.46195173659638,
+   "z_max": 160.89074071956136
+  },
+  {
+   "fid": 25,
+   "osm_id": 725887866,
+   "type": "road",
+   "highway": "track",
+   "z_min": 158.5089019856939,
+   "z_max": 162.99403863901176
+  },
+  {
+   "fid": 26,
+   "osm_id": 725887867,
+   "type": "road",
+   "highway": "track",
+   "z_min": 158.44947274496232,
+   "z_max": 170.4082572629893
+  },
+  {
+   "fid": 27,
+   "osm_id": 725887874,
+   "type": "road",
+   "highway": "service",
+   "z_min": 162.15549543651238,
+   "z_max": 167.80907882214424
+  },
+  {
+   "fid": 28,
+   "osm_id": 725911288,
+   "type": "road",
+   "highway": "track",
+   "z_min": 167.85744309795152,
+   "z_max": 169.77977764014958
+  },
+  {
+   "fid": 29,
+   "osm_id": 726005647,
+   "type": "road",
+   "highway": "trunk",
+   "z_min": 156.25950105963653,
+   "z_max": 156.86287288738083
+  },
+  {
+   "fid": 30,
+   "osm_id": 726005652,
+   "type": "road",
+   "highway": "trunk",
+   "z_min": 155.92820159811959,
+   "z_max": 157.93052109914427
+  },
+  {
+   "fid": 31,
+   "osm_id": 728073048,
+   "type": "road",
+   "highway": "track",
+   "z_min": 143.00437923407253,
+   "z_max": 169.08519326975528
+  },
+  {
+   "fid": 32,
+   "osm_id": 736400986,
+   "type": "road",
+   "highway": "trunk",
+   "z_min": 155.6855274974447,
+   "z_max": 156.0407164730162
+  },
+  {
+   "fid": 33,
+   "osm_id": 736400990,
+   "type": "road",
+   "highway": "trunk",
+   "z_min": 157.1742472815017,
+   "z_max": 157.70102276040234
+  },
+  {
+   "fid": 34,
+   "osm_id": 736400992,
+   "type": "road",
+   "highway": "trunk",
+   "z_min": 155.98567957123683,
+   "z_max": 163.17296243045217
+  },
+  {
+   "fid": 35,
+   "osm_id": 1057854097,
+   "type": "road",
+   "highway": "track",
+   "z_min": 159.39733769855115,
+   "z_max": 160.73175916551156
+  },
+  {
+   "fid": 36,
+   "osm_id": 1116686975,
+   "type": "road",
+   "highway": "trunk",
+   "z_min": 156.2229261132151,
+   "z_max": 156.36619195783805
+  },
+  {
+   "fid": 37,
+   "osm_id": 1116686976,
+   "type": "road",
+   "highway": "trunk",
+   "z_min": 156.21325943452297,
+   "z_max": 157.68750260062637
+  },
+  {
+   "fid": 38,
+   "osm_id": 1116686977,
+   "type": "road",
+   "highway": "trunk",
+   "z_min": 155.8698803475727,
+   "z_max": 156.06023038373561
+  },
+  {
+   "fid": 39,
+   "osm_id": 1190390098,
+   "type": "road",
+   "name": "Autoroute Tit Mellil - Berrechid الطريق السيار تيط مليل - برشيد",
+   "highway": "motorway",
+   "z_min": 139.65891704218373,
+   "z_max": 170.8425928373812
+  },
+  {
+   "fid": 40,
+   "osm_id": 1355930507,
+   "type": "road",
+   "name": "Autoroute Tit Mellil - Berrechid الطريق السيار تيط مليل - برشيد",
+   "highway": "motorway",
+   "z_min": 159.37614941977972,
+   "z_max": 173.7177522705279
+  },
+  {
+   "fid": 41,
+   "osm_id": 1355941965,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 159.05003919686106,
+   "z_max": 166.67963034029268
+  },
+  {
+   "fid": 42,
+   "osm_id": 1355941966,
+   "type": "road",
+   "name": "Autoroute Tit Mellil - Berrechid الطريق السيار تيط مليل - برشيد",
+   "highway": "motorway",
+   "z_min": 170.81699745386007,
+   "z_max": 173.67339386586323
+  },
+  {
+   "fid": 43,
+   "osm_id": 1355941967,
+   "type": "road",
+   "highway": "track",
+   "z_min": 139.51057289818138,
+   "z_max": 170.48683222504638
+  },
+  {
+   "fid": 44,
+   "osm_id": 1414250160,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 159.02976682802287,
+   "z_max": 162.40837029502129
+  },
+  {
+   "fid": 45,
+   "osm_id": 1414250161,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 161.42595601641355,
+   "z_max": 162.49343600126133
+  },
+  {
+   "fid": 46,
+   "osm_id": 1445800342,
+   "type": "road",
+   "highway": "track",
+   "z_min": 153.02756461011558,
+   "z_max": 155.86117375355587
+  },
+  {
+   "fid": 47,
+   "osm_id": 10213217105,
+   "type": "furniture",
+   "kind": "bus_stop",
+   "z_min": 157.41928886593718
+  },
+  {
+   "fid": 48,
+   "osm_id": 10213217106,
+   "type": "furniture",
+   "kind": "bus_stop",
+   "z_min": 156.50546356626268
+  },
+  {
+   "fid": 49,
+   "osm_id": 131268995,
+   "type": "powerline",
+   "kind": "tower_line",
+   "height": 28,
+   "name": "225000 V"
+  },
+  {
+   "fid": 50,
+   "osm_id": 392338935,
+   "type": "field"
+  },
+  {
+   "fid": 51,
+   "osm_id": 474866546,
+   "type": "field"
+  },
+  {
+   "fid": 52,
+   "osm_id": 474866548,
+   "type": "field"
+  }
+ ]
+}

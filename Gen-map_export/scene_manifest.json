@@ -1,0 +1,1840 @@
+{
+  "generator": "gen-map",
+  "generator_version": "run33 · 82b9819",
+  "preset": "A",
+  "presets": [
+    "A"
+  ],
+  "crs": {
+    "proj4": "+proj=tmerc +lat_0=33.5624 +lon_0=-7.59114 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+    "origin_lat": 33.5624,
+    "origin_lon": -7.59114,
+    "axis": "glTF y-up: x=east, y=up(z), z=-north",
+    "units": "m"
+  },
+  "z_offset": 0,
+  "area_m": {
+    "width": 16000,
+    "height": 16000
+  },
+  "sector_m": 2000,
+  "sectors": [
+    {
+      "col": 0,
+      "row": 0,
+      "bounds_m": [
+        -8000,
+        -8000,
+        -6000,
+        -6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X0_Y0.glb",
+        "Meshes_GLB/Tile_X0_Y0.features.json",
+        "Instances/Tile_X0_Y0.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X0_Y0.glb",
+      "features": "Meshes_GLB/Tile_X0_Y0.features.json",
+      "osm_timestamp": "2026-12-13T10:28:28Z",
+      "stats": {
+        "buildings": 37,
+        "roads": 250,
+        "waterBodies": 0,
+        "waterways": 5,
+        "trees": 16,
+        "terrainTriangles": 30798
+      }
+    },
+    {
+      "col": 1,
+      "row": 0,
+      "bounds_m": [
+        -6000,
+        -8000,
+        -4000,
+        -6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X1_Y0.glb",
+        "Meshes_GLB/Tile_X1_Y0.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X1_Y0.glb",
+      "features": "Meshes_GLB/Tile_X1_Y0.features.json",
+      "osm_timestamp": "2026-12-13T10:28:28Z",
+      "stats": {
+        "buildings": 117,
+        "roads": 378,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 2,
+      "row": 0,
+      "bounds_m": [
+        -4000,
+        -8000,
+        -2000,
+        -6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X2_Y0.glb",
+        "Meshes_GLB/Tile_X2_Y0.features.json",
+        "Instances/Tile_X2_Y0.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X2_Y0.glb",
+      "features": "Meshes_GLB/Tile_X2_Y0.features.json",
+      "osm_timestamp": "2026-12-13T10:29:28Z",
+      "stats": {
+        "buildings": 68,
+        "roads": 290,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 538,
+        "terrainTriangles": 21276
+      }
+    },
+    {
+      "col": 3,
+      "row": 0,
+      "bounds_m": [
+        -2000,
+        -8000,
+        0,
+        -6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X3_Y0.glb",
+        "Meshes_GLB/Tile_X3_Y0.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X3_Y0.glb",
+      "features": "Meshes_GLB/Tile_X3_Y0.features.json",
+      "osm_timestamp": "2026-12-13T10:29:28Z",
+      "stats": {
+        "buildings": 182,
+        "roads": 231,
+        "waterBodies": 2,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 4,
+      "row": 0,
+      "bounds_m": [
+        0,
+        -8000,
+        2000,
+        -6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X4_Y0.glb",
+        "Meshes_GLB/Tile_X4_Y0.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X4_Y0.glb",
+      "features": "Meshes_GLB/Tile_X4_Y0.features.json",
+      "osm_timestamp": "2026-12-13T10:30:32Z",
+      "stats": {
+        "buildings": 58,
+        "roads": 54,
+        "waterBodies": 2,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 5,
+      "row": 0,
+      "bounds_m": [
+        2000,
+        -8000,
+        4000,
+        -6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X5_Y0.glb",
+        "Meshes_GLB/Tile_X5_Y0.features.json",
+        "Instances/Tile_X5_Y0.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X5_Y0.glb",
+      "features": "Meshes_GLB/Tile_X5_Y0.features.json",
+      "osm_timestamp": "2026-12-13T10:30:32Z",
+      "stats": {
+        "buildings": 0,
+        "roads": 71,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 66,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 6,
+      "row": 0,
+      "bounds_m": [
+        4000,
+        -8000,
+        6000,
+        -6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X6_Y0.glb",
+        "Meshes_GLB/Tile_X6_Y0.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X6_Y0.glb",
+      "features": "Meshes_GLB/Tile_X6_Y0.features.json",
+      "osm_timestamp": "2026-12-13T10:31:35Z",
+      "stats": {
+        "buildings": 12,
+        "roads": 190,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 7,
+      "row": 0,
+      "bounds_m": [
+        6000,
+        -8000,
+        8000,
+        -6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X7_Y0.glb",
+        "Meshes_GLB/Tile_X7_Y0.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X7_Y0.glb",
+      "features": "Meshes_GLB/Tile_X7_Y0.features.json",
+      "osm_timestamp": "2026-12-13T10:31:35Z",
+      "stats": {
+        "buildings": 0,
+        "roads": 46,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 0,
+      "row": 1,
+      "bounds_m": [
+        -8000,
+        -6000,
+        -6000,
+        -4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X0_Y1.glb",
+        "Meshes_GLB/Tile_X0_Y1.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X0_Y1.glb",
+      "features": "Meshes_GLB/Tile_X0_Y1.features.json",
+      "osm_timestamp": "2026-12-13T10:28:28Z",
+      "stats": {
+        "buildings": 230,
+        "roads": 423,
+        "waterBodies": 0,
+        "waterways": 3,
+        "trees": 0,
+        "terrainTriangles": 51442
+      }
+    },
+    {
+      "col": 1,
+      "row": 1,
+      "bounds_m": [
+        -6000,
+        -6000,
+        -4000,
+        -4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X1_Y1.glb",
+        "Meshes_GLB/Tile_X1_Y1.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X1_Y1.glb",
+      "features": "Meshes_GLB/Tile_X1_Y1.features.json",
+      "osm_timestamp": "2026-12-13T10:28:28Z",
+      "stats": {
+        "buildings": 243,
+        "roads": 688,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 51604
+      }
+    },
+    {
+      "col": 2,
+      "row": 1,
+      "bounds_m": [
+        -4000,
+        -6000,
+        -2000,
+        -4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X2_Y1.glb",
+        "Meshes_GLB/Tile_X2_Y1.features.json",
+        "Instances/Tile_X2_Y1.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X2_Y1.glb",
+      "features": "Meshes_GLB/Tile_X2_Y1.features.json",
+      "osm_timestamp": "2026-12-13T10:29:28Z",
+      "stats": {
+        "buildings": 279,
+        "roads": 396,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 35,
+        "terrainTriangles": 24158
+      }
+    },
+    {
+      "col": 3,
+      "row": 1,
+      "bounds_m": [
+        -2000,
+        -6000,
+        0,
+        -4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X3_Y1.glb",
+        "Meshes_GLB/Tile_X3_Y1.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X3_Y1.glb",
+      "features": "Meshes_GLB/Tile_X3_Y1.features.json",
+      "osm_timestamp": "2026-12-13T10:29:28Z",
+      "stats": {
+        "buildings": 75,
+        "roads": 181,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 4,
+      "row": 1,
+      "bounds_m": [
+        0,
+        -6000,
+        2000,
+        -4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X4_Y1.glb",
+        "Meshes_GLB/Tile_X4_Y1.features.json",
+        "Instances/Tile_X4_Y1.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X4_Y1.glb",
+      "features": "Meshes_GLB/Tile_X4_Y1.features.json",
+      "osm_timestamp": "2026-12-13T10:30:32Z",
+      "stats": {
+        "buildings": 43,
+        "roads": 148,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 54,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 5,
+      "row": 1,
+      "bounds_m": [
+        2000,
+        -6000,
+        4000,
+        -4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X5_Y1.glb",
+        "Meshes_GLB/Tile_X5_Y1.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X5_Y1.glb",
+      "features": "Meshes_GLB/Tile_X5_Y1.features.json",
+      "osm_timestamp": "2026-12-13T10:30:32Z",
+      "stats": {
+        "buildings": 21,
+        "roads": 146,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 6,
+      "row": 1,
+      "bounds_m": [
+        4000,
+        -6000,
+        6000,
+        -4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X6_Y1.glb",
+        "Meshes_GLB/Tile_X6_Y1.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X6_Y1.glb",
+      "features": "Meshes_GLB/Tile_X6_Y1.features.json",
+      "osm_timestamp": "2026-12-13T10:31:35Z",
+      "stats": {
+        "buildings": 7,
+        "roads": 103,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 7,
+      "row": 1,
+      "bounds_m": [
+        6000,
+        -6000,
+        8000,
+        -4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X7_Y1.glb",
+        "Meshes_GLB/Tile_X7_Y1.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X7_Y1.glb",
+      "features": "Meshes_GLB/Tile_X7_Y1.features.json",
+      "osm_timestamp": "2026-12-13T10:31:35Z",
+      "stats": {
+        "buildings": 5,
+        "roads": 272,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 0,
+      "row": 2,
+      "bounds_m": [
+        -8000,
+        -4000,
+        -6000,
+        -2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X0_Y2.glb",
+        "Meshes_GLB/Tile_X0_Y2.features.json",
+        "Instances/Tile_X0_Y2.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X0_Y2.glb",
+      "features": "Meshes_GLB/Tile_X0_Y2.features.json",
+      "osm_timestamp": "2026-12-13T10:31:35Z",
+      "stats": {
+        "buildings": 587,
+        "roads": 836,
+        "waterBodies": 0,
+        "waterways": 3,
+        "trees": 1,
+        "terrainTriangles": 53136
+      }
+    },
+    {
+      "col": 1,
+      "row": 2,
+      "bounds_m": [
+        -6000,
+        -4000,
+        -4000,
+        -2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X1_Y2.glb",
+        "Meshes_GLB/Tile_X1_Y2.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X1_Y2.glb",
+      "features": "Meshes_GLB/Tile_X1_Y2.features.json",
+      "osm_timestamp": "2026-12-13T10:31:35Z",
+      "stats": {
+        "buildings": 1148,
+        "roads": 823,
+        "waterBodies": 0,
+        "waterways": 2,
+        "trees": 0,
+        "terrainTriangles": 75220
+      }
+    },
+    {
+      "col": 2,
+      "row": 2,
+      "bounds_m": [
+        -4000,
+        -4000,
+        -2000,
+        -2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X2_Y2.glb",
+        "Meshes_GLB/Tile_X2_Y2.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X2_Y2.glb",
+      "features": "Meshes_GLB/Tile_X2_Y2.features.json",
+      "osm_timestamp": "2026-12-13T10:32:36Z",
+      "stats": {
+        "buildings": 1232,
+        "roads": 521,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 56816
+      }
+    },
+    {
+      "col": 3,
+      "row": 2,
+      "bounds_m": [
+        -2000,
+        -4000,
+        0,
+        -2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X3_Y2.glb",
+        "Meshes_GLB/Tile_X3_Y2.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X3_Y2.glb",
+      "features": "Meshes_GLB/Tile_X3_Y2.features.json",
+      "osm_timestamp": "2026-12-13T10:32:36Z",
+      "stats": {
+        "buildings": 624,
+        "roads": 884,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 82214
+      }
+    },
+    {
+      "col": 4,
+      "row": 2,
+      "bounds_m": [
+        0,
+        -4000,
+        2000,
+        -2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X4_Y2.glb",
+        "Meshes_GLB/Tile_X4_Y2.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X4_Y2.glb",
+      "features": "Meshes_GLB/Tile_X4_Y2.features.json",
+      "osm_timestamp": "2026-12-13T10:33:34Z",
+      "stats": {
+        "buildings": 1085,
+        "roads": 1203,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 129772
+      }
+    },
+    {
+      "col": 5,
+      "row": 2,
+      "bounds_m": [
+        2000,
+        -4000,
+        4000,
+        -2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X5_Y2.glb",
+        "Meshes_GLB/Tile_X5_Y2.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X5_Y2.glb",
+      "features": "Meshes_GLB/Tile_X5_Y2.features.json",
+      "osm_timestamp": "2026-12-13T10:33:34Z",
+      "stats": {
+        "buildings": 405,
+        "roads": 574,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 62912
+      }
+    },
+    {
+      "col": 6,
+      "row": 2,
+      "bounds_m": [
+        4000,
+        -4000,
+        6000,
+        -2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X6_Y2.glb",
+        "Meshes_GLB/Tile_X6_Y2.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X6_Y2.glb",
+      "features": "Meshes_GLB/Tile_X6_Y2.features.json",
+      "osm_timestamp": "2026-12-13T10:34:35Z",
+      "stats": {
+        "buildings": 29,
+        "roads": 399,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 29550
+      }
+    },
+    {
+      "col": 7,
+      "row": 2,
+      "bounds_m": [
+        6000,
+        -4000,
+        8000,
+        -2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X7_Y2.glb",
+        "Meshes_GLB/Tile_X7_Y2.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X7_Y2.glb",
+      "features": "Meshes_GLB/Tile_X7_Y2.features.json",
+      "osm_timestamp": "2026-12-13T10:34:35Z",
+      "stats": {
+        "buildings": 14,
+        "roads": 234,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 23056
+      }
+    },
+    {
+      "col": 0,
+      "row": 3,
+      "bounds_m": [
+        -8000,
+        -2000,
+        -6000,
+        0
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X0_Y3.glb",
+        "Meshes_GLB/Tile_X0_Y3.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X0_Y3.glb",
+      "features": "Meshes_GLB/Tile_X0_Y3.features.json",
+      "osm_timestamp": "2026-12-13T10:31:35Z",
+      "stats": {
+        "buildings": 537,
+        "roads": 929,
+        "waterBodies": 4,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 55098
+      }
+    },
+    {
+      "col": 1,
+      "row": 3,
+      "bounds_m": [
+        -6000,
+        -2000,
+        -4000,
+        0
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X1_Y3.glb",
+        "Meshes_GLB/Tile_X1_Y3.features.json",
+        "Instances/Tile_X1_Y3.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X1_Y3.glb",
+      "features": "Meshes_GLB/Tile_X1_Y3.features.json",
+      "osm_timestamp": "2026-12-13T10:31:35Z",
+      "stats": {
+        "buildings": 1547,
+        "roads": 721,
+        "waterBodies": 0,
+        "waterways": 1,
+        "trees": 372,
+        "terrainTriangles": 47402
+      }
+    },
+    {
+      "col": 2,
+      "row": 3,
+      "bounds_m": [
+        -4000,
+        -2000,
+        -2000,
+        0
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X2_Y3.glb",
+        "Meshes_GLB/Tile_X2_Y3.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X2_Y3.glb",
+      "features": "Meshes_GLB/Tile_X2_Y3.features.json",
+      "osm_timestamp": "2026-12-13T10:32:36Z",
+      "stats": {
+        "buildings": 2595,
+        "roads": 592,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 68094
+      }
+    },
+    {
+      "col": 3,
+      "row": 3,
+      "bounds_m": [
+        -2000,
+        -2000,
+        0,
+        0
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X3_Y3.glb",
+        "Meshes_GLB/Tile_X3_Y3.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X3_Y3.glb",
+      "features": "Meshes_GLB/Tile_X3_Y3.features.json",
+      "osm_timestamp": "2026-12-13T10:32:36Z",
+      "stats": {
+        "buildings": 1544,
+        "roads": 1224,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 92824
+      }
+    },
+    {
+      "col": 4,
+      "row": 3,
+      "bounds_m": [
+        0,
+        -2000,
+        2000,
+        0
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X4_Y3.glb",
+        "Meshes_GLB/Tile_X4_Y3.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X4_Y3.glb",
+      "features": "Meshes_GLB/Tile_X4_Y3.features.json",
+      "osm_timestamp": "2026-12-13T10:33:34Z",
+      "stats": {
+        "buildings": 631,
+        "roads": 1386,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 95882
+      }
+    },
+    {
+      "col": 5,
+      "row": 3,
+      "bounds_m": [
+        2000,
+        -2000,
+        4000,
+        0
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X5_Y3.glb",
+        "Meshes_GLB/Tile_X5_Y3.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X5_Y3.glb",
+      "features": "Meshes_GLB/Tile_X5_Y3.features.json",
+      "osm_timestamp": "2026-12-13T10:33:34Z",
+      "stats": {
+        "buildings": 1613,
+        "roads": 1029,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 95368
+      }
+    },
+    {
+      "col": 6,
+      "row": 3,
+      "bounds_m": [
+        4000,
+        -2000,
+        6000,
+        0
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X6_Y3.glb",
+        "Meshes_GLB/Tile_X6_Y3.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X6_Y3.glb",
+      "features": "Meshes_GLB/Tile_X6_Y3.features.json",
+      "osm_timestamp": "2026-12-13T10:34:35Z",
+      "stats": {
+        "buildings": 310,
+        "roads": 794,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 67772
+      }
+    },
+    {
+      "col": 7,
+      "row": 3,
+      "bounds_m": [
+        6000,
+        -2000,
+        8000,
+        0
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X7_Y3.glb",
+        "Meshes_GLB/Tile_X7_Y3.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X7_Y3.glb",
+      "features": "Meshes_GLB/Tile_X7_Y3.features.json",
+      "osm_timestamp": "2026-12-13T10:34:35Z",
+      "stats": {
+        "buildings": 14,
+        "roads": 320,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 0,
+      "row": 4,
+      "bounds_m": [
+        -8000,
+        0,
+        -6000,
+        2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X0_Y4.glb",
+        "Meshes_GLB/Tile_X0_Y4.features.json",
+        "Instances/Tile_X0_Y4.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X0_Y4.glb",
+      "features": "Meshes_GLB/Tile_X0_Y4.features.json",
+      "osm_timestamp": "2026-12-13T10:34:35Z",
+      "stats": {
+        "buildings": 2062,
+        "roads": 1429,
+        "waterBodies": 3,
+        "waterways": 0,
+        "trees": 2,
+        "terrainTriangles": 67834
+      }
+    },
+    {
+      "col": 1,
+      "row": 4,
+      "bounds_m": [
+        -6000,
+        0,
+        -4000,
+        2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X1_Y4.glb",
+        "Meshes_GLB/Tile_X1_Y4.features.json",
+        "Instances/Tile_X1_Y4.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X1_Y4.glb",
+      "features": "Meshes_GLB/Tile_X1_Y4.features.json",
+      "osm_timestamp": "2026-12-13T10:34:35Z",
+      "stats": {
+        "buildings": 2482,
+        "roads": 1668,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 155,
+        "terrainTriangles": 143036
+      }
+    },
+    {
+      "col": 2,
+      "row": 4,
+      "bounds_m": [
+        -4000,
+        0,
+        -2000,
+        2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X2_Y4.glb",
+        "Meshes_GLB/Tile_X2_Y4.features.json",
+        "Instances/Tile_X2_Y4.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X2_Y4.glb",
+      "features": "Meshes_GLB/Tile_X2_Y4.features.json",
+      "osm_timestamp": "2026-12-13T10:37:35Z",
+      "stats": {
+        "buildings": 2796,
+        "roads": 933,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 127,
+        "terrainTriangles": 90858
+      }
+    },
+    {
+      "col": 3,
+      "row": 4,
+      "bounds_m": [
+        -2000,
+        0,
+        0,
+        2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X3_Y4.glb",
+        "Meshes_GLB/Tile_X3_Y4.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X3_Y4.glb",
+      "features": "Meshes_GLB/Tile_X3_Y4.features.json",
+      "osm_timestamp": "2026-12-13T10:40:48Z",
+      "stats": {
+        "buildings": 955,
+        "roads": 1591,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 107348
+      }
+    },
+    {
+      "col": 4,
+      "row": 4,
+      "bounds_m": [
+        0,
+        0,
+        2000,
+        2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X4_Y4.glb",
+        "Meshes_GLB/Tile_X4_Y4.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X4_Y4.glb",
+      "features": "Meshes_GLB/Tile_X4_Y4.features.json",
+      "osm_timestamp": "2026-12-13T10:45:51Z",
+      "stats": {
+        "buildings": 498,
+        "roads": 936,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 101160
+      }
+    },
+    {
+      "col": 5,
+      "row": 4,
+      "bounds_m": [
+        2000,
+        0,
+        4000,
+        2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X5_Y4.glb",
+        "Meshes_GLB/Tile_X5_Y4.features.json",
+        "Instances/Tile_X5_Y4.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X5_Y4.glb",
+      "features": "Meshes_GLB/Tile_X5_Y4.features.json",
+      "osm_timestamp": "2026-12-13T10:45:51Z",
+      "stats": {
+        "buildings": 890,
+        "roads": 1240,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 30,
+        "terrainTriangles": 103864
+      }
+    },
+    {
+      "col": 6,
+      "row": 4,
+      "bounds_m": [
+        4000,
+        0,
+        6000,
+        2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X6_Y4.glb",
+        "Meshes_GLB/Tile_X6_Y4.features.json",
+        "Instances/Tile_X6_Y4.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X6_Y4.glb",
+      "features": "Meshes_GLB/Tile_X6_Y4.features.json",
+      "osm_timestamp": "2026-12-13T10:46:50Z",
+      "stats": {
+        "buildings": 1491,
+        "roads": 1220,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 19,
+        "terrainTriangles": 121962
+      }
+    },
+    {
+      "col": 7,
+      "row": 4,
+      "bounds_m": [
+        6000,
+        0,
+        8000,
+        2000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X7_Y4.glb",
+        "Meshes_GLB/Tile_X7_Y4.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X7_Y4.glb",
+      "features": "Meshes_GLB/Tile_X7_Y4.features.json",
+      "osm_timestamp": "2026-12-13T10:46:50Z",
+      "stats": {
+        "buildings": 1212,
+        "roads": 582,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 83796
+      }
+    },
+    {
+      "col": 0,
+      "row": 5,
+      "bounds_m": [
+        -8000,
+        2000,
+        -6000,
+        4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X0_Y5.glb",
+        "Meshes_GLB/Tile_X0_Y5.features.json",
+        "Instances/Tile_X0_Y5.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X0_Y5.glb",
+      "features": "Meshes_GLB/Tile_X0_Y5.features.json",
+      "osm_timestamp": "2026-12-13T10:34:35Z",
+      "stats": {
+        "buildings": 1682,
+        "roads": 828,
+        "waterBodies": 2,
+        "waterways": 0,
+        "trees": 24,
+        "terrainTriangles": 64118
+      }
+    },
+    {
+      "col": 1,
+      "row": 5,
+      "bounds_m": [
+        -6000,
+        2000,
+        -4000,
+        4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X1_Y5.glb",
+        "Meshes_GLB/Tile_X1_Y5.features.json",
+        "Instances/Tile_X1_Y5.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X1_Y5.glb",
+      "features": "Meshes_GLB/Tile_X1_Y5.features.json",
+      "osm_timestamp": "2026-12-13T10:34:35Z",
+      "stats": {
+        "buildings": 3258,
+        "roads": 2828,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 1064,
+        "terrainTriangles": 159642
+      }
+    },
+    {
+      "col": 2,
+      "row": 5,
+      "bounds_m": [
+        -4000,
+        2000,
+        -2000,
+        4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X2_Y5.glb",
+        "Meshes_GLB/Tile_X2_Y5.features.json",
+        "Instances/Tile_X2_Y5.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X2_Y5.glb",
+      "features": "Meshes_GLB/Tile_X2_Y5.features.json",
+      "osm_timestamp": "2026-12-13T10:40:48Z",
+      "stats": {
+        "buildings": 1862,
+        "roads": 1393,
+        "waterBodies": 8,
+        "waterways": 0,
+        "trees": 334,
+        "terrainTriangles": 178678
+      }
+    },
+    {
+      "col": 3,
+      "row": 5,
+      "bounds_m": [
+        -2000,
+        2000,
+        0,
+        4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X3_Y5.glb",
+        "Meshes_GLB/Tile_X3_Y5.features.json",
+        "Instances/Tile_X3_Y5.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X3_Y5.glb",
+      "features": "Meshes_GLB/Tile_X3_Y5.features.json",
+      "osm_timestamp": "2026-12-13T10:42:48Z",
+      "stats": {
+        "buildings": 1059,
+        "roads": 1003,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 28,
+        "terrainTriangles": 133476
+      }
+    },
+    {
+      "col": 4,
+      "row": 5,
+      "bounds_m": [
+        0,
+        2000,
+        2000,
+        4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X4_Y5.glb",
+        "Meshes_GLB/Tile_X4_Y5.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X4_Y5.glb",
+      "features": "Meshes_GLB/Tile_X4_Y5.features.json",
+      "osm_timestamp": "2026-12-13T10:45:51Z",
+      "stats": {
+        "buildings": 476,
+        "roads": 653,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 84304
+      }
+    },
+    {
+      "col": 5,
+      "row": 5,
+      "bounds_m": [
+        2000,
+        2000,
+        4000,
+        4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X5_Y5.glb",
+        "Meshes_GLB/Tile_X5_Y5.features.json",
+        "Instances/Tile_X5_Y5.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X5_Y5.glb",
+      "features": "Meshes_GLB/Tile_X5_Y5.features.json",
+      "osm_timestamp": "2026-12-13T10:45:51Z",
+      "stats": {
+        "buildings": 704,
+        "roads": 834,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 2,
+        "terrainTriangles": 62630
+      }
+    },
+    {
+      "col": 6,
+      "row": 5,
+      "bounds_m": [
+        4000,
+        2000,
+        6000,
+        4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X6_Y5.glb",
+        "Meshes_GLB/Tile_X6_Y5.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X6_Y5.glb",
+      "features": "Meshes_GLB/Tile_X6_Y5.features.json",
+      "osm_timestamp": "2026-12-13T10:46:50Z",
+      "stats": {
+        "buildings": 993,
+        "roads": 713,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 85918
+      }
+    },
+    {
+      "col": 7,
+      "row": 5,
+      "bounds_m": [
+        6000,
+        2000,
+        8000,
+        4000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X7_Y5.glb",
+        "Meshes_GLB/Tile_X7_Y5.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X7_Y5.glb",
+      "features": "Meshes_GLB/Tile_X7_Y5.features.json",
+      "osm_timestamp": "2026-12-13T10:46:50Z",
+      "stats": {
+        "buildings": 710,
+        "roads": 609,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 61228
+      }
+    },
+    {
+      "col": 0,
+      "row": 6,
+      "bounds_m": [
+        -8000,
+        4000,
+        -6000,
+        6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X0_Y6.glb",
+        "Meshes_GLB/Tile_X0_Y6.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X0_Y6.glb",
+      "features": "Meshes_GLB/Tile_X0_Y6.features.json",
+      "osm_timestamp": "2026-12-13T10:46:50Z",
+      "stats": {
+        "buildings": 232,
+        "roads": 245,
+        "waterBodies": 1,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 1,
+      "row": 6,
+      "bounds_m": [
+        -6000,
+        4000,
+        -4000,
+        6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X1_Y6.glb",
+        "Meshes_GLB/Tile_X1_Y6.features.json",
+        "Instances/Tile_X1_Y6.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X1_Y6.glb",
+      "features": "Meshes_GLB/Tile_X1_Y6.features.json",
+      "osm_timestamp": "2026-12-13T10:46:50Z",
+      "stats": {
+        "buildings": 988,
+        "roads": 634,
+        "waterBodies": 1,
+        "waterways": 0,
+        "trees": 12,
+        "terrainTriangles": 59720
+      }
+    },
+    {
+      "col": 2,
+      "row": 6,
+      "bounds_m": [
+        -4000,
+        4000,
+        -2000,
+        6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X2_Y6.glb",
+        "Meshes_GLB/Tile_X2_Y6.features.json",
+        "Instances/Tile_X2_Y6.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X2_Y6.glb",
+      "features": "Meshes_GLB/Tile_X2_Y6.features.json",
+      "osm_timestamp": "2026-12-13T10:47:49Z",
+      "stats": {
+        "buildings": 429,
+        "roads": 645,
+        "waterBodies": 4,
+        "waterways": 0,
+        "trees": 38,
+        "terrainTriangles": 57932
+      }
+    },
+    {
+      "col": 3,
+      "row": 6,
+      "bounds_m": [
+        -2000,
+        4000,
+        0,
+        6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X3_Y6.glb",
+        "Meshes_GLB/Tile_X3_Y6.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X3_Y6.glb",
+      "features": "Meshes_GLB/Tile_X3_Y6.features.json",
+      "osm_timestamp": "2026-12-13T10:47:49Z",
+      "stats": {
+        "buildings": 78,
+        "roads": 205,
+        "waterBodies": 3,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 36464
+      }
+    },
+    {
+      "col": 4,
+      "row": 6,
+      "bounds_m": [
+        0,
+        4000,
+        2000,
+        6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X4_Y6.glb",
+        "Meshes_GLB/Tile_X4_Y6.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X4_Y6.glb",
+      "features": "Meshes_GLB/Tile_X4_Y6.features.json",
+      "osm_timestamp": "2026-12-13T10:48:48Z",
+      "stats": {
+        "buildings": 112,
+        "roads": 254,
+        "waterBodies": 1,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 40742
+      }
+    },
+    {
+      "col": 5,
+      "row": 6,
+      "bounds_m": [
+        2000,
+        4000,
+        4000,
+        6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X5_Y6.glb",
+        "Meshes_GLB/Tile_X5_Y6.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X5_Y6.glb",
+      "features": "Meshes_GLB/Tile_X5_Y6.features.json",
+      "osm_timestamp": "2026-12-13T10:48:48Z",
+      "stats": {
+        "buildings": 289,
+        "roads": 328,
+        "waterBodies": 2,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 54118
+      }
+    },
+    {
+      "col": 6,
+      "row": 6,
+      "bounds_m": [
+        4000,
+        4000,
+        6000,
+        6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X6_Y6.glb",
+        "Meshes_GLB/Tile_X6_Y6.features.json",
+        "Instances/Tile_X6_Y6.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X6_Y6.glb",
+      "features": "Meshes_GLB/Tile_X6_Y6.features.json",
+      "osm_timestamp": "2026-12-13T10:48:48Z",
+      "stats": {
+        "buildings": 473,
+        "roads": 759,
+        "waterBodies": 1,
+        "waterways": 0,
+        "trees": 1,
+        "terrainTriangles": 62682
+      }
+    },
+    {
+      "col": 7,
+      "row": 6,
+      "bounds_m": [
+        6000,
+        4000,
+        8000,
+        6000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X7_Y6.glb",
+        "Meshes_GLB/Tile_X7_Y6.features.json",
+        "Instances/Tile_X7_Y6.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X7_Y6.glb",
+      "features": "Meshes_GLB/Tile_X7_Y6.features.json",
+      "osm_timestamp": "2026-12-13T10:48:48Z",
+      "stats": {
+        "buildings": 427,
+        "roads": 914,
+        "waterBodies": 0,
+        "waterways": 0,
+        "trees": 159,
+        "terrainTriangles": 93230
+      }
+    },
+    {
+      "col": 0,
+      "row": 7,
+      "bounds_m": [
+        -8000,
+        6000,
+        -6000,
+        8000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X0_Y7.glb",
+        "Meshes_GLB/Tile_X0_Y7.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X0_Y7.glb",
+      "features": "Meshes_GLB/Tile_X0_Y7.features.json",
+      "osm_timestamp": "2026-12-13T10:46:50Z",
+      "stats": {
+        "buildings": 0,
+        "roads": 0,
+        "waterBodies": 1,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 1,
+      "row": 7,
+      "bounds_m": [
+        -6000,
+        6000,
+        -4000,
+        8000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X1_Y7.glb",
+        "Meshes_GLB/Tile_X1_Y7.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X1_Y7.glb",
+      "features": "Meshes_GLB/Tile_X1_Y7.features.json",
+      "osm_timestamp": "2026-12-13T10:46:50Z",
+      "stats": {
+        "buildings": 0,
+        "roads": 0,
+        "waterBodies": 1,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 2,
+      "row": 7,
+      "bounds_m": [
+        -4000,
+        6000,
+        -2000,
+        8000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X2_Y7.glb",
+        "Meshes_GLB/Tile_X2_Y7.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X2_Y7.glb",
+      "features": "Meshes_GLB/Tile_X2_Y7.features.json",
+      "osm_timestamp": "2026-12-13T10:47:49Z",
+      "stats": {
+        "buildings": 0,
+        "roads": 0,
+        "waterBodies": 1,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 3,
+      "row": 7,
+      "bounds_m": [
+        -2000,
+        6000,
+        0,
+        8000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X3_Y7.glb",
+        "Meshes_GLB/Tile_X3_Y7.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X3_Y7.glb",
+      "features": "Meshes_GLB/Tile_X3_Y7.features.json",
+      "osm_timestamp": "2026-12-13T10:47:49Z",
+      "stats": {
+        "buildings": 0,
+        "roads": 4,
+        "waterBodies": 1,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 4,
+      "row": 7,
+      "bounds_m": [
+        0,
+        6000,
+        2000,
+        8000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X4_Y7.glb",
+        "Meshes_GLB/Tile_X4_Y7.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X4_Y7.glb",
+      "features": "Meshes_GLB/Tile_X4_Y7.features.json",
+      "osm_timestamp": "2026-12-13T10:48:48Z",
+      "stats": {
+        "buildings": 0,
+        "roads": 0,
+        "waterBodies": 1,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 5,
+      "row": 7,
+      "bounds_m": [
+        2000,
+        6000,
+        4000,
+        8000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X5_Y7.glb",
+        "Meshes_GLB/Tile_X5_Y7.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X5_Y7.glb",
+      "features": "Meshes_GLB/Tile_X5_Y7.features.json",
+      "osm_timestamp": "2026-12-13T10:48:48Z",
+      "stats": {
+        "buildings": 9,
+        "roads": 16,
+        "waterBodies": 1,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 6,
+      "row": 7,
+      "bounds_m": [
+        4000,
+        6000,
+        6000,
+        8000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X6_Y7.glb",
+        "Meshes_GLB/Tile_X6_Y7.features.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X6_Y7.glb",
+      "features": "Meshes_GLB/Tile_X6_Y7.features.json",
+      "osm_timestamp": "2026-12-13T10:48:48Z",
+      "stats": {
+        "buildings": 290,
+        "roads": 161,
+        "waterBodies": 1,
+        "waterways": 0,
+        "trees": 0,
+        "terrainTriangles": 20000
+      }
+    },
+    {
+      "col": 7,
+      "row": 7,
+      "bounds_m": [
+        6000,
+        6000,
+        8000,
+        8000
+      ],
+      "files": [
+        "Meshes_GLB/Tile_X7_Y7.glb",
+        "Meshes_GLB/Tile_X7_Y7.features.json",
+        "Instances/Tile_X7_Y7.trees.json"
+      ],
+      "glb": "Meshes_GLB/Tile_X7_Y7.glb",
+      "features": "Meshes_GLB/Tile_X7_Y7.features.json",
+      "osm_timestamp": "2026-12-13T10:48:48Z",
+      "stats": {
+        "buildings": 408,
+        "roads": 215,
+        "waterBodies": 1,
+        "waterways": 0,
+        "trees": 4,
+        "terrainTriangles": 55582
+      }
+    }
+  ],
+  "dem": {
+    "name": "Copernicus GLO-30",
+    "zoom": 0,
+    "tiles": 1,
+    "attribution": "Elevation: Contains modified Copernicus data (2021), Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "resolution_m": 2
+  },
+  "heightmap": {
+    "file": "Heightmaps/Terrain_Heightmap_16bit.png",
+    "size": 1009,
+    "z_min_m": -13.678733825683594,
+    "z_max_m": 177.28233337402344,
+    "orientation": "row 0 = north",
+    "note": "Area is stretched to a square image; use extent_m for X/Y scale",
+    "unreal": {
+      "scale_z_percent": 37.29708343744278,
+      "location_z_m": 81.80325671372283,
+      "scale_xy_cm_per_quad": [
+        1587.3015873015875,
+        1587.3015873015875
+      ]
+    },
+    "unity": {
+      "file": "Heightmaps/Terrain_Heightmap_16bit_unity.raw",
+      "size": 1025,
+      "byte_order": "little-endian",
+      "depth_bits": 16,
+      "terrain_size_m": [
+        16000,
+        190.96106719970703,
+        16000
+      ],
+      "flip_vertically": false
+    }
+  },
+  "splatmaps": {
+    "size": 1009,
+    "layers": {
+      "road": "Heightmaps/Splat_road.png",
+      "water": "Heightmaps/Splat_water.png",
+      "green": "Heightmaps/Splat_green.png",
+      "built_up": "Heightmaps/Splat_built_up.png"
+    }
+  },
+  "instances": {
+    "trees": {
+      "files": "Instances/Tile_X#_Y#.trees.json",
+      "forest_scatter_spacing_m": 16,
+      "note": "OSM natural=tree nodes plus optional scatter inside forest/wood polygons; positions in the local CRS"
+    }
+  },
+  "tunnels_skipped_osm_ids": [
+    666648326
+  ],
+  "extras": {
+    "shellsHidden": 24,
+    "options": {
+      "treeModels": true,
+      "shrubs": true,
+      "hedges": true,
+      "fences": true,
+      "walls": true,
+      "lamps": true,
+      "signals": true,
+      "signs": true,
+      "busStops": true,
+      "benches": true,
+      "bins": true,
+      "crossings": true,
+      "markings": true,
+      "kerbs": true,
+      "parking": true,
+      "plazas": true,
+      "buildingParts": true,
+      "buildingColors": true,
+      "towers": true,
+      "powerLines": true,
+      "railMasts": true,
+      "platforms": true,
+      "shelters": true,
+      "tunnels": true,
+      "layerJunctions": true,
+      "pitches": true,
+      "playgrounds": true,
+      "pools": true,
+      "stadiums": true,
+      "tracks": true,
+      "golf": true,
+      "beaches": true,
+      "playEquipment": true,
+      "ski": true,
+      "memorials": true,
+      "shrines": true,
+      "windmills": true,
+      "lighthouses": true,
+      "churches": true,
+      "castles": true,
+      "orchards": true,
+      "vineyards": true,
+      "farmland": true,
+      "cemeteries": true,
+      "weirs": true,
+      "piers": true,
+      "cliffs": true,
+      "rocks": true,
+      "stones": true,
+      "dunes": true
+    },
+    "counts": {
+      "treeModels": 3081,
+      "treeModelsSkipped": 0,
+      "shrubs": 6,
+      "hedges": 38,
+      "fences": 48,
+      "walls": 1630,
+      "furniture": 2331,
+      "crossings": 4400,
+      "parkings": 208,
+      "plazas": 69,
+      "powerPoles": 568,
+      "powerLines": 92,
+      "catenary": 415,
+      "tunnels": 92,
+      "fields": 174,
+      "orchards": 6,
+      "castles": 8,
+      "structures": 16,
+      "pools": 570,
+      "pitchs": 424,
+      "playgrounds": 19,
+      "cemeteries": 25,
+      "shelters": 54,
+      "stadiums": 15,
+      "platforms": 93,
+      "tracks": 2,
+      "equipment": 28,
+      "churches": 2,
+      "rocks": 3,
+      "boulders": 1240,
+      "lighthouses": 1,
+      "piers": 27,
+      "beaches": 2
+    },
+    "note": "tree models are capped at 20000 per sector (treeModelsSkipped); every tree stays in Instances/*.trees.json"
+  },
+  "materials": [
+    "OSM_Terrain",
+    "OSM_Building_Wall",
+    "OSM_Building_Roof",
+    "OSM_Road",
+    "OSM_Path",
+    "OSM_Rail",
+    "OSM_Bridge",
+    "OSM_Water",
+    "OSM_Tree_Trunk",
+    "OSM_Tree_Leaves",
+    "OSM_Tree_Leaves_Conifer",
+    "OSM_Tree_Leaves_Poplar",
+    "OSM_Tree_Leaves_Bush",
+    "OSM_Hedge",
+    "OSM_Fence",
+    "OSM_Barrier_Wall",
+    "OSM_Metal",
+    "OSM_Sign",
+    "OSM_Wood",
+    "OSM_Bin",
+    "OSM_Marking",
+    "OSM_Curb",
+    "OSM_Parking",
+    "OSM_Plaza",
+    "OSM_Building_Roof_Plain",
+    "OSM_Tower",
+    "OSM_Wire",
+    "OSM_Tunnel",
+    "OSM_Concrete",
+    "OSM_Pitch_Grass",
+    "OSM_Pitch_Court",
+    "OSM_Playground",
+    "OSM_Pool",
+    "OSM_Field",
+    "OSM_Stone",
+    "OSM_Platform",
+    "OSM_Rock",
+    "OSM_Sand",
+    "OSM_Track",
+    "OSM_Golf_Green",
+    "OSM_Golf_Fairway",
+    "OSM_Snow"
+  ],
+  "timings": {
+    "osm_s": 1297,
+    "dem_s": 214.7,
+    "generate_s": 138.9,
+    "total_s": 1650.5
+  }
+}

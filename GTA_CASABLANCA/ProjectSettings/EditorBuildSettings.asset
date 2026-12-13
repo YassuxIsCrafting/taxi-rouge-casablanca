@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_Project/Scenes/Bootstrap.unity
+    guid: 375f69a3ba12c7c42ab7d4d382afe227
+  - enabled: 1
+    path: Assets/_Project/Scenes/MainMenu.unity
+    guid: c64bfb7f49b799749928f8091aaaad7a
+  - enabled: 1
+    path: Assets/_Project/Scenes/Casablanca_Map.unity
+    guid: b974b39886cb7f445aefdcd52f5f6b78
+  - enabled: 1
+    path: Assets/_Project/Scenes/Player_Test.unity
+    guid: 87c918981c9561243b9ff58ccb05a907
+  - enabled: 1
+    path: Assets/_Project/Scenes/Vehicle_Test.unity
+    guid: bfab47edd7bd2174c9c2c8d4364f4eb4
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 8f50bb05de870a446a7b8fabc0d0f711, type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

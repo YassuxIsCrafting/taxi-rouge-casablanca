@@ -1,0 +1,8001 @@
+{
+ "sector": {
+  "col": 2,
+  "row": 0
+ },
+ "features": [
+  {
+   "fid": 1,
+   "osm_id": 1116899127,
+   "type": "building",
+   "height": 8,
+   "z_min": 143.03008560192674,
+   "z_max": 153.03008560192674
+  },
+  {
+   "fid": 2,
+   "osm_id": 245044865,
+   "type": "building",
+   "name": "Mr.Bricolage",
+   "height": 8,
+   "z_min": 125.68382433120615,
+   "z_max": 135.68382433120615
+  },
+  {
+   "fid": 3,
+   "osm_id": 445399224,
+   "type": "building",
+   "height": 8,
+   "z_min": 124.13932022084626,
+   "z_max": 134.13932022084626
+  },
+  {
+   "fid": 4,
+   "osm_id": 591051671,
+   "type": "building",
+   "height": 8,
+   "z_min": 114.60437382998477,
+   "z_max": 124.60437382998477
+  },
+  {
+   "fid": 5,
+   "osm_id": 591051674,
+   "type": "building",
+   "name": "شل",
+   "height": 8,
+   "z_min": 120.16512618618572,
+   "z_max": 130.16512618618572
+  },
+  {
+   "fid": 6,
+   "osm_id": 591051677,
+   "type": "building",
+   "name": "Afriquia أفريقيا",
+   "height": 8,
+   "z_min": 126.3933416459206,
+   "z_max": 136.3933416459206
+  },
+  {
+   "fid": 7,
+   "osm_id": 745010984,
+   "type": "building",
+   "height": 8,
+   "z_min": 113.38225244475021,
+   "z_max": 123.38225244475021
+  },
+  {
+   "fid": 8,
+   "osm_id": 1057612990,
+   "type": "building",
+   "name": "Hilton Garden Inn Casablanca Sud",
+   "height": 8,
+   "z_min": 111.28083305365706,
+   "z_max": 121.28083305365706
+  },
+  {
+   "fid": 9,
+   "osm_id": 1106170164,
+   "type": "building",
+   "height": 8,
+   "z_min": 144.10515200857498,
+   "z_max": 154.10515200857498
+  },
+  {
+   "fid": 10,
+   "osm_id": 1106170165,
+   "type": "building",
+   "height": 8,
+   "z_min": 143.68541672529525,
+   "z_max": 153.68541672529525
+  },
+  {
+   "fid": 11,
+   "osm_id": 1106170166,
+   "type": "building",
+   "height": 8,
+   "z_min": 130.04277948946054,
+   "z_max": 140.04277948946054
+  },
+  {
+   "fid": 12,
+   "osm_id": 1106170167,
+   "type": "building",
+   "height": 8,
+   "z_min": 133.0151436644894,
+   "z_max": 143.0151436644894
+  },
+  {
+   "fid": 13,
+   "osm_id": 1106170168,
+   "type": "building",
+   "height": 8,
+   "z_min": 132.67043303800511,
+   "z_max": 142.67043303800511
+  },
+  {
+   "fid": 14,
+   "osm_id": 1106170169,
+   "type": "building",
+   "height": 8,
+   "z_min": 131.95680351677487,
+   "z_max": 141.95680351677487
+  },
+  {
+   "fid": 15,
+   "osm_id": 1106170171,
+   "type": "building",
+   "name": "Kitea",
+   "height": 8,
+   "z_min": 126.04066629659363,
+   "z_max": 136.04066629659363
+  },
+  {
+   "fid": 16,
+   "osm_id": 1106170172,
+   "type": "building",
+   "height": 8,
+   "z_min": 120.99244673732133,
+   "z_max": 130.99244673732133
+  },
+  {
+   "fid": 17,
+   "osm_id": 1106170173,
+   "type": "building",
+   "height": 8,
+   "z_min": 120.97984903596307,
+   "z_max": 130.97984903596307
+  },
+  {
+   "fid": 18,
+   "osm_id": 1106170174,
+   "type": "building",
+   "height": 8,
+   "z_min": 130.8400040271653,
+   "z_max": 140.8400040271653
+  },
+  {
+   "fid": 19,
+   "osm_id": 1106170175,
+   "type": "building",
+   "height": 8,
+   "z_min": 114.01853652972494,
+   "z_max": 124.01853652972494
+  },
+  {
+   "fid": 20,
+   "osm_id": 1116899128,
+   "type": "building",
+   "height": 8,
+   "z_min": 143.97902499296302,
+   "z_max": 153.97902499296302
+  },
+  {
+   "fid": 21,
+   "osm_id": 1116899129,
+   "type": "building",
+   "height": 8,
+   "z_min": 145.4415122698277,
+   "z_max": 155.4415122698277
+  },
+  {
+   "fid": 22,
+   "osm_id": 1116899130,
+   "type": "building",
+   "height": 8,
+   "z_min": 142.79098810803114,
+   "z_max": 152.79098810803114
+  },
+  {
+   "fid": 23,
+   "osm_id": 1116899131,
+   "type": "building",
+   "height": 8,
+   "z_min": 143.72602601166204,
+   "z_max": 153.72602601166204
+  },
+  {
+   "fid": 24,
+   "osm_id": 1191387741,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.89872064530942,
+   "z_max": 152.89872064530942
+  },
+  {
+   "fid": 25,
+   "osm_id": 1191387742,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.9463598342892,
+   "z_max": 152.9463598342892
+  },
+  {
+   "fid": 26,
+   "osm_id": 1191387743,
+   "type": "building",
+   "height": 6,
+   "z_min": 145.23202752091493,
+   "z_max": 153.23202752091493
+  },
+  {
+   "fid": 27,
+   "osm_id": 1191387744,
+   "type": "building",
+   "height": 6,
+   "z_min": 145.2702830452714,
+   "z_max": 153.2702830452714
+  },
+  {
+   "fid": 28,
+   "osm_id": 1191387745,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.8139720597556,
+   "z_max": 152.8139720597556
+  },
+  {
+   "fid": 29,
+   "osm_id": 1191387746,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.8532249058669,
+   "z_max": 152.8532249058669
+  },
+  {
+   "fid": 30,
+   "osm_id": 1191387747,
+   "type": "building",
+   "height": 6,
+   "z_min": 145.24196295781422,
+   "z_max": 153.24196295781422
+  },
+  {
+   "fid": 31,
+   "osm_id": 1191387748,
+   "type": "building",
+   "height": 6,
+   "z_min": 145.4654670631592,
+   "z_max": 153.4654670631592
+  },
+  {
+   "fid": 32,
+   "osm_id": 1191387749,
+   "type": "building",
+   "height": 6,
+   "z_min": 145.19714904492403,
+   "z_max": 153.19714904492403
+  },
+  {
+   "fid": 33,
+   "osm_id": 1191387750,
+   "type": "building",
+   "height": 6,
+   "z_min": 145.13873583862866,
+   "z_max": 153.13873583862866
+  },
+  {
+   "fid": 34,
+   "osm_id": 1191387751,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.50657916799204,
+   "z_max": 152.50657916799204
+  },
+  {
+   "fid": 35,
+   "osm_id": 1191387752,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.52557904244523,
+   "z_max": 152.52557904244523
+  },
+  {
+   "fid": 36,
+   "osm_id": 1191387753,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.4498377292798,
+   "z_max": 152.4498377292798
+  },
+  {
+   "fid": 37,
+   "osm_id": 1191387754,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.46103565731391,
+   "z_max": 152.46103565731391
+  },
+  {
+   "fid": 38,
+   "osm_id": 1191387755,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.2656985495913,
+   "z_max": 152.2656985495913
+  },
+  {
+   "fid": 39,
+   "osm_id": 1191387756,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.2383076392848,
+   "z_max": 152.2383076392848
+  },
+  {
+   "fid": 40,
+   "osm_id": 1191387757,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.37731379845442,
+   "z_max": 152.37731379845442
+  },
+  {
+   "fid": 41,
+   "osm_id": 1191387758,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.33863799598763,
+   "z_max": 152.33863799598763
+  },
+  {
+   "fid": 42,
+   "osm_id": 1191387772,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.90308701743334,
+   "z_max": 152.90308701743334
+  },
+  {
+   "fid": 43,
+   "osm_id": 1191387773,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.90990369978482,
+   "z_max": 152.90990369978482
+  },
+  {
+   "fid": 44,
+   "osm_id": 1191387774,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.1336718237401,
+   "z_max": 152.1336718237401
+  },
+  {
+   "fid": 45,
+   "osm_id": 1191387775,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.28261301204537,
+   "z_max": 152.28261301204537
+  },
+  {
+   "fid": 46,
+   "osm_id": 1191387776,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.37198862030075,
+   "z_max": 152.37198862030075
+  },
+  {
+   "fid": 47,
+   "osm_id": 1191387777,
+   "type": "building",
+   "height": 6,
+   "z_min": 144.35520842122426,
+   "z_max": 152.35520842122426
+  },
+  {
+   "fid": 48,
+   "osm_id": 1191387778,
+   "type": "building",
+   "height": 6,
+   "z_min": 143.9885022647316,
+   "z_max": 151.9885022647316
+  },
+  {
+   "fid": 49,
+   "osm_id": 1191387779,
+   "type": "building",
+   "height": 6,
+   "z_min": 143.95404082151782,
+   "z_max": 151.95404082151782
+  },
+  {
+   "fid": 50,
+   "osm_id": 1191387780,
+   "type": "building",
+   "height": 6,
+   "z_min": 143.70697945179649,
+   "z_max": 151.70697945179649
+  },
+  {
+   "fid": 51,
+   "osm_id": 1191387781,
+   "type": "building",
+   "height": 6,
+   "z_min": 143.65960604925758,
+   "z_max": 151.65960604925758
+  },
+  {
+   "fid": 52,
+   "osm_id": 1191387782,
+   "type": "building",
+   "height": 6,
+   "z_min": 143.20355956767173,
+   "z_max": 151.20355956767173
+  },
+  {
+   "fid": 53,
+   "osm_id": 1191387783,
+   "type": "building",
+   "height": 6,
+   "z_min": 143.18734862207853,
+   "z_max": 151.18734862207853
+  },
+  {
+   "fid": 54,
+   "osm_id": 1191387784,
+   "type": "building",
+   "height": 6,
+   "z_min": 143.01270465184385,
+   "z_max": 151.01270465184385
+  },
+  {
+   "fid": 55,
+   "osm_id": 1191387785,
+   "type": "building",
+   "height": 6,
+   "z_min": 142.9922822252234,
+   "z_max": 150.9922822252234
+  },
+  {
+   "fid": 56,
+   "osm_id": 1191387786,
+   "type": "building",
+   "height": 6,
+   "z_min": 142.5458280541766,
+   "z_max": 150.5458280541766
+  },
+  {
+   "fid": 57,
+   "osm_id": 1191387787,
+   "type": "building",
+   "height": 6,
+   "z_min": 142.68241737226788,
+   "z_max": 150.68241737226788
+  },
+  {
+   "fid": 58,
+   "osm_id": 1191387788,
+   "type": "building",
+   "height": 6,
+   "z_min": 143.36017352230246,
+   "z_max": 151.36017352230246
+  },
+  {
+   "fid": 59,
+   "osm_id": 1191387789,
+   "type": "building",
+   "height": 6,
+   "z_min": 143.41660587408393,
+   "z_max": 151.41660587408393
+  },
+  {
+   "fid": 60,
+   "osm_id": 1191387790,
+   "type": "building",
+   "height": 6,
+   "z_min": 142.59952124477192,
+   "z_max": 150.59952124477192
+  },
+  {
+   "fid": 61,
+   "osm_id": 1191387791,
+   "type": "building",
+   "height": 6,
+   "z_min": 143.00662809834418,
+   "z_max": 151.00662809834418
+  },
+  {
+   "fid": 62,
+   "osm_id": 1191387792,
+   "type": "building",
+   "height": 8,
+   "z_min": 127.47648667366187,
+   "z_max": 137.47648667366187
+  },
+  {
+   "fid": 63,
+   "osm_id": 1191387793,
+   "type": "building",
+   "height": 8,
+   "z_min": 127.3993860934915,
+   "z_max": 137.3993860934915
+  },
+  {
+   "fid": 64,
+   "osm_id": 1191387794,
+   "type": "building",
+   "height": 8,
+   "z_min": 128.94473296617528,
+   "z_max": 138.94473296617528
+  },
+  {
+   "fid": 65,
+   "osm_id": 1191387795,
+   "type": "building",
+   "height": 8,
+   "z_min": 129.7771170588802,
+   "z_max": 139.7771170588802
+  },
+  {
+   "fid": 66,
+   "osm_id": 1191387796,
+   "type": "building",
+   "height": 8,
+   "z_min": 131.09342201226514,
+   "z_max": 141.09342201226514
+  },
+  {
+   "fid": 67,
+   "osm_id": 1409711713,
+   "type": "building",
+   "height": 6.400000000000006,
+   "z_min": 138.29408346693253,
+   "z_max": 146.69408346693254
+  },
+  {
+   "fid": 68,
+   "osm_id": 1456651894,
+   "type": "building",
+   "height": 8,
+   "z_min": 116.98098995012913,
+   "z_max": 126.98098995012913
+  },
+  {
+   "fid": 69,
+   "osm_id": 141095205,
+   "type": "road",
+   "name": "Autoroute Rabat - Safi الطريق السيار الرباط - آسفي",
+   "highway": "motorway",
+   "z_min": 125.00219567190736,
+   "z_max": 131.1624893728243
+  },
+  {
+   "fid": 70,
+   "osm_id": 409938468,
+   "type": "road",
+   "name": "Autoroute Rabat - Safi الطريق السيار الرباط - آسفي",
+   "highway": "motorway",
+   "z_min": 125.61974634155938,
+   "z_max": 131.42016959990102
+  },
+  {
+   "fid": 71,
+   "osm_id": 90203671,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 140.89744012671363,
+   "z_max": 146.99709465820882
+  },
+  {
+   "fid": 72,
+   "osm_id": 90203764,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 125.40249459961586,
+   "z_max": 129.26402311669364
+  },
+  {
+   "fid": 73,
+   "osm_id": 292126164,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 116.42941416027067,
+   "z_max": 123.8451910295208
+  },
+  {
+   "fid": 74,
+   "osm_id": 326409258,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 141.80566603562758,
+   "z_max": 149.4754532181762
+  },
+  {
+   "fid": 75,
+   "osm_id": 391636671,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 151.8824203379725,
+   "z_max": 152.6198157319442
+  },
+  {
+   "fid": 76,
+   "osm_id": 392187164,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 124.67086076332734,
+   "z_max": 128.778135727607
+  },
+  {
+   "fid": 77,
+   "osm_id": 707301377,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 123.14404902726204,
+   "z_max": 125.79176269265682
+  },
+  {
+   "fid": 78,
+   "osm_id": 708902207,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 118.72949413458865,
+   "z_max": 124.54319671746082
+  },
+  {
+   "fid": 79,
+   "osm_id": 708902208,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 122.00418683219634,
+   "z_max": 123.53395931964492
+  },
+  {
+   "fid": 80,
+   "osm_id": 708902209,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 124.64410264911876,
+   "z_max": 125.52856418905331
+  },
+  {
+   "fid": 81,
+   "osm_id": 708902218,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 126.483433198534,
+   "z_max": 134.81862394813442
+  },
+  {
+   "fid": 82,
+   "osm_id": 745010989,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 124.53259166605396,
+   "z_max": 125.1124887725628
+  },
+  {
+   "fid": 83,
+   "osm_id": 1055640817,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 125.26680157958681,
+   "z_max": 126.6715167556526
+  },
+  {
+   "fid": 84,
+   "osm_id": 1055645168,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 125.1579714811963,
+   "z_max": 126.45604525540485
+  },
+  {
+   "fid": 85,
+   "osm_id": 1059738171,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 126.45528212764002,
+   "z_max": 126.4839114566754
+  },
+  {
+   "fid": 86,
+   "osm_id": 1182885504,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 129.738491499022,
+   "z_max": 135.00713107298844
+  },
+  {
+   "fid": 87,
+   "osm_id": 1182885504,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 129.24138771806892,
+   "z_max": 134.99669078393265
+  },
+  {
+   "fid": 88,
+   "osm_id": 1182885513,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 150.7408308713686,
+   "z_max": 152.04212027057096
+  },
+  {
+   "fid": 89,
+   "osm_id": 1420185606,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 125.68012470060708,
+   "z_max": 129.2282463968183
+  },
+  {
+   "fid": 90,
+   "osm_id": 1571017336,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 120.8985045796009,
+   "z_max": 121.78804598709743
+  },
+  {
+   "fid": 91,
+   "osm_id": 1571017340,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 121.61823252210247,
+   "z_max": 125.29707342811294
+  },
+  {
+   "fid": 92,
+   "osm_id": 109320980,
+   "type": "road",
+   "highway": "footway",
+   "z_min": 133.05664166603103,
+   "z_max": 133.28509652910233
+  },
+  {
+   "fid": 93,
+   "osm_id": 155615883,
+   "type": "road",
+   "name": "Autoroute Casablanca-Agadir الطريق السيار الدار البيضاء-أكادير",
+   "highway": "motorway",
+   "z_min": 127.20301151681748,
+   "z_max": 132.19651688043257
+  },
+  {
+   "fid": 94,
+   "osm_id": 176911243,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 126.79159395150388,
+   "z_max": 131.50825170713435
+  },
+  {
+   "fid": 95,
+   "osm_id": 176911249,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 123.87586944502847,
+   "z_max": 125.91629902454538
+  },
+  {
+   "fid": 96,
+   "osm_id": 176911253,
+   "type": "road",
+   "highway": "service",
+   "z_min": 125.17907460554031,
+   "z_max": 132.04908225172014
+  },
+  {
+   "fid": 97,
+   "osm_id": 176911254,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 110.7960145860608,
+   "z_max": 112.1089743551432
+  },
+  {
+   "fid": 98,
+   "osm_id": 180501123,
+   "type": "road",
+   "name": "voie les arénes",
+   "highway": "residential",
+   "z_min": 137.91306948091406,
+   "z_max": 149.2681713965695
+  },
+  {
+   "fid": 99,
+   "osm_id": 284293874,
+   "type": "road",
+   "name": "Autoroute Casablanca-Agadir الطريق السيار الدار البيضاء-أكادير",
+   "highway": "motorway",
+   "z_min": 127.39004135814227,
+   "z_max": 129.1078927705943
+  },
+  {
+   "fid": 100,
+   "osm_id": 298811358,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 142.98580426094134,
+   "z_max": 144.98274646561777
+  },
+  {
+   "fid": 101,
+   "osm_id": 298811359,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 127.87479512789339,
+   "z_max": 129.3621107492349
+  },
+  {
+   "fid": 102,
+   "osm_id": 298811366,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 144.24776195985203,
+   "z_max": 149.37063025300284
+  },
+  {
+   "fid": 103,
+   "osm_id": 298811386,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 128.47605406985406,
+   "z_max": 144.84827456028177
+  },
+  {
+   "fid": 104,
+   "osm_id": 298811397,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 143.80652232660518,
+   "z_max": 148.96600695069154
+  },
+  {
+   "fid": 105,
+   "osm_id": 298811398,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 128.0477472610776,
+   "z_max": 129.32932493081486
+  },
+  {
+   "fid": 106,
+   "osm_id": 298811411,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 128.0363934935478,
+   "z_max": 129.01612638811676
+  },
+  {
+   "fid": 107,
+   "osm_id": 298811413,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 142.91685516447876,
+   "z_max": 144.65038855724885
+  },
+  {
+   "fid": 108,
+   "osm_id": 298811419,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 128.55208625074613,
+   "z_max": 144.82624896902246
+  },
+  {
+   "fid": 109,
+   "osm_id": 298811423,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 137.90780367166482,
+   "z_max": 147.51258620318168
+  },
+  {
+   "fid": 110,
+   "osm_id": 298811427,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 128.67760284855657,
+   "z_max": 137.3514446916718
+  },
+  {
+   "fid": 111,
+   "osm_id": 298811428,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 142.674504309534,
+   "z_max": 144.50458383622447
+  },
+  {
+   "fid": 112,
+   "osm_id": 298811439,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 128.819779330581,
+   "z_max": 136.57260872689656
+  },
+  {
+   "fid": 113,
+   "osm_id": 315888889,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 124.78028049241148,
+   "z_max": 128.29840142901998
+  },
+  {
+   "fid": 114,
+   "osm_id": 315888905,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 125.47300773551324,
+   "z_max": 146.33139351776694
+  },
+  {
+   "fid": 115,
+   "osm_id": 326451948,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 134.18261478090196,
+   "z_max": 135.43253100113816
+  },
+  {
+   "fid": 116,
+   "osm_id": 326451949,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 138.51161287193065,
+   "z_max": 145.80176780599626
+  },
+  {
+   "fid": 117,
+   "osm_id": 326451951,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 134.26619297351365,
+   "z_max": 135.8927771928477
+  },
+  {
+   "fid": 118,
+   "osm_id": 326451952,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 125.84424353411006,
+   "z_max": 134.3337473167159
+  },
+  {
+   "fid": 119,
+   "osm_id": 341222693,
+   "type": "road",
+   "name": "allée oxygen",
+   "highway": "residential",
+   "z_min": 136.34156097898966,
+   "z_max": 150.88375910345988
+  },
+  {
+   "fid": 120,
+   "osm_id": 341222695,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 144.23357132680493,
+   "z_max": 145.28717972613305
+  },
+  {
+   "fid": 121,
+   "osm_id": 341222705,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 145.9624854211428,
+   "z_max": 147.86698120262733
+  },
+  {
+   "fid": 122,
+   "osm_id": 389967912,
+   "type": "road",
+   "highway": "track",
+   "z_min": 125.94885479055877,
+   "z_max": 137.48102988714555
+  },
+  {
+   "fid": 123,
+   "osm_id": 389967915,
+   "type": "road",
+   "highway": "footway",
+   "z_min": 132.918964445662,
+   "z_max": 134.05138630287038
+  },
+  {
+   "fid": 124,
+   "osm_id": 389967925,
+   "type": "road",
+   "highway": "living_street",
+   "z_min": 130.16020733054387,
+   "z_max": 137.547435270822
+  },
+  {
+   "fid": 125,
+   "osm_id": 389967932,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 137.26333143530312,
+   "z_max": 146.1583936829623
+  },
+  {
+   "fid": 126,
+   "osm_id": 389967942,
+   "type": "road",
+   "highway": "track",
+   "z_min": 133.865721318601,
+   "z_max": 138.89878032784077
+  },
+  {
+   "fid": 127,
+   "osm_id": 389967944,
+   "type": "road",
+   "highway": "footway",
+   "z_min": 133.89978228611255,
+   "z_max": 133.94274069442605
+  },
+  {
+   "fid": 128,
+   "osm_id": 403685658,
+   "type": "road",
+   "highway": "track",
+   "z_min": 133.20052515390657,
+   "z_max": 145.50400293474254
+  },
+  {
+   "fid": 129,
+   "osm_id": 403685662,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 145.9346059148425,
+   "z_max": 150.83045855446628
+  },
+  {
+   "fid": 130,
+   "osm_id": 405650567,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 120.05710263791923,
+   "z_max": 127.01440207836434
+  },
+  {
+   "fid": 131,
+   "osm_id": 405650609,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 137.23060135402517,
+   "z_max": 147.2249236795373
+  },
+  {
+   "fid": 132,
+   "osm_id": 408902528,
+   "type": "road",
+   "name": "Autoroute Casablanca-Agadir الطريق السيار الدار البيضاء-أكادير",
+   "highway": "motorway",
+   "z_min": 127.43402662467895,
+   "z_max": 131.9257003250494
+  },
+  {
+   "fid": 133,
+   "osm_id": 408902531,
+   "type": "road",
+   "name": "Autoroute Casablanca-Agadir الطريق السيار الدار البيضاء-أكادير",
+   "highway": "motorway",
+   "z_min": 127.70025917116672,
+   "z_max": 128.4903972589177
+  },
+  {
+   "fid": 134,
+   "osm_id": 408902545,
+   "type": "road",
+   "name": "Route de Nouaceur طريق النواصر",
+   "highway": "trunk",
+   "z_min": 116.85267716948663,
+   "z_max": 129.76728530707345
+  },
+  {
+   "fid": 135,
+   "osm_id": 409938393,
+   "type": "road",
+   "name": "Autoroute Rabat - Safi الطريق السيار الرباط - آسفي",
+   "highway": "motorway",
+   "z_min": 123.82151743174562,
+   "z_max": 130.6940027397192
+  },
+  {
+   "fid": 136,
+   "osm_id": 423231667,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 125.51401021221749,
+   "z_max": 125.95821895649365
+  },
+  {
+   "fid": 137,
+   "osm_id": 423231671,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 125.76292075973673,
+   "z_max": 125.84288720921636
+  },
+  {
+   "fid": 138,
+   "osm_id": 423231687,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 125.15252665378077,
+   "z_max": 125.78255924342044
+  },
+  {
+   "fid": 139,
+   "osm_id": 423231711,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 124.63138781522858,
+   "z_max": 126.66203137030921
+  },
+  {
+   "fid": 140,
+   "osm_id": 423231722,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 124.55674917519362,
+   "z_max": 125.57667258007648
+  },
+  {
+   "fid": 141,
+   "osm_id": 445399218,
+   "type": "road",
+   "highway": "service",
+   "z_min": 120.95447692288745,
+   "z_max": 122.14390571976908
+  },
+  {
+   "fid": 142,
+   "osm_id": 445399229,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 137.37418331722293,
+   "z_max": 147.27660607727444
+  },
+  {
+   "fid": 143,
+   "osm_id": 445399232,
+   "type": "road",
+   "highway": "service",
+   "z_min": 118.93755080788355,
+   "z_max": 132.5516882756594
+  },
+  {
+   "fid": 144,
+   "osm_id": 445399235,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 120.19366972261723,
+   "z_max": 126.79200737841424
+  },
+  {
+   "fid": 145,
+   "osm_id": 463103524,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 134.36460649226,
+   "z_max": 150.70401471817848
+  },
+  {
+   "fid": 146,
+   "osm_id": 463103549,
+   "type": "road",
+   "highway": "track",
+   "z_min": 143.24276638102663,
+   "z_max": 145.0783337956159
+  },
+  {
+   "fid": 147,
+   "osm_id": 463281304,
+   "type": "road",
+   "highway": "service",
+   "z_min": 126.78131958630983,
+   "z_max": 129.69191720327245
+  },
+  {
+   "fid": 148,
+   "osm_id": 463281354,
+   "type": "road",
+   "highway": "service",
+   "z_min": 117.16356872645505,
+   "z_max": 123.03862358625037
+  },
+  {
+   "fid": 149,
+   "osm_id": 466541300,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 126.17484678156247,
+   "z_max": 146.04116306860342
+  },
+  {
+   "fid": 150,
+   "osm_id": 466940084,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 126.17298083014298,
+   "z_max": 128.50596061521327
+  },
+  {
+   "fid": 151,
+   "osm_id": 466940085,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 120.82520562620292,
+   "z_max": 126.45339092382578
+  },
+  {
+   "fid": 152,
+   "osm_id": 466940086,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 126.08005416462562,
+   "z_max": 126.99117766291327
+  },
+  {
+   "fid": 153,
+   "osm_id": 466941390,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 127.3582991339138,
+   "z_max": 143.42609677905963
+  },
+  {
+   "fid": 154,
+   "osm_id": 470810578,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 143.42297940217702,
+   "z_max": 145.08647695931342
+  },
+  {
+   "fid": 155,
+   "osm_id": 486894059,
+   "type": "road",
+   "name": "Autoroute Rabat - Safi الطريق السيار الرباط - آسفي",
+   "highway": "motorway",
+   "z_min": 127.99506733239787,
+   "z_max": 145.06129769050932
+  },
+  {
+   "fid": 156,
+   "osm_id": 486894063,
+   "type": "road",
+   "name": "Route de Nouaceur طريق النواصر",
+   "highway": "trunk",
+   "z_min": 116.5747354671946,
+   "z_max": 129.26360564858712
+  },
+  {
+   "fid": 157,
+   "osm_id": 486894967,
+   "type": "road",
+   "name": "Autoroute Rabat - Safi الطريق السيار الرباط - آسفي",
+   "highway": "motorway",
+   "z_min": 124.3806626584406,
+   "z_max": 127.3094550294955
+  },
+  {
+   "fid": 158,
+   "osm_id": 575734959,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 120.10429570472334,
+   "z_max": 124.75941803064079
+  },
+  {
+   "fid": 159,
+   "osm_id": 579701112,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 127.52117486155547,
+   "z_max": 130.53737748766923
+  },
+  {
+   "fid": 160,
+   "osm_id": 590606756,
+   "type": "road",
+   "name": "Autoroute Casablanca-Agadir الطريق السيار الدار البيضاء-أكادير",
+   "highway": "motorway",
+   "z_min": 128.81576151750966,
+   "z_max": 144.1135979388519
+  },
+  {
+   "fid": 161,
+   "osm_id": 591051668,
+   "type": "road",
+   "highway": "service",
+   "z_min": 122.18469411237714,
+   "z_max": 123.50571412019777
+  },
+  {
+   "fid": 162,
+   "osm_id": 604048258,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 137.0919113436236,
+   "z_max": 147.78306457614838
+  },
+  {
+   "fid": 163,
+   "osm_id": 625865816,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 143.30322393842923,
+   "z_max": 144.4636273113837
+  },
+  {
+   "fid": 164,
+   "osm_id": 625865857,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 138.75658212672653,
+   "z_max": 142.10669072411125
+  },
+  {
+   "fid": 165,
+   "osm_id": 625865861,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 144.1931018610944,
+   "z_max": 147.68448609219993
+  },
+  {
+   "fid": 166,
+   "osm_id": 625865886,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 143.089725487295,
+   "z_max": 148.1932379691744
+  },
+  {
+   "fid": 167,
+   "osm_id": 625865892,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 139.74883238523844,
+   "z_max": 140.63033488309003
+  },
+  {
+   "fid": 168,
+   "osm_id": 625865937,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 138.93232662557455,
+   "z_max": 143.29480608549895
+  },
+  {
+   "fid": 169,
+   "osm_id": 625865965,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 121.04315844979219,
+   "z_max": 134.1357740112459
+  },
+  {
+   "fid": 170,
+   "osm_id": 625865983,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 121.62647453038815,
+   "z_max": 137.58645497087943
+  },
+  {
+   "fid": 171,
+   "osm_id": 625865992,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 135.99786734140866,
+   "z_max": 144.2135068361223
+  },
+  {
+   "fid": 172,
+   "osm_id": 690078353,
+   "type": "road",
+   "highway": "service",
+   "z_min": 124.1848811016222,
+   "z_max": 129.65229585676423
+  },
+  {
+   "fid": 173,
+   "osm_id": 707282494,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 111.98895178112902,
+   "z_max": 120.3038987398167
+  },
+  {
+   "fid": 174,
+   "osm_id": 707282495,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 119.24938117622315,
+   "z_max": 127.44379639584304
+  },
+  {
+   "fid": 175,
+   "osm_id": 707316874,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 137.4122278686271,
+   "z_max": 138.05059527047717
+  },
+  {
+   "fid": 176,
+   "osm_id": 707316875,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 136.81284757458212,
+   "z_max": 137.59914822513247
+  },
+  {
+   "fid": 177,
+   "osm_id": 707316876,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 144.05005911984983,
+   "z_max": 148.28320348132564
+  },
+  {
+   "fid": 178,
+   "osm_id": 707316877,
+   "type": "road",
+   "highway": "track",
+   "z_min": 139.89243672156968,
+   "z_max": 149.34226490775356
+  },
+  {
+   "fid": 179,
+   "osm_id": 707333998,
+   "type": "road",
+   "highway": "track",
+   "z_min": 133.90115585673428,
+   "z_max": 137.39811528580663
+  },
+  {
+   "fid": 180,
+   "osm_id": 707333999,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 133.65219478834956,
+   "z_max": 144.03621533739957
+  },
+  {
+   "fid": 181,
+   "osm_id": 707334000,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 121.27564670442892,
+   "z_max": 121.78670076263838
+  },
+  {
+   "fid": 182,
+   "osm_id": 707334001,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 142.85711828847172,
+   "z_max": 144.34333642828406
+  },
+  {
+   "fid": 183,
+   "osm_id": 707334002,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 143.42994487487323,
+   "z_max": 144.4709278871943
+  },
+  {
+   "fid": 184,
+   "osm_id": 707361737,
+   "type": "road",
+   "highway": "service",
+   "z_min": 126.14138161970392,
+   "z_max": 128.32510235918565
+  },
+  {
+   "fid": 185,
+   "osm_id": 707361738,
+   "type": "road",
+   "highway": "service",
+   "z_min": 129.08477964211218,
+   "z_max": 129.20133147308962
+  },
+  {
+   "fid": 186,
+   "osm_id": 707361739,
+   "type": "road",
+   "highway": "service",
+   "z_min": 127.18636497776065,
+   "z_max": 127.6578923558922
+  },
+  {
+   "fid": 187,
+   "osm_id": 707361740,
+   "type": "road",
+   "highway": "service",
+   "z_min": 123.91853787421284,
+   "z_max": 129.29389966236138
+  },
+  {
+   "fid": 188,
+   "osm_id": 707378250,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 145.0966107813057,
+   "z_max": 146.67944337877879
+  },
+  {
+   "fid": 189,
+   "osm_id": 707378251,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 146.41611592007084,
+   "z_max": 147.57343175836144
+  },
+  {
+   "fid": 190,
+   "osm_id": 708902216,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 141.51174912807204,
+   "z_max": 142.6278107149933
+  },
+  {
+   "fid": 191,
+   "osm_id": 719389984,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 137.22680797610965,
+   "z_max": 144.8891957153871
+  },
+  {
+   "fid": 192,
+   "osm_id": 726126095,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 131.853962716718,
+   "z_max": 132.25367693825592
+  },
+  {
+   "fid": 193,
+   "osm_id": 726126096,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 134.5266501847851,
+   "z_max": 135.01940016274662
+  },
+  {
+   "fid": 194,
+   "osm_id": 738024271,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 143.41858126459996,
+   "z_max": 144.47666443066223
+  },
+  {
+   "fid": 195,
+   "osm_id": 739946665,
+   "type": "road",
+   "highway": "unclassified",
+   "z_min": 142.4446085276179,
+   "z_max": 143.4445966284509
+  },
+  {
+   "fid": 196,
+   "osm_id": 745010982,
+   "type": "road",
+   "highway": "service",
+   "z_min": 112.94293318831917,
+   "z_max": 114.93588180665495
+  },
+  {
+   "fid": 197,
+   "osm_id": 745010985,
+   "type": "road",
+   "highway": "service",
+   "z_min": 113.7777124702583,
+   "z_max": 116.96183693633849
+  },
+  {
+   "fid": 198,
+   "osm_id": 745010986,
+   "type": "road",
+   "highway": "service",
+   "z_min": 116.00403006476633,
+   "z_max": 118.73677436459535
+  },
+  {
+   "fid": 199,
+   "osm_id": 745070785,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 129.05759983761274,
+   "z_max": 130.1599682223993
+  },
+  {
+   "fid": 200,
+   "osm_id": 745094022,
+   "type": "road",
+   "highway": "track",
+   "z_min": 125.73002330284963,
+   "z_max": 133.93042958188488
+  },
+  {
+   "fid": 201,
+   "osm_id": 834173246,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 133.56086982818368,
+   "z_max": 144.08483197532811
+  },
+  {
+   "fid": 202,
+   "osm_id": 834173247,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 141.67051025646316,
+   "z_max": 144.94114827231448
+  },
+  {
+   "fid": 203,
+   "osm_id": 834173248,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 137.63549015569407,
+   "z_max": 139.56489602740217
+  },
+  {
+   "fid": 204,
+   "osm_id": 834173249,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 138.234920736544,
+   "z_max": 139.87898874206223
+  },
+  {
+   "fid": 205,
+   "osm_id": 834173250,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 137.73607028303138,
+   "z_max": 140.0184738383654
+  },
+  {
+   "fid": 206,
+   "osm_id": 834173251,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 130.45671544987707,
+   "z_max": 134.47823097179656
+  },
+  {
+   "fid": 207,
+   "osm_id": 834173252,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 132.85401941455302,
+   "z_max": 134.51917060294178
+  },
+  {
+   "fid": 208,
+   "osm_id": 834173253,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 132.70367479025455,
+   "z_max": 134.34305249106913
+  },
+  {
+   "fid": 209,
+   "osm_id": 834173254,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 141.55497072766386,
+   "z_max": 148.52921890812064
+  },
+  {
+   "fid": 210,
+   "osm_id": 834173255,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 144.56012591930562,
+   "z_max": 147.63828333916598
+  },
+  {
+   "fid": 211,
+   "osm_id": 1014304708,
+   "type": "road",
+   "highway": "track",
+   "z_min": 137.2420411058388,
+   "z_max": 146.5694871978964
+  },
+  {
+   "fid": 212,
+   "osm_id": 1052619539,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 145.0893109966399,
+   "z_max": 147.48443439547236
+  },
+  {
+   "fid": 213,
+   "osm_id": 1052619540,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 140.29837534036278,
+   "z_max": 145.13773443497553
+  },
+  {
+   "fid": 214,
+   "osm_id": 1052619541,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 146.7663942205742,
+   "z_max": 148.35683136440784
+  },
+  {
+   "fid": 215,
+   "osm_id": 1052619542,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 138.71461105094687,
+   "z_max": 148.3948656952363
+  },
+  {
+   "fid": 216,
+   "osm_id": 1052619543,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 137.9512905125227,
+   "z_max": 146.54336305189815
+  },
+  {
+   "fid": 217,
+   "osm_id": 1052927993,
+   "type": "road",
+   "highway": "service",
+   "z_min": 148.06515951909438,
+   "z_max": 148.77899546743035
+  },
+  {
+   "fid": 218,
+   "osm_id": 1052927994,
+   "type": "road",
+   "highway": "service",
+   "z_min": 147.69794919368292,
+   "z_max": 148.31587749668668
+  },
+  {
+   "fid": 219,
+   "osm_id": 1052927995,
+   "type": "road",
+   "highway": "service",
+   "z_min": 148.2059036977251,
+   "z_max": 149.49514953559896
+  },
+  {
+   "fid": 220,
+   "osm_id": 1052927996,
+   "type": "road",
+   "highway": "service",
+   "z_min": 145.9411515032204,
+   "z_max": 147.26420273565358
+  },
+  {
+   "fid": 221,
+   "osm_id": 1052927997,
+   "type": "road",
+   "highway": "service",
+   "z_min": 147.16289325519307,
+   "z_max": 147.75695812062102
+  },
+  {
+   "fid": 222,
+   "osm_id": 1052927998,
+   "type": "road",
+   "highway": "service",
+   "z_min": 145.941500120925,
+   "z_max": 147.2605114317078
+  },
+  {
+   "fid": 223,
+   "osm_id": 1052927999,
+   "type": "road",
+   "highway": "service",
+   "z_min": 147.5974148168582,
+   "z_max": 148.26979450728743
+  },
+  {
+   "fid": 224,
+   "osm_id": 1052973019,
+   "type": "road",
+   "highway": "service",
+   "z_min": 125.36228095345452,
+   "z_max": 127.30246086083567
+  },
+  {
+   "fid": 225,
+   "osm_id": 1052973022,
+   "type": "road",
+   "highway": "service",
+   "z_min": 125.24473272614098,
+   "z_max": 125.68106084186971
+  },
+  {
+   "fid": 226,
+   "osm_id": 1052973023,
+   "type": "road",
+   "highway": "service",
+   "z_min": 125.22956562757018,
+   "z_max": 127.75387651163106
+  },
+  {
+   "fid": 227,
+   "osm_id": 1055640310,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 123.25463122201201,
+   "z_max": 126.6678127023508
+  },
+  {
+   "fid": 228,
+   "osm_id": 1057591741,
+   "type": "road",
+   "highway": "track",
+   "z_min": 139.89423470105544,
+   "z_max": 140.6609219095927
+  },
+  {
+   "fid": 229,
+   "osm_id": 1058772517,
+   "type": "road",
+   "highway": "service",
+   "z_min": 134.5226363142119,
+   "z_max": 136.40360867833311
+  },
+  {
+   "fid": 230,
+   "osm_id": 1058870464,
+   "type": "road",
+   "highway": "service",
+   "z_min": 144.0606321780785,
+   "z_max": 151.65019380864183
+  },
+  {
+   "fid": 231,
+   "osm_id": 1059827164,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 138.15540896344345,
+   "z_max": 144.3839139162786
+  },
+  {
+   "fid": 232,
+   "osm_id": 1107874667,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 122.87752321872969,
+   "z_max": 140.15032286339465
+  },
+  {
+   "fid": 233,
+   "osm_id": 1117229418,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 126.51153701414204,
+   "z_max": 149.80610981908387
+  },
+  {
+   "fid": 234,
+   "osm_id": 1117229421,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 126.63952530922052,
+   "z_max": 150.35747987810126
+  },
+  {
+   "fid": 235,
+   "osm_id": 1135821151,
+   "type": "road",
+   "highway": "service",
+   "z_min": 117.07272438306148,
+   "z_max": 120.98176517973893
+  },
+  {
+   "fid": 236,
+   "osm_id": 1140674804,
+   "type": "road",
+   "highway": "service",
+   "z_min": 122.31814045397729,
+   "z_max": 126.04701998171642
+  },
+  {
+   "fid": 237,
+   "osm_id": 1140675087,
+   "type": "road",
+   "highway": "service",
+   "z_min": 118.33775706959565,
+   "z_max": 119.36205260851919
+  },
+  {
+   "fid": 238,
+   "osm_id": 1140675088,
+   "type": "road",
+   "highway": "service",
+   "z_min": 121.123333085361,
+   "z_max": 123.36817820822934
+  },
+  {
+   "fid": 239,
+   "osm_id": 1140675234,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 143.30490625687995,
+   "z_max": 147.19933239808228
+  },
+  {
+   "fid": 240,
+   "osm_id": 1140675235,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 146.43670689682222,
+   "z_max": 147.1287753868673
+  },
+  {
+   "fid": 241,
+   "osm_id": 1166247036,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 144.2332697366994,
+   "z_max": 145.21214025049716
+  },
+  {
+   "fid": 242,
+   "osm_id": 1167708792,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 138.5631066832915,
+   "z_max": 139.1733925166638
+  },
+  {
+   "fid": 243,
+   "osm_id": 1167708793,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 143.73964042858233,
+   "z_max": 143.88211264184233
+  },
+  {
+   "fid": 244,
+   "osm_id": 1167721880,
+   "type": "road",
+   "highway": "service",
+   "z_min": 138.25651624658013,
+   "z_max": 147.46773004126536
+  },
+  {
+   "fid": 245,
+   "osm_id": 1179755037,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 129.2872123079008,
+   "z_max": 129.3378691496577
+  },
+  {
+   "fid": 246,
+   "osm_id": 1179755061,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 129.2604995704493,
+   "z_max": 132.15137051503922
+  },
+  {
+   "fid": 247,
+   "osm_id": 1182885500,
+   "type": "road",
+   "highway": "service",
+   "z_min": 144.31192623096257,
+   "z_max": 147.21056811613172
+  },
+  {
+   "fid": 248,
+   "osm_id": 1182885503,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 131.13494755916682,
+   "z_max": 137.8076319402457
+  },
+  {
+   "fid": 249,
+   "osm_id": 1182885512,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 150.41751134823653,
+   "z_max": 151.15070102634834
+  },
+  {
+   "fid": 250,
+   "osm_id": 1183909186,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 146.81182620425585,
+   "z_max": 147.28611442612572
+  },
+  {
+   "fid": 251,
+   "osm_id": 1183909187,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 145.78256297588868,
+   "z_max": 145.85797423840785
+  },
+  {
+   "fid": 252,
+   "osm_id": 1183909188,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 140.0205744845609,
+   "z_max": 142.82168126834569
+  },
+  {
+   "fid": 253,
+   "osm_id": 1183909189,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 129.4841438864737,
+   "z_max": 147.00553504924608
+  },
+  {
+   "fid": 254,
+   "osm_id": 1183909190,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 134.11837249650674,
+   "z_max": 135.65048766608996
+  },
+  {
+   "fid": 255,
+   "osm_id": 1183909191,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 134.36078520708796,
+   "z_max": 135.88373566872335
+  },
+  {
+   "fid": 256,
+   "osm_id": 1331299816,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 141.72978505176079,
+   "z_max": 143.73132154063083
+  },
+  {
+   "fid": 257,
+   "osm_id": 1331299817,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 141.85443036080852,
+   "z_max": 143.22115130570344
+  },
+  {
+   "fid": 258,
+   "osm_id": 1331299818,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 139.16568568538457,
+   "z_max": 141.2818043457592
+  },
+  {
+   "fid": 259,
+   "osm_id": 1331299819,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 147.12801147399645,
+   "z_max": 148.08195239756472
+  },
+  {
+   "fid": 260,
+   "osm_id": 1331299820,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 146.69002100010954,
+   "z_max": 147.7445457452265
+  },
+  {
+   "fid": 261,
+   "osm_id": 1331299821,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 137.12002715829624,
+   "z_max": 139.4993078166726
+  },
+  {
+   "fid": 262,
+   "osm_id": 1361787025,
+   "type": "road",
+   "highway": "footway",
+   "z_min": 141.64483482957831,
+   "z_max": 142.34077423043357
+  },
+  {
+   "fid": 263,
+   "osm_id": 1361787026,
+   "type": "road",
+   "highway": "steps",
+   "z_min": 142.17146878134338,
+   "z_max": 142.6816902282902
+  },
+  {
+   "fid": 264,
+   "osm_id": 1361787027,
+   "type": "road",
+   "highway": "steps",
+   "z_min": 140.249109228453,
+   "z_max": 141.58438118619256
+  },
+  {
+   "fid": 265,
+   "osm_id": 1361787028,
+   "type": "road",
+   "highway": "footway",
+   "z_min": 140.28956850109358,
+   "z_max": 140.58059611154087
+  },
+  {
+   "fid": 266,
+   "osm_id": 1361787029,
+   "type": "road",
+   "highway": "footway",
+   "z_min": 142.64978986536184,
+   "z_max": 142.977560370689
+  },
+  {
+   "fid": 267,
+   "osm_id": 1362809511,
+   "type": "road",
+   "highway": "service",
+   "z_min": 145.44855962245504,
+   "z_max": 146.18783715292017
+  },
+  {
+   "fid": 268,
+   "osm_id": 1362809512,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 143.1668168211704,
+   "z_max": 146.84674443321185
+  },
+  {
+   "fid": 269,
+   "osm_id": 1362809513,
+   "type": "road",
+   "highway": "track",
+   "z_min": 144.35474641976356,
+   "z_max": 145.46294559074704
+  },
+  {
+   "fid": 270,
+   "osm_id": 1362809514,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 143.5176760301793,
+   "z_max": 147.3907995968963
+  },
+  {
+   "fid": 271,
+   "osm_id": 1364990715,
+   "type": "road",
+   "highway": "service",
+   "z_min": 116.3893640557866,
+   "z_max": 118.25480710328206
+  },
+  {
+   "fid": 272,
+   "osm_id": 1364990716,
+   "type": "road",
+   "highway": "service",
+   "z_min": 115.9219998747753,
+   "z_max": 116.4715370971584
+  },
+  {
+   "fid": 273,
+   "osm_id": 1364990717,
+   "type": "road",
+   "highway": "service",
+   "z_min": 122.44825391184378,
+   "z_max": 124.11475748816446
+  },
+  {
+   "fid": 274,
+   "osm_id": 1364990718,
+   "type": "road",
+   "highway": "service",
+   "z_min": 128.5095127429184,
+   "z_max": 129.55481140691472
+  },
+  {
+   "fid": 275,
+   "osm_id": 1364990719,
+   "type": "road",
+   "highway": "service",
+   "z_min": 129.1111498224623,
+   "z_max": 132.37702804147182
+  },
+  {
+   "fid": 276,
+   "osm_id": 1364990720,
+   "type": "road",
+   "highway": "service",
+   "z_min": 125.42961262827322,
+   "z_max": 130.02165862631597
+  },
+  {
+   "fid": 277,
+   "osm_id": 1364990721,
+   "type": "road",
+   "highway": "service",
+   "z_min": 130.75550155625848,
+   "z_max": 132.9987542924612
+  },
+  {
+   "fid": 278,
+   "osm_id": 1364990722,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 134.58622716979994,
+   "z_max": 137.5537410421849
+  },
+  {
+   "fid": 279,
+   "osm_id": 1367971217,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 131.10233503927134,
+   "z_max": 134.13245693803864
+  },
+  {
+   "fid": 280,
+   "osm_id": 1383343776,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 126.0507837783728,
+   "z_max": 130.04123539145607
+  },
+  {
+   "fid": 281,
+   "osm_id": 1383343778,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 126.53821648214412,
+   "z_max": 128.8716620488034
+  },
+  {
+   "fid": 282,
+   "osm_id": 1383343779,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 124.66273186584984,
+   "z_max": 136.94089921043903
+  },
+  {
+   "fid": 283,
+   "osm_id": 1383343780,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 129.48931413867246,
+   "z_max": 134.63917570917678
+  },
+  {
+   "fid": 284,
+   "osm_id": 1383343781,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 123.32964449480795,
+   "z_max": 126.44465125243967
+  },
+  {
+   "fid": 285,
+   "osm_id": 1383345037,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 129.09957916680438,
+   "z_max": 131.59452907199557
+  },
+  {
+   "fid": 286,
+   "osm_id": 1408708467,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 125.25993763798049,
+   "z_max": 129.98555467388192
+  },
+  {
+   "fid": 287,
+   "osm_id": 1409709038,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 138.06600122183386,
+   "z_max": 138.98945858508768
+  },
+  {
+   "fid": 288,
+   "osm_id": 1409709042,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 129.17259260409946,
+   "z_max": 149.7338241132057
+  },
+  {
+   "fid": 289,
+   "osm_id": 1409709042,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 129.2477458074972,
+   "z_max": 141.38363158460714
+  },
+  {
+   "fid": 290,
+   "osm_id": 1409709043,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 135.33599770594708,
+   "z_max": 141.8823170371441
+  },
+  {
+   "fid": 291,
+   "osm_id": 1409709044,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 140.58829901817293,
+   "z_max": 146.59393943136598
+  },
+  {
+   "fid": 292,
+   "osm_id": 1409709045,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 148.5154176255047,
+   "z_max": 149.11233291391773
+  },
+  {
+   "fid": 293,
+   "osm_id": 1409709055,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 141.19171214811016,
+   "z_max": 144.89772805012242
+  },
+  {
+   "fid": 294,
+   "osm_id": 1409709056,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 140.8191618436883,
+   "z_max": 141.8866299204032
+  },
+  {
+   "fid": 295,
+   "osm_id": 1409709057,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 141.24290689016567,
+   "z_max": 144.66881507490478
+  },
+  {
+   "fid": 296,
+   "osm_id": 1409709058,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 140.7628303220935,
+   "z_max": 144.60495379017925
+  },
+  {
+   "fid": 297,
+   "osm_id": 1409709059,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 139.51817445570543,
+   "z_max": 142.35958829560502
+  },
+  {
+   "fid": 298,
+   "osm_id": 1409709060,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 139.26147867565243,
+   "z_max": 143.06918221713218
+  },
+  {
+   "fid": 299,
+   "osm_id": 1409709061,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 140.38057708022032,
+   "z_max": 143.2012776141979
+  },
+  {
+   "fid": 300,
+   "osm_id": 1409709062,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 140.64627907404136,
+   "z_max": 142.88500349128344
+  },
+  {
+   "fid": 301,
+   "osm_id": 1409709064,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 144.0689309806511,
+   "z_max": 144.46153968963105
+  },
+  {
+   "fid": 302,
+   "osm_id": 1409709065,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 142.27303321147585,
+   "z_max": 143.10819124451658
+  },
+  {
+   "fid": 303,
+   "osm_id": 1409709066,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 146.95002418047685,
+   "z_max": 149.78813134279818
+  },
+  {
+   "fid": 304,
+   "osm_id": 1409709067,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 147.30808348905134,
+   "z_max": 149.79932435641808
+  },
+  {
+   "fid": 305,
+   "osm_id": 1409709068,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 148.66071751938574,
+   "z_max": 150.0357934425246
+  },
+  {
+   "fid": 306,
+   "osm_id": 1409709069,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 149.4205903299134,
+   "z_max": 149.80162802660223
+  },
+  {
+   "fid": 307,
+   "osm_id": 1409709070,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 147.5238126633974,
+   "z_max": 148.92670049994132
+  },
+  {
+   "fid": 308,
+   "osm_id": 1416120574,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 125.90475212570307,
+   "z_max": 132.89535378880285
+  },
+  {
+   "fid": 309,
+   "osm_id": 1420185597,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 125.45307650414085,
+   "z_max": 134.06393493200633
+  },
+  {
+   "fid": 310,
+   "osm_id": 1420185598,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 122.16162578438097,
+   "z_max": 130.1343876738987
+  },
+  {
+   "fid": 311,
+   "osm_id": 1420185599,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 123.44655045956294,
+   "z_max": 125.64033095455979
+  },
+  {
+   "fid": 312,
+   "osm_id": 1420185600,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 127.25764147559097,
+   "z_max": 139.19581003943696
+  },
+  {
+   "fid": 313,
+   "osm_id": 1420185601,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 126.10386397650804,
+   "z_max": 129.97318169419327
+  },
+  {
+   "fid": 314,
+   "osm_id": 1420185603,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 119.89964433652725,
+   "z_max": 133.60292413424202
+  },
+  {
+   "fid": 315,
+   "osm_id": 1420185604,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 123.1640298323727,
+   "z_max": 125.27167515561081
+  },
+  {
+   "fid": 316,
+   "osm_id": 1420185605,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 121.52804766122493,
+   "z_max": 123.59639337804967
+  },
+  {
+   "fid": 317,
+   "osm_id": 1420185608,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 125.95073787697156,
+   "z_max": 133.69113748499237
+  },
+  {
+   "fid": 318,
+   "osm_id": 1420185609,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 128.946724150857,
+   "z_max": 132.63192427366002
+  },
+  {
+   "fid": 319,
+   "osm_id": 1422847510,
+   "type": "road",
+   "name": "Autoroute Casablanca-Agadir الطريق السيار الدار البيضاء-أكادير",
+   "highway": "motorway",
+   "z_min": 128.52783643680485,
+   "z_max": 131.84718297481027
+  },
+  {
+   "fid": 320,
+   "osm_id": 1431583211,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 124.71807189703608,
+   "z_max": 126.29508906630092
+  },
+  {
+   "fid": 321,
+   "osm_id": 1431973153,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 143.48115206107667,
+   "z_max": 144.26118376931578
+  },
+  {
+   "fid": 322,
+   "osm_id": 1431973920,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 141.08038518228327,
+   "z_max": 143.7965821458518
+  },
+  {
+   "fid": 323,
+   "osm_id": 1447175624,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 125.58820919329284,
+   "z_max": 131.73118794768615
+  },
+  {
+   "fid": 324,
+   "osm_id": 1448589802,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 129.2339888018238,
+   "z_max": 130.68157747079857
+  },
+  {
+   "fid": 325,
+   "osm_id": 1450300666,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 127.91896731321926,
+   "z_max": 129.25384091537353
+  },
+  {
+   "fid": 326,
+   "osm_id": 1450300667,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 127.29990307352723,
+   "z_max": 141.5785155912107
+  },
+  {
+   "fid": 327,
+   "osm_id": 1450852122,
+   "type": "road",
+   "name": "Autoroute Casablanca-Agadir الطريق السيار الدار البيضاء-أكادير",
+   "highway": "motorway",
+   "z_min": 127.52173825144803,
+   "z_max": 130.6344979550442
+  },
+  {
+   "fid": 328,
+   "osm_id": 1455105231,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 111.3359565477028,
+   "z_max": 112.1833003043218
+  },
+  {
+   "fid": 329,
+   "osm_id": 1455105232,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 111.97580953957454,
+   "z_max": 113.31357789408756
+  },
+  {
+   "fid": 330,
+   "osm_id": 1455105233,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 111.53279487327819,
+   "z_max": 112.12689102607249
+  },
+  {
+   "fid": 331,
+   "osm_id": 1455105234,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 111.82719171091684,
+   "z_max": 112.82764856979445
+  },
+  {
+   "fid": 332,
+   "osm_id": 1455105235,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 112.46149897695301,
+   "z_max": 119.79089991743855
+  },
+  {
+   "fid": 333,
+   "osm_id": 1455105236,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 110.47185008590763,
+   "z_max": 111.57393641678111
+  },
+  {
+   "fid": 334,
+   "osm_id": 1455961294,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 125.61489232572524,
+   "z_max": 127.25721383823951
+  },
+  {
+   "fid": 335,
+   "osm_id": 1455961295,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 126.36610240762865,
+   "z_max": 127.90261598750321
+  },
+  {
+   "fid": 336,
+   "osm_id": 1455961296,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 131.07903621228849,
+   "z_max": 137.297007902743
+  },
+  {
+   "fid": 337,
+   "osm_id": 1455961297,
+   "type": "road",
+   "highway": "secondary",
+   "z_min": 132.1214480853048,
+   "z_max": 137.49476720237809
+  },
+  {
+   "fid": 338,
+   "osm_id": 1455961299,
+   "type": "road",
+   "highway": "service",
+   "z_min": 127.42092088639073,
+   "z_max": 131.57914623027455
+  },
+  {
+   "fid": 339,
+   "osm_id": 1455961300,
+   "type": "road",
+   "highway": "service",
+   "z_min": 126.81749920594085,
+   "z_max": 129.5586121016441
+  },
+  {
+   "fid": 340,
+   "osm_id": 1455961301,
+   "type": "road",
+   "highway": "service",
+   "z_min": 126.35715627763192,
+   "z_max": 126.6724647773089
+  },
+  {
+   "fid": 341,
+   "osm_id": 1455961302,
+   "type": "road",
+   "highway": "service",
+   "z_min": 126.49302558249497,
+   "z_max": 132.12930015159228
+  },
+  {
+   "fid": 342,
+   "osm_id": 1455961304,
+   "type": "road",
+   "highway": "footway",
+   "z_min": 125.2276648150978,
+   "z_max": 125.34490275667056
+  },
+  {
+   "fid": 343,
+   "osm_id": 1455961305,
+   "type": "road",
+   "highway": "footway",
+   "z_min": 125.91889334064295,
+   "z_max": 126.03787363059139
+  },
+  {
+   "fid": 344,
+   "osm_id": 1455961306,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 123.4623110405295,
+   "z_max": 125.71628663544789
+  },
+  {
+   "fid": 345,
+   "osm_id": 1455961307,
+   "type": "road",
+   "highway": "service",
+   "z_min": 114.80722812456064,
+   "z_max": 115.68353336222013
+  },
+  {
+   "fid": 346,
+   "osm_id": 1455961308,
+   "type": "road",
+   "highway": "service",
+   "z_min": 115.58620930924292,
+   "z_max": 115.98875646569667
+  },
+  {
+   "fid": 347,
+   "osm_id": 1455961310,
+   "type": "road",
+   "highway": "footway",
+   "z_min": 112.70597812970237,
+   "z_max": 113.3027271296374
+  },
+  {
+   "fid": 348,
+   "osm_id": 1455961311,
+   "type": "road",
+   "highway": "footway",
+   "z_min": 111.28630831608385,
+   "z_max": 111.65055812852951
+  },
+  {
+   "fid": 349,
+   "osm_id": 1456651895,
+   "type": "road",
+   "highway": "service",
+   "z_min": 111.37265370301911,
+   "z_max": 113.14200035693666
+  },
+  {
+   "fid": 350,
+   "osm_id": 1472803921,
+   "type": "road",
+   "highway": "motorway_link",
+   "z_min": 120.26991014734847,
+   "z_max": 130.041139045858
+  },
+  {
+   "fid": 351,
+   "osm_id": 1476846521,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 135.10751322713983,
+   "z_max": 138.80426739504435
+  },
+  {
+   "fid": 352,
+   "osm_id": 1535104139,
+   "type": "road",
+   "name": "Autoroute Casablanca-Agadir الطريق السيار الدار البيضاء-أكادير",
+   "highway": "motorway",
+   "z_min": 128.97834123952495,
+   "z_max": 142.85829733225722
+  },
+  {
+   "fid": 353,
+   "osm_id": 1577880355,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 139.66097973755316,
+   "z_max": 142.3030167528982
+  },
+  {
+   "fid": 354,
+   "osm_id": 1577880356,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 137.95646364122896,
+   "z_max": 139.54177723031373
+  },
+  {
+   "fid": 355,
+   "osm_id": 1577880357,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 137.39179362257784,
+   "z_max": 137.92055674452655
+  },
+  {
+   "fid": 356,
+   "osm_id": 1578188123,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 121.51943792295783,
+   "z_max": 136.0883769770693
+  },
+  {
+   "fid": 357,
+   "osm_id": 1578188124,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 144.13011257229874,
+   "z_max": 148.11085471493683
+  },
+  {
+   "fid": 358,
+   "osm_id": 1578188125,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 136.02757087729682,
+   "z_max": 144.27793130892778
+  },
+  {
+   "fid": 359,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 13.8,
+   "z_min": 134.31072039558052,
+   "z_max": 148.11072039558053
+  },
+  {
+   "fid": 360,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.2,
+   "z_min": 135.40888209657874,
+   "z_max": 139.60888209657872
+  },
+  {
+   "fid": 361,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4,
+   "z_min": 136.32712453196638,
+   "z_max": 140.32712453196638
+  },
+  {
+   "fid": 362,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 17.1,
+   "z_min": 136.53120231361422,
+   "z_max": 153.6312023136142
+  },
+  {
+   "fid": 363,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.6,
+   "z_min": 137.27376429032984,
+   "z_max": 151.87376429032983
+  },
+  {
+   "fid": 364,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.7,
+   "z_min": 138.28712004473448,
+   "z_max": 148.98712004473447
+  },
+  {
+   "fid": 365,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10,
+   "z_min": 138.63337698879343,
+   "z_max": 148.63337698879343
+  },
+  {
+   "fid": 366,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.5,
+   "z_min": 138.09941969680267,
+   "z_max": 148.59941969680267
+  },
+  {
+   "fid": 367,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.1,
+   "z_min": 137.08513927103056,
+   "z_max": 145.18513927103055
+  },
+  {
+   "fid": 368,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.5,
+   "z_min": 136.02749064175896,
+   "z_max": 143.52749064175896
+  },
+  {
+   "fid": 369,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.6,
+   "z_min": 137.2487546463149,
+   "z_max": 148.8487546463149
+  },
+  {
+   "fid": 370,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.9,
+   "z_min": 138.83635224507356,
+   "z_max": 147.73635224507356
+  },
+  {
+   "fid": 371,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.1,
+   "z_min": 138.88192055815767,
+   "z_max": 146.98192055815767
+  },
+  {
+   "fid": 372,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10,
+   "z_min": 139.13627798232102,
+   "z_max": 149.13627798232102
+  },
+  {
+   "fid": 373,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 12.2,
+   "z_min": 138.3521174198787,
+   "z_max": 150.5521174198787
+  },
+  {
+   "fid": 374,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 6,
+   "z_min": 136.853702269548,
+   "z_max": 142.853702269548
+  },
+  {
+   "fid": 375,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.6,
+   "z_min": 136.74361204614138,
+   "z_max": 145.34361204614137
+  },
+  {
+   "fid": 376,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.2,
+   "z_min": 137.44848757841999,
+   "z_max": 145.64848757841997
+  },
+  {
+   "fid": 377,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.5,
+   "z_min": 137.6970813730201,
+   "z_max": 152.1970813730201
+  },
+  {
+   "fid": 378,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 6,
+   "z_min": 138.84045784458579,
+   "z_max": 144.84045784458579
+  },
+  {
+   "fid": 379,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 17.3,
+   "z_min": 139.31664859738407,
+   "z_max": 156.61664859738408
+  },
+  {
+   "fid": 380,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.6,
+   "z_min": 139.64042807040727,
+   "z_max": 149.24042807040726
+  },
+  {
+   "fid": 381,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.4,
+   "z_min": 138.58707215206894,
+   "z_max": 146.98707215206895
+  },
+  {
+   "fid": 382,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.2,
+   "z_min": 137.2406716695673,
+   "z_max": 148.44067166956728
+  },
+  {
+   "fid": 383,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 6,
+   "z_min": 137.67321249324203,
+   "z_max": 143.67321249324203
+  },
+  {
+   "fid": 384,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 13.5,
+   "z_min": 138.3254976519168,
+   "z_max": 151.8254976519168
+  },
+  {
+   "fid": 385,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 11.1,
+   "z_min": 138.9644269287249,
+   "z_max": 150.06442692872488
+  },
+  {
+   "fid": 386,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.6,
+   "z_min": 140.48366177400192,
+   "z_max": 151.0836617740019
+  },
+  {
+   "fid": 387,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.7,
+   "z_min": 141.20287213376938,
+   "z_max": 149.90287213376936
+  },
+  {
+   "fid": 388,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 13.5,
+   "z_min": 138.84199014771482,
+   "z_max": 152.34199014771482
+  },
+  {
+   "fid": 389,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 12,
+   "z_min": 137.15792074077686,
+   "z_max": 149.15792074077686
+  },
+  {
+   "fid": 390,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.3,
+   "z_min": 137.5673739251325,
+   "z_max": 152.8673739251325
+  },
+  {
+   "fid": 391,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.3,
+   "z_min": 138.61189374462296,
+   "z_max": 145.91189374462297
+  },
+  {
+   "fid": 392,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.8,
+   "z_min": 138.0908735282406,
+   "z_max": 152.8908735282406
+  },
+  {
+   "fid": 393,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 12.2,
+   "z_min": 139.61966062293678,
+   "z_max": 151.81966062293677
+  },
+  {
+   "fid": 394,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.2,
+   "z_min": 140.98458107093631,
+   "z_max": 156.1845810709363
+  },
+  {
+   "fid": 395,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.3,
+   "z_min": 141.7960149972429,
+   "z_max": 151.09601499724292
+  },
+  {
+   "fid": 396,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.4,
+   "z_min": 138.2186168327528,
+   "z_max": 142.6186168327528
+  },
+  {
+   "fid": 397,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.3,
+   "z_min": 139.07767200253937,
+   "z_max": 149.37767200253938
+  },
+  {
+   "fid": 398,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.9,
+   "z_min": 139.61377044122872,
+   "z_max": 150.51377044122873
+  },
+  {
+   "fid": 399,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 12.6,
+   "z_min": 138.888240027773,
+   "z_max": 151.488240027773
+  },
+  {
+   "fid": 400,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.2,
+   "z_min": 140.10748024139497,
+   "z_max": 150.30748024139496
+  },
+  {
+   "fid": 401,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 15.2,
+   "z_min": 140.5971454001894,
+   "z_max": 155.79714540018938
+  },
+  {
+   "fid": 402,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.1,
+   "z_min": 140.89497029064762,
+   "z_max": 148.99497029064761
+  },
+  {
+   "fid": 403,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.3,
+   "z_min": 139.09125737382504,
+   "z_max": 147.39125737382506
+  },
+  {
+   "fid": 404,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11,
+   "z_min": 140.60087653952934,
+   "z_max": 151.60087653952934
+  },
+  {
+   "fid": 405,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 6.2,
+   "z_min": 140.04569278631945,
+   "z_max": 146.24569278631944
+  },
+  {
+   "fid": 406,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.3,
+   "z_min": 139.4171005014953,
+   "z_max": 146.7171005014953
+  },
+  {
+   "fid": 407,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 12,
+   "z_min": 140.59860103569434,
+   "z_max": 152.59860103569434
+  },
+  {
+   "fid": 408,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.7,
+   "z_min": 140.305201677586,
+   "z_max": 145.005201677586
+  },
+  {
+   "fid": 409,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.3,
+   "z_min": 139.73365457308373,
+   "z_max": 148.03365457308374
+  },
+  {
+   "fid": 410,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 15.3,
+   "z_min": 139.95559958655892,
+   "z_max": 155.25559958655893
+  },
+  {
+   "fid": 411,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.7,
+   "z_min": 140.73711521390908,
+   "z_max": 146.43711521390907
+  },
+  {
+   "fid": 412,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.9,
+   "z_min": 140.6356419643378,
+   "z_max": 155.5356419643378
+  },
+  {
+   "fid": 413,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.1,
+   "z_min": 141.00517106320996,
+   "z_max": 155.10517106320995
+  },
+  {
+   "fid": 414,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.5,
+   "z_min": 140.41883671010325,
+   "z_max": 149.91883671010325
+  },
+  {
+   "fid": 415,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.4,
+   "z_min": 139.8609106538625,
+   "z_max": 147.2609106538625
+  },
+  {
+   "fid": 416,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 12.9,
+   "z_min": 139.36789091291897,
+   "z_max": 152.26789091291897
+  },
+  {
+   "fid": 417,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 17.9,
+   "z_min": 140.46469422106162,
+   "z_max": 158.36469422106163
+  },
+  {
+   "fid": 418,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.5,
+   "z_min": 140.95195183944492,
+   "z_max": 146.45195183944492
+  },
+  {
+   "fid": 419,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.4,
+   "z_min": 141.09069504593896,
+   "z_max": 155.49069504593896
+  },
+  {
+   "fid": 420,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.5,
+   "z_min": 141.33118668223193,
+   "z_max": 145.83118668223193
+  },
+  {
+   "fid": 421,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.6,
+   "z_min": 140.55731240404347,
+   "z_max": 149.15731240404347
+  },
+  {
+   "fid": 422,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.6,
+   "z_min": 138.49543839381124,
+   "z_max": 150.09543839381124
+  },
+  {
+   "fid": 423,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.5,
+   "z_min": 139.8724551640824,
+   "z_max": 145.3724551640824
+  },
+  {
+   "fid": 424,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 15.6,
+   "z_min": 141.08628520152138,
+   "z_max": 156.68628520152137
+  },
+  {
+   "fid": 425,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 16.5,
+   "z_min": 141.19646449662446,
+   "z_max": 157.69646449662446
+  },
+  {
+   "fid": 426,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.3,
+   "z_min": 141.48189408123952,
+   "z_max": 149.78189408123953
+  },
+  {
+   "fid": 427,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.5,
+   "z_min": 141.46843968220747,
+   "z_max": 146.96843968220747
+  },
+  {
+   "fid": 428,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.7,
+   "z_min": 139.12436753495987,
+   "z_max": 149.82436753495986
+  },
+  {
+   "fid": 429,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.1,
+   "z_min": 138.7917553146975,
+   "z_max": 143.8917553146975
+  },
+  {
+   "fid": 430,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 14.1,
+   "z_min": 139.76739968954246,
+   "z_max": 153.86739968954245
+  },
+  {
+   "fid": 431,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.3,
+   "z_min": 141.20442314734555,
+   "z_max": 155.50442314734556
+  },
+  {
+   "fid": 432,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.2,
+   "z_min": 141.97311157285873,
+   "z_max": 157.17311157285872
+  },
+  {
+   "fid": 433,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 16.5,
+   "z_min": 141.79651973814768,
+   "z_max": 158.29651973814768
+  },
+  {
+   "fid": 434,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.7,
+   "z_min": 141.4327095258691,
+   "z_max": 146.13270952586907
+  },
+  {
+   "fid": 435,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.5,
+   "z_min": 140.12655994813593,
+   "z_max": 154.62655994813593
+  },
+  {
+   "fid": 436,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.1,
+   "z_min": 138.6187763002549,
+   "z_max": 142.7187763002549
+  },
+  {
+   "fid": 437,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.2,
+   "z_min": 140.00827180517152,
+   "z_max": 149.2082718051715
+  },
+  {
+   "fid": 438,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.2,
+   "z_min": 140.53714484453994,
+   "z_max": 147.73714484453993
+  },
+  {
+   "fid": 439,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.1,
+   "z_min": 141.60639022547463,
+   "z_max": 150.70639022547462
+  },
+  {
+   "fid": 440,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.1,
+   "z_min": 142.04678822876699,
+   "z_max": 152.14678822876698
+  },
+  {
+   "fid": 441,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 12.8,
+   "z_min": 142.8999628327125,
+   "z_max": 155.69996283271252
+  },
+  {
+   "fid": 442,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4,
+   "z_min": 142.67724674544797,
+   "z_max": 146.67724674544797
+  },
+  {
+   "fid": 443,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7,
+   "z_min": 139.09281781288922,
+   "z_max": 146.09281781288922
+  },
+  {
+   "fid": 444,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 13.1,
+   "z_min": 140.5989712687903,
+   "z_max": 153.6989712687903
+  },
+  {
+   "fid": 445,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.5,
+   "z_min": 141.01352262948632,
+   "z_max": 146.51352262948632
+  },
+  {
+   "fid": 446,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.7,
+   "z_min": 141.42043323555103,
+   "z_max": 149.12043323555102
+  },
+  {
+   "fid": 447,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 11.4,
+   "z_min": 142.40968418700464,
+   "z_max": 153.80968418700465
+  },
+  {
+   "fid": 448,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.1,
+   "z_min": 142.9253198656623,
+   "z_max": 158.02531986566228
+  },
+  {
+   "fid": 449,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.3,
+   "z_min": 143.86243843216184,
+   "z_max": 152.16243843216185
+  },
+  {
+   "fid": 450,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.6,
+   "z_min": 137.72833272410594,
+   "z_max": 152.32833272410593
+  },
+  {
+   "fid": 451,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 13,
+   "z_min": 139.69470792996134,
+   "z_max": 152.69470792996134
+  },
+  {
+   "fid": 452,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.8,
+   "z_min": 140.27622319826023,
+   "z_max": 148.07622319826024
+  },
+  {
+   "fid": 453,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.6,
+   "z_min": 141.34867442942544,
+   "z_max": 151.94867442942544
+  },
+  {
+   "fid": 454,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.2,
+   "z_min": 141.95731976214236,
+   "z_max": 151.15731976214235
+  },
+  {
+   "fid": 455,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9,
+   "z_min": 142.581332613388,
+   "z_max": 151.581332613388
+  },
+  {
+   "fid": 456,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 11,
+   "z_min": 142.89271289698857,
+   "z_max": 153.89271289698857
+  },
+  {
+   "fid": 457,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.7,
+   "z_min": 143.13203802554665,
+   "z_max": 150.83203802554664
+  },
+  {
+   "fid": 458,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.9,
+   "z_min": 137.94691625122383,
+   "z_max": 148.84691625122383
+  },
+  {
+   "fid": 459,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.8,
+   "z_min": 139.56746031732885,
+   "z_max": 148.36746031732886
+  },
+  {
+   "fid": 460,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 13.9,
+   "z_min": 140.60760911685165,
+   "z_max": 154.50760911685165
+  },
+  {
+   "fid": 461,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.1,
+   "z_min": 141.84430169916112,
+   "z_max": 149.94430169916112
+  },
+  {
+   "fid": 462,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.1,
+   "z_min": 142.1805662517308,
+   "z_max": 146.2805662517308
+  },
+  {
+   "fid": 463,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.4,
+   "z_min": 142.66577000106003,
+   "z_max": 148.06577000106003
+  },
+  {
+   "fid": 464,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 6.9,
+   "z_min": 142.38487032923476,
+   "z_max": 149.28487032923476
+  },
+  {
+   "fid": 465,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.1,
+   "z_min": 138.96901757637232,
+   "z_max": 144.06901757637232
+  },
+  {
+   "fid": 466,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 12.4,
+   "z_min": 140.55026724832413,
+   "z_max": 152.95026724832414
+  },
+  {
+   "fid": 467,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.5,
+   "z_min": 141.05757032697272,
+   "z_max": 145.55757032697272
+  },
+  {
+   "fid": 468,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.6,
+   "z_min": 141.53840068624592,
+   "z_max": 147.13840068624592
+  },
+  {
+   "fid": 469,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 14.3,
+   "z_min": 142.2029278355996,
+   "z_max": 156.50292783559962
+  },
+  {
+   "fid": 470,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.3,
+   "z_min": 142.33165885443847,
+   "z_max": 153.63165885443848
+  },
+  {
+   "fid": 471,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 6.1,
+   "z_min": 141.4897474459339,
+   "z_max": 147.58974744593388
+  },
+  {
+   "fid": 472,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.5,
+   "z_min": 141.16441520986353,
+   "z_max": 146.66441520986353
+  },
+  {
+   "fid": 473,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.3,
+   "z_min": 137.53303658709277,
+   "z_max": 148.83303658709278
+  },
+  {
+   "fid": 474,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.1,
+   "z_min": 139.98043599638922,
+   "z_max": 148.0804359963892
+  },
+  {
+   "fid": 475,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.4,
+   "z_min": 140.1929398543245,
+   "z_max": 148.5929398543245
+  },
+  {
+   "fid": 476,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 6.9,
+   "z_min": 141.38553471157203,
+   "z_max": 148.28553471157204
+  },
+  {
+   "fid": 477,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.6,
+   "z_min": 141.56695439001132,
+   "z_max": 147.1669543900113
+  },
+  {
+   "fid": 478,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 14.9,
+   "z_min": 141.8157084648684,
+   "z_max": 156.7157084648684
+  },
+  {
+   "fid": 479,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.8,
+   "z_min": 142.24202589332356,
+   "z_max": 147.04202589332357
+  },
+  {
+   "fid": 480,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.8,
+   "z_min": 141.55241270496379,
+   "z_max": 152.3524127049638
+  },
+  {
+   "fid": 481,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.9,
+   "z_min": 136.43427256607015,
+   "z_max": 146.33427256607015
+  },
+  {
+   "fid": 482,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.8,
+   "z_min": 139.75491958278764,
+   "z_max": 149.55491958278765
+  },
+  {
+   "fid": 483,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.7,
+   "z_min": 140.472757387431,
+   "z_max": 151.17275738743098
+  },
+  {
+   "fid": 484,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.4,
+   "z_min": 141.37922063425523,
+   "z_max": 145.77922063425524
+  },
+  {
+   "fid": 485,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 14.4,
+   "z_min": 141.85033350168993,
+   "z_max": 156.25033350168994
+  },
+  {
+   "fid": 486,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.8,
+   "z_min": 141.87748247474445,
+   "z_max": 152.67748247474447
+  },
+  {
+   "fid": 487,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.3,
+   "z_min": 142.29571336644975,
+   "z_max": 151.59571336644976
+  },
+  {
+   "fid": 488,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.8,
+   "z_min": 141.68756503565334,
+   "z_max": 151.48756503565335
+  },
+  {
+   "fid": 489,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.3,
+   "z_min": 136.61581741140643,
+   "z_max": 150.91581741140644
+  },
+  {
+   "fid": 490,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.2,
+   "z_min": 137.95854665375293,
+   "z_max": 148.15854665375292
+  },
+  {
+   "fid": 491,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.1,
+   "z_min": 139.83451096111784,
+   "z_max": 143.93451096111784
+  },
+  {
+   "fid": 492,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 11.8,
+   "z_min": 140.67850437548378,
+   "z_max": 152.4785043754838
+  },
+  {
+   "fid": 493,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.8,
+   "z_min": 141.68769140477065,
+   "z_max": 151.48769140477066
+  },
+  {
+   "fid": 494,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.5,
+   "z_min": 141.27749321993377,
+   "z_max": 146.77749321993377
+  },
+  {
+   "fid": 495,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.2,
+   "z_min": 141.87665174375434,
+   "z_max": 151.07665174375433
+  },
+  {
+   "fid": 496,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.7,
+   "z_min": 141.40455086960458,
+   "z_max": 150.10455086960457
+  },
+  {
+   "fid": 497,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 11.5,
+   "z_min": 141.21398188780262,
+   "z_max": 152.71398188780262
+  },
+  {
+   "fid": 498,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.9,
+   "z_min": 136.8446000268528,
+   "z_max": 144.7446000268528
+  },
+  {
+   "fid": 499,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 12.2,
+   "z_min": 139.47203610659062,
+   "z_max": 151.6720361065906
+  },
+  {
+   "fid": 500,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4,
+   "z_min": 139.7893414839663,
+   "z_max": 143.7893414839663
+  },
+  {
+   "fid": 501,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4,
+   "z_min": 140.64574604693357,
+   "z_max": 144.64574604693357
+  },
+  {
+   "fid": 502,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.9,
+   "z_min": 141.35690562282193,
+   "z_max": 147.25690562282193
+  },
+  {
+   "fid": 503,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.2,
+   "z_min": 141.057579240231,
+   "z_max": 148.257579240231
+  },
+  {
+   "fid": 504,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 14.1,
+   "z_min": 140.26013523101727,
+   "z_max": 154.36013523101727
+  },
+  {
+   "fid": 505,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.2,
+   "z_min": 140.5365642257563,
+   "z_max": 145.7365642257563
+  },
+  {
+   "fid": 506,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 12.7,
+   "z_min": 137.5967048405312,
+   "z_max": 150.2967048405312
+  },
+  {
+   "fid": 507,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.2,
+   "z_min": 139.08304541642056,
+   "z_max": 149.28304541642055
+  },
+  {
+   "fid": 508,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 17.1,
+   "z_min": 139.4798736498552,
+   "z_max": 156.5798736498552
+  },
+  {
+   "fid": 509,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.6,
+   "z_min": 140.02346235459916,
+   "z_max": 147.62346235459916
+  },
+  {
+   "fid": 510,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.6,
+   "z_min": 140.4348101842749,
+   "z_max": 151.0348101842749
+  },
+  {
+   "fid": 511,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.9,
+   "z_min": 141.17513441263267,
+   "z_max": 151.07513441263268
+  },
+  {
+   "fid": 512,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.8,
+   "z_min": 140.63443573979015,
+   "z_max": 146.43443573979016
+  },
+  {
+   "fid": 513,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.4,
+   "z_min": 140.6494689588754,
+   "z_max": 148.0494689588754
+  },
+  {
+   "fid": 514,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 11.1,
+   "z_min": 140.98857542494738,
+   "z_max": 152.08857542494738
+  },
+  {
+   "fid": 515,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 16.2,
+   "z_min": 138.17148881387658,
+   "z_max": 154.37148881387657
+  },
+  {
+   "fid": 516,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 13.2,
+   "z_min": 139.48003916692963,
+   "z_max": 152.68003916692962
+  },
+  {
+   "fid": 517,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.3,
+   "z_min": 140.4570106917299,
+   "z_max": 155.7570106917299
+  },
+  {
+   "fid": 518,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 11,
+   "z_min": 140.3726640829695,
+   "z_max": 151.3726640829695
+  },
+  {
+   "fid": 519,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 17.5,
+   "z_min": 140.32395342266642,
+   "z_max": 157.82395342266642
+  },
+  {
+   "fid": 520,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.6,
+   "z_min": 141.1319244778484,
+   "z_max": 151.7319244778484
+  },
+  {
+   "fid": 521,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.2,
+   "z_min": 141.4889512928632,
+   "z_max": 155.68895129286318
+  },
+  {
+   "fid": 522,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.1,
+   "z_min": 141.82369597245625,
+   "z_max": 149.92369597245624
+  },
+  {
+   "fid": 523,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.5,
+   "z_min": 142.02065877823054,
+   "z_max": 152.52065877823054
+  },
+  {
+   "fid": 524,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.5,
+   "z_min": 138.12503846941735,
+   "z_max": 146.62503846941735
+  },
+  {
+   "fid": 525,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.5,
+   "z_min": 139.4894279877715,
+   "z_max": 144.9894279877715
+  },
+  {
+   "fid": 526,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 11.1,
+   "z_min": 140.48695497756282,
+   "z_max": 151.5869549775628
+  },
+  {
+   "fid": 527,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.4,
+   "z_min": 140.7791310175336,
+   "z_max": 151.1791310175336
+  },
+  {
+   "fid": 528,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.4,
+   "z_min": 140.7250356941544,
+   "z_max": 145.1250356941544
+  },
+  {
+   "fid": 529,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.8,
+   "z_min": 140.2000903910429,
+   "z_max": 148.0000903910429
+  },
+  {
+   "fid": 530,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.9,
+   "z_min": 139.9319928108658,
+   "z_max": 144.8319928108658
+  },
+  {
+   "fid": 531,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.5,
+   "z_min": 141.33221166211914,
+   "z_max": 151.83221166211914
+  },
+  {
+   "fid": 532,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.8,
+   "z_min": 141.18715500618623,
+   "z_max": 145.98715500618624
+  },
+  {
+   "fid": 533,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 13.7,
+   "z_min": 136.1756697009833,
+   "z_max": 149.87566970098328
+  },
+  {
+   "fid": 534,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.5,
+   "z_min": 139.68541199365976,
+   "z_max": 150.18541199365976
+  },
+  {
+   "fid": 535,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.5,
+   "z_min": 140.38545042504862,
+   "z_max": 149.88545042504862
+  },
+  {
+   "fid": 536,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15,
+   "z_min": 141.09232083284417,
+   "z_max": 156.09232083284417
+  },
+  {
+   "fid": 537,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.5,
+   "z_min": 141.08772260420682,
+   "z_max": 149.58772260420682
+  },
+  {
+   "fid": 538,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.3,
+   "z_min": 139.89856186610564,
+   "z_max": 148.19856186610565
+  },
+  {
+   "fid": 539,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 11,
+   "z_min": 138.51729980058897,
+   "z_max": 149.51729980058897
+  },
+  {
+   "fid": 540,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.5,
+   "z_min": 138.3725574137286,
+   "z_max": 147.8725574137286
+  },
+  {
+   "fid": 541,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 14.6,
+   "z_min": 138.92201664396399,
+   "z_max": 153.52201664396398
+  },
+  {
+   "fid": 542,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.6,
+   "z_min": 135.389639190825,
+   "z_max": 142.989639190825
+  },
+  {
+   "fid": 543,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 18.2,
+   "z_min": 140.0276498755333,
+   "z_max": 158.2276498755333
+  },
+  {
+   "fid": 544,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.9,
+   "z_min": 140.31099620988016,
+   "z_max": 148.21099620988016
+  },
+  {
+   "fid": 545,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 15.6,
+   "z_min": 141.12129508635016,
+   "z_max": 156.72129508635015
+  },
+  {
+   "fid": 546,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.6,
+   "z_min": 139.8253708428351,
+   "z_max": 150.4253708428351
+  },
+  {
+   "fid": 547,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10,
+   "z_min": 138.02002243241103,
+   "z_max": 148.02002243241103
+  },
+  {
+   "fid": 548,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.3,
+   "z_min": 136.97244050150158,
+   "z_max": 145.2724405015016
+  },
+  {
+   "fid": 549,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 15.9,
+   "z_min": 136.16813200305666,
+   "z_max": 152.06813200305666
+  },
+  {
+   "fid": 550,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 14.8,
+   "z_min": 136.98348224691242,
+   "z_max": 151.78348224691243
+  },
+  {
+   "fid": 551,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.1,
+   "z_min": 133.63653751020826,
+   "z_max": 138.73653751020825
+  },
+  {
+   "fid": 552,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.5,
+   "z_min": 135.66362728038538,
+   "z_max": 140.16362728038538
+  },
+  {
+   "fid": 553,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.6,
+   "z_min": 138.66838093010645,
+   "z_max": 147.26838093010645
+  },
+  {
+   "fid": 554,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.7,
+   "z_min": 140.4543332525906,
+   "z_max": 152.1543332525906
+  },
+  {
+   "fid": 555,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.2,
+   "z_min": 140.37458626076892,
+   "z_max": 144.5745862607689
+  },
+  {
+   "fid": 556,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.6,
+   "z_min": 138.5150063819566,
+   "z_max": 143.1150063819566
+  },
+  {
+   "fid": 557,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 3.8,
+   "z_min": 135.0129085121852,
+   "z_max": 138.8129085121852
+  },
+  {
+   "fid": 558,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 18.3,
+   "z_min": 137.24639610755688,
+   "z_max": 155.5463961075569
+  },
+  {
+   "fid": 559,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 12.5,
+   "z_min": 137.7188803745132,
+   "z_max": 150.2188803745132
+  },
+  {
+   "fid": 560,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.2,
+   "z_min": 138.41349942840668,
+   "z_max": 146.61349942840667
+  },
+  {
+   "fid": 561,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.3,
+   "z_min": 137.61288279252284,
+   "z_max": 145.91288279252285
+  },
+  {
+   "fid": 562,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 16.5,
+   "z_min": 133.64110056265451,
+   "z_max": 150.14110056265451
+  },
+  {
+   "fid": 563,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 6,
+   "z_min": 136.53030448087264,
+   "z_max": 142.53030448087264
+  },
+  {
+   "fid": 564,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.6,
+   "z_min": 136.05781211134214,
+   "z_max": 140.65781211134214
+  },
+  {
+   "fid": 565,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.7,
+   "z_min": 133.41029097673365,
+   "z_max": 143.11029097673364
+  },
+  {
+   "fid": 566,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.1,
+   "z_min": 127.99463721131687,
+   "z_max": 135.09463721131686
+  },
+  {
+   "fid": 567,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 15.9,
+   "z_min": 126.98133442310623,
+   "z_max": 142.88133442310624
+  },
+  {
+   "fid": 568,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 13.1,
+   "z_min": 127.45886472059601,
+   "z_max": 140.558864720596
+  },
+  {
+   "fid": 569,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.8,
+   "z_min": 127.4932068958641,
+   "z_max": 138.2932068958641
+  },
+  {
+   "fid": 570,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.9,
+   "z_min": 127.2527304081015,
+   "z_max": 133.1527304081015
+  },
+  {
+   "fid": 571,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.6,
+   "z_min": 127.00335120146029,
+   "z_max": 134.6033512014603
+  },
+  {
+   "fid": 572,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.4,
+   "z_min": 127.13495442256217,
+   "z_max": 134.53495442256218
+  },
+  {
+   "fid": 573,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.6,
+   "z_min": 127.15697739678816,
+   "z_max": 135.75697739678816
+  },
+  {
+   "fid": 574,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8,
+   "z_min": 126.96385836546413,
+   "z_max": 134.96385836546415
+  },
+  {
+   "fid": 575,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 6.8,
+   "z_min": 126.80668579957873,
+   "z_max": 133.60668579957874
+  },
+  {
+   "fid": 576,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.5,
+   "z_min": 126.77981365574335,
+   "z_max": 132.27981365574334
+  },
+  {
+   "fid": 577,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 11,
+   "z_min": 127.04827655049385,
+   "z_max": 138.04827655049385
+  },
+  {
+   "fid": 578,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 13.2,
+   "z_min": 126.90273797651344,
+   "z_max": 140.10273797651342
+  },
+  {
+   "fid": 579,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 3.8,
+   "z_min": 126.76565904825969,
+   "z_max": 130.5656590482597
+  },
+  {
+   "fid": 580,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9,
+   "z_min": 126.4954210894806,
+   "z_max": 135.4954210894806
+  },
+  {
+   "fid": 581,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 12.3,
+   "z_min": 126.48709916562248,
+   "z_max": 138.7870991656225
+  },
+  {
+   "fid": 582,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 12.6,
+   "z_min": 126.77854250213235,
+   "z_max": 139.37854250213235
+  },
+  {
+   "fid": 583,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 14.2,
+   "z_min": 126.43842459197833,
+   "z_max": 140.63842459197832
+  },
+  {
+   "fid": 584,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 17.5,
+   "z_min": 126.936959777296,
+   "z_max": 144.436959777296
+  },
+  {
+   "fid": 585,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 12.6,
+   "z_min": 126.88039402398321,
+   "z_max": 139.48039402398322
+  },
+  {
+   "fid": 586,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.3,
+   "z_min": 126.8730520082498,
+   "z_max": 134.1730520082498
+  },
+  {
+   "fid": 587,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.8,
+   "z_min": 126.87502833861605,
+   "z_max": 132.67502833861604
+  },
+  {
+   "fid": 588,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.2,
+   "z_min": 126.79081016745293,
+   "z_max": 135.99081016745293
+  },
+  {
+   "fid": 589,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.8,
+   "z_min": 127.00542596679645,
+   "z_max": 142.80542596679646
+  },
+  {
+   "fid": 590,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.8,
+   "z_min": 126.47264700333245,
+   "z_max": 136.27264700333245
+  },
+  {
+   "fid": 591,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.5,
+   "z_min": 126.96296628347858,
+   "z_max": 137.46296628347858
+  },
+  {
+   "fid": 592,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.1,
+   "z_min": 126.9684686586859,
+   "z_max": 131.0684686586859
+  },
+  {
+   "fid": 593,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.6,
+   "z_min": 126.92372928080658,
+   "z_max": 134.52372928080658
+  },
+  {
+   "fid": 594,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.6,
+   "z_min": 126.91727116842871,
+   "z_max": 131.51727116842872
+  },
+  {
+   "fid": 595,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 11.9,
+   "z_min": 127.7463297077913,
+   "z_max": 139.6463297077913
+  },
+  {
+   "fid": 596,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.9,
+   "z_min": 127.80470877569883,
+   "z_max": 132.70470877569883
+  },
+  {
+   "fid": 597,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.9,
+   "z_min": 126.72544445458138,
+   "z_max": 135.62544445458138
+  },
+  {
+   "fid": 598,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8,
+   "z_min": 127.11816327903361,
+   "z_max": 135.1181632790336
+  },
+  {
+   "fid": 599,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.7,
+   "z_min": 127.67699523635162,
+   "z_max": 133.3769952363516
+  },
+  {
+   "fid": 600,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.1,
+   "z_min": 127.83708981321263,
+   "z_max": 132.93708981321262
+  },
+  {
+   "fid": 601,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 13.8,
+   "z_min": 127.7972588651066,
+   "z_max": 141.5972588651066
+  },
+  {
+   "fid": 602,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 16,
+   "z_min": 128.0437066790706,
+   "z_max": 144.0437066790706
+  },
+  {
+   "fid": 603,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.8,
+   "z_min": 128.52452399323414,
+   "z_max": 137.32452399323415
+  },
+  {
+   "fid": 604,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 6,
+   "z_min": 127.50637655520757,
+   "z_max": 133.50637655520757
+  },
+  {
+   "fid": 605,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.9,
+   "z_min": 127.904817850939,
+   "z_max": 138.804817850939
+  },
+  {
+   "fid": 606,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 11.9,
+   "z_min": 128.1882571141466,
+   "z_max": 140.08825711414661
+  },
+  {
+   "fid": 607,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.4,
+   "z_min": 128.48161099683963,
+   "z_max": 132.88161099683964
+  },
+  {
+   "fid": 608,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.1,
+   "z_min": 128.5657730596775,
+   "z_max": 138.6657730596775
+  },
+  {
+   "fid": 609,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 6.2,
+   "z_min": 129.2340713601467,
+   "z_max": 135.43407136014667
+  },
+  {
+   "fid": 610,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 11.2,
+   "z_min": 127.74828197774997,
+   "z_max": 138.94828197774996
+  },
+  {
+   "fid": 611,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.5,
+   "z_min": 128.43025366946955,
+   "z_max": 138.93025366946955
+  },
+  {
+   "fid": 612,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 17.9,
+   "z_min": 128.67960851878607,
+   "z_max": 146.57960851878607
+  },
+  {
+   "fid": 613,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.1,
+   "z_min": 129.03407702244093,
+   "z_max": 139.13407702244092
+  },
+  {
+   "fid": 614,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.6,
+   "z_min": 129.65193059520422,
+   "z_max": 138.25193059520421
+  },
+  {
+   "fid": 615,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 3.9,
+   "z_min": 127.46321555922742,
+   "z_max": 131.36321555922743
+  },
+  {
+   "fid": 616,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.7,
+   "z_min": 128.2778744050507,
+   "z_max": 139.9778744050507
+  },
+  {
+   "fid": 617,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 13.3,
+   "z_min": 128.3738793072495,
+   "z_max": 141.6738793072495
+  },
+  {
+   "fid": 618,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7,
+   "z_min": 129.0113639155396,
+   "z_max": 136.0113639155396
+  },
+  {
+   "fid": 619,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 16.4,
+   "z_min": 130.1557315364919,
+   "z_max": 146.55573153649192
+  },
+  {
+   "fid": 620,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.3,
+   "z_min": 127.45307378965514,
+   "z_max": 134.75307378965513
+  },
+  {
+   "fid": 621,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.9,
+   "z_min": 127.76409246079328,
+   "z_max": 139.66409246079328
+  },
+  {
+   "fid": 622,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 13.7,
+   "z_min": 127.54216785635948,
+   "z_max": 141.2421678563595
+  },
+  {
+   "fid": 623,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9,
+   "z_min": 128.0146160498075,
+   "z_max": 137.0146160498075
+  },
+  {
+   "fid": 624,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.8,
+   "z_min": 128.64127648660627,
+   "z_max": 143.44127648660628
+  },
+  {
+   "fid": 625,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.3,
+   "z_min": 127.40978782254062,
+   "z_max": 136.70978782254062
+  },
+  {
+   "fid": 626,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.4,
+   "z_min": 127.32511322895537,
+   "z_max": 137.72511322895537
+  },
+  {
+   "fid": 627,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.1,
+   "z_min": 127.74293600487651,
+   "z_max": 135.84293600487652
+  },
+  {
+   "fid": 628,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 13.9,
+   "z_min": 128.84443525120184,
+   "z_max": 142.74443525120185
+  },
+  {
+   "fid": 629,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.4,
+   "z_min": 127.43892734427044,
+   "z_max": 142.83892734427045
+  },
+  {
+   "fid": 630,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.9,
+   "z_min": 128.10277220380974,
+   "z_max": 139.00277220380974
+  },
+  {
+   "fid": 631,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.2,
+   "z_min": 127.2971462187102,
+   "z_max": 137.49714621871018
+  },
+  {
+   "fid": 632,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 12.6,
+   "z_min": 128.1228747615141,
+   "z_max": 140.7228747615141
+  },
+  {
+   "fid": 633,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.8,
+   "z_min": 128.26845412907582,
+   "z_max": 137.06845412907583
+  },
+  {
+   "fid": 634,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.6,
+   "z_min": 127.49642553457599,
+   "z_max": 138.09642553457599
+  },
+  {
+   "fid": 635,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.6,
+   "z_min": 127.38890839122485,
+   "z_max": 141.98890839122484
+  },
+  {
+   "fid": 636,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.3,
+   "z_min": 127.59183906834342,
+   "z_max": 132.89183906834342
+  },
+  {
+   "fid": 637,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.3,
+   "z_min": 128.7598933618704,
+   "z_max": 137.05989336187042
+  },
+  {
+   "fid": 638,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.4,
+   "z_min": 129.9630910715979,
+   "z_max": 135.3630910715979
+  },
+  {
+   "fid": 639,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.2,
+   "z_min": 130.96421468913297,
+   "z_max": 140.16421468913296
+  },
+  {
+   "fid": 640,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.9,
+   "z_min": 127.6250525424739,
+   "z_max": 132.5250525424739
+  },
+  {
+   "fid": 641,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.9,
+   "z_min": 129.15505378957863,
+   "z_max": 140.05505378957864
+  },
+  {
+   "fid": 642,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 13,
+   "z_min": 130.2641299039673,
+   "z_max": 143.2641299039673
+  },
+  {
+   "fid": 643,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.4,
+   "z_min": 130.54549600720952,
+   "z_max": 134.94549600720953
+  },
+  {
+   "fid": 644,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.6,
+   "z_min": 131.8847973609471,
+   "z_max": 142.48479736094708
+  },
+  {
+   "fid": 645,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 14.9,
+   "z_min": 127.535102138004,
+   "z_max": 142.435102138004
+  },
+  {
+   "fid": 646,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 16.3,
+   "z_min": 126.94666116839318,
+   "z_max": 143.2466611683932
+  },
+  {
+   "fid": 647,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.1,
+   "z_min": 128.5079014524023,
+   "z_max": 136.6079014524023
+  },
+  {
+   "fid": 648,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.5,
+   "z_min": 129.79657272292246,
+   "z_max": 134.29657272292246
+  },
+  {
+   "fid": 649,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.8,
+   "z_min": 131.1486905795607,
+   "z_max": 141.94869057956072
+  },
+  {
+   "fid": 650,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.8,
+   "z_min": 130.93943558141342,
+   "z_max": 146.73943558141343
+  },
+  {
+   "fid": 651,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7,
+   "z_min": 126.73451014228382,
+   "z_max": 133.73451014228382
+  },
+  {
+   "fid": 652,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 3.9,
+   "z_min": 126.87769114202055,
+   "z_max": 130.77769114202056
+  },
+  {
+   "fid": 653,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.9,
+   "z_min": 128.08881459007839,
+   "z_max": 136.9888145900784
+  },
+  {
+   "fid": 654,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 16.4,
+   "z_min": 128.19295742870867,
+   "z_max": 144.59295742870867
+  },
+  {
+   "fid": 655,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.6,
+   "z_min": 129.7267561135085,
+   "z_max": 144.32675611350848
+  },
+  {
+   "fid": 656,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.2,
+   "z_min": 126.34764580671444,
+   "z_max": 134.54764580671443
+  },
+  {
+   "fid": 657,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.8,
+   "z_min": 125.85495635801608,
+   "z_max": 133.65495635801608
+  },
+  {
+   "fid": 658,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.9,
+   "z_min": 126.51362452309972,
+   "z_max": 132.4136245230997
+  },
+  {
+   "fid": 659,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 11.1,
+   "z_min": 127.54284165236334,
+   "z_max": 138.64284165236333
+  },
+  {
+   "fid": 660,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.9,
+   "z_min": 128.05970072744591,
+   "z_max": 133.95970072744592
+  },
+  {
+   "fid": 661,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.1,
+   "z_min": 125.84340720887303,
+   "z_max": 139.94340720887303
+  },
+  {
+   "fid": 662,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 12.9,
+   "z_min": 126.7242893484937,
+   "z_max": 139.6242893484937
+  },
+  {
+   "fid": 663,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8,
+   "z_min": 127.78634189988341,
+   "z_max": 135.7863418998834
+  },
+  {
+   "fid": 664,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.9,
+   "z_min": 126.69244332490877,
+   "z_max": 137.59244332490877
+  },
+  {
+   "fid": 665,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.5,
+   "z_min": 135.17640935636868,
+   "z_max": 143.67640935636868
+  },
+  {
+   "fid": 666,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.8,
+   "z_min": 134.99820757007288,
+   "z_max": 140.7982075700729
+  },
+  {
+   "fid": 667,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.2,
+   "z_min": 134.6422034826442,
+   "z_max": 145.84220348264418
+  },
+  {
+   "fid": 668,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 13.5,
+   "z_min": 134.1076565979863,
+   "z_max": 147.6076565979863
+  },
+  {
+   "fid": 669,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.5,
+   "z_min": 133.7218061096596,
+   "z_max": 139.2218061096596
+  },
+  {
+   "fid": 670,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.2,
+   "z_min": 133.9589015485127,
+   "z_max": 142.1589015485127
+  },
+  {
+   "fid": 671,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.4,
+   "z_min": 133.3394430399408,
+   "z_max": 138.7394430399408
+  },
+  {
+   "fid": 672,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.9,
+   "z_min": 133.20516918332916,
+   "z_max": 145.10516918332917
+  },
+  {
+   "fid": 673,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 16.1,
+   "z_min": 133.39945854182562,
+   "z_max": 149.49945854182562
+  },
+  {
+   "fid": 674,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.1,
+   "z_min": 132.5631477873227,
+   "z_max": 142.66314778732269
+  },
+  {
+   "fid": 675,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 15.2,
+   "z_min": 132.4238144513879,
+   "z_max": 147.6238144513879
+  },
+  {
+   "fid": 676,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.4,
+   "z_min": 132.4767237249523,
+   "z_max": 136.8767237249523
+  },
+  {
+   "fid": 677,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 14.9,
+   "z_min": 127.92728277768222,
+   "z_max": 142.82728277768223
+  },
+  {
+   "fid": 678,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 11.2,
+   "z_min": 127.46974845501038,
+   "z_max": 138.66974845501036
+  },
+  {
+   "fid": 679,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.1,
+   "z_min": 127.46763958228503,
+   "z_max": 137.56763958228504
+  },
+  {
+   "fid": 680,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.1,
+   "z_min": 126.43272377273706,
+   "z_max": 130.53272377273706
+  },
+  {
+   "fid": 681,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.3,
+   "z_min": 127.04577588319026,
+   "z_max": 137.34577588319027
+  },
+  {
+   "fid": 682,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7,
+   "z_min": 127.26924859279116,
+   "z_max": 134.26924859279114
+  },
+  {
+   "fid": 683,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.6,
+   "z_min": 132.7673516975799,
+   "z_max": 142.3673516975799
+  },
+  {
+   "fid": 684,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 11,
+   "z_min": 132.37486582456296,
+   "z_max": 143.37486582456296
+  },
+  {
+   "fid": 685,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.3,
+   "z_min": 132.97905157002916,
+   "z_max": 141.27905157002917
+  },
+  {
+   "fid": 686,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 17.8,
+   "z_min": 130.544721780926,
+   "z_max": 148.34472178092602
+  },
+  {
+   "fid": 687,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.9,
+   "z_min": 128.1618657164255,
+   "z_max": 138.0618657164255
+  },
+  {
+   "fid": 688,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.3,
+   "z_min": 128.70001247052016,
+   "z_max": 139.00001247052018
+  },
+  {
+   "fid": 689,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 13.6,
+   "z_min": 126.88108340538577,
+   "z_max": 140.48108340538576
+  },
+  {
+   "fid": 690,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 12.5,
+   "z_min": 128.88007316039938,
+   "z_max": 141.38007316039938
+  },
+  {
+   "fid": 691,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 15.9,
+   "z_min": 127.28195216744018,
+   "z_max": 143.1819521674402
+  },
+  {
+   "fid": 692,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.4,
+   "z_min": 125.91849205766336,
+   "z_max": 130.31849205766335
+  },
+  {
+   "fid": 693,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14,
+   "z_min": 126.08851790218104,
+   "z_max": 140.08851790218102
+  },
+  {
+   "fid": 694,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 15.9,
+   "z_min": 127.18680878051168,
+   "z_max": 143.0868087805117
+  },
+  {
+   "fid": 695,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 12.7,
+   "z_min": 125.68605578137658,
+   "z_max": 138.38605578137657
+  },
+  {
+   "fid": 696,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.4,
+   "z_min": 125.34168370753082,
+   "z_max": 139.74168370753083
+  },
+  {
+   "fid": 697,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.2,
+   "z_min": 127.66742665444286,
+   "z_max": 138.86742665444285
+  },
+  {
+   "fid": 698,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.6,
+   "z_min": 125.40196262065135,
+   "z_max": 134.00196262065134
+  },
+  {
+   "fid": 699,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.5,
+   "z_min": 125.12489146689799,
+   "z_max": 135.624891466898
+  },
+  {
+   "fid": 700,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.2,
+   "z_min": 125.27248930976981,
+   "z_max": 132.4724893097698
+  },
+  {
+   "fid": 701,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.7,
+   "z_min": 124.98653605844609,
+   "z_max": 139.68653605844608
+  },
+  {
+   "fid": 702,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.5,
+   "z_min": 124.87162900430351,
+   "z_max": 134.37162900430351
+  },
+  {
+   "fid": 703,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 3.8,
+   "z_min": 124.94188485621262,
+   "z_max": 128.74188485621264
+  },
+  {
+   "fid": 704,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.3,
+   "z_min": 124.83107844893107,
+   "z_max": 135.13107844893108
+  },
+  {
+   "fid": 705,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.9,
+   "z_min": 124.88068331985335,
+   "z_max": 130.78068331985335
+  },
+  {
+   "fid": 706,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.1,
+   "z_min": 124.7200691815967,
+   "z_max": 131.8200691815967
+  },
+  {
+   "fid": 707,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.3,
+   "z_min": 124.55939991919473,
+   "z_max": 133.85939991919474
+  },
+  {
+   "fid": 708,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.1,
+   "z_min": 124.65361566498152,
+   "z_max": 138.7536156649815
+  },
+  {
+   "fid": 709,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.8,
+   "z_min": 131.7281319844861,
+   "z_max": 143.52813198448612
+  },
+  {
+   "fid": 710,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8,
+   "z_min": 130.11464934046694,
+   "z_max": 138.11464934046694
+  },
+  {
+   "fid": 711,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.6,
+   "z_min": 129.33607518219995,
+   "z_max": 139.93607518219994
+  },
+  {
+   "fid": 712,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.9,
+   "z_min": 129.54059383438994,
+   "z_max": 140.44059383438994
+  },
+  {
+   "fid": 713,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 11.2,
+   "z_min": 128.1357144110562,
+   "z_max": 139.3357144110562
+  },
+  {
+   "fid": 714,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.2,
+   "z_min": 128.51202579177763,
+   "z_max": 132.71202579177762
+  },
+  {
+   "fid": 715,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 15,
+   "z_min": 127.0457894107441,
+   "z_max": 142.0457894107441
+  },
+  {
+   "fid": 716,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 6.8,
+   "z_min": 127.97378002658331,
+   "z_max": 134.77378002658332
+  },
+  {
+   "fid": 717,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 6,
+   "z_min": 126.32377356415535,
+   "z_max": 132.32377356415535
+  },
+  {
+   "fid": 718,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.6,
+   "z_min": 126.20798991692294,
+   "z_max": 137.80798991692293
+  },
+  {
+   "fid": 719,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.2,
+   "z_min": 125.88648243205238,
+   "z_max": 136.08648243205238
+  },
+  {
+   "fid": 720,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.9,
+   "z_min": 134.1596892791409,
+   "z_max": 145.0596892791409
+  },
+  {
+   "fid": 721,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 6,
+   "z_min": 134.15035051232292,
+   "z_max": 140.15035051232292
+  },
+  {
+   "fid": 722,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.1,
+   "z_min": 134.48998105853366,
+   "z_max": 141.58998105853365
+  },
+  {
+   "fid": 723,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.6,
+   "z_min": 134.07977327527945,
+   "z_max": 144.67977327527944
+  },
+  {
+   "fid": 724,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.7,
+   "z_min": 133.40348917969737,
+   "z_max": 149.10348917969736
+  },
+  {
+   "fid": 725,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.4,
+   "z_min": 133.47276965146045,
+   "z_max": 142.87276965146046
+  },
+  {
+   "fid": 726,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.7,
+   "z_min": 133.31679368910824,
+   "z_max": 138.01679368910823
+  },
+  {
+   "fid": 727,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.7,
+   "z_min": 132.90605877966792,
+   "z_max": 148.6060587796679
+  },
+  {
+   "fid": 728,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 13.6,
+   "z_min": 132.81493075383545,
+   "z_max": 146.41493075383545
+  },
+  {
+   "fid": 729,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 12.6,
+   "z_min": 132.694167694126,
+   "z_max": 145.294167694126
+  },
+  {
+   "fid": 730,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 12.2,
+   "z_min": 132.70882616178434,
+   "z_max": 144.90882616178433
+  },
+  {
+   "fid": 731,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.5,
+   "z_min": 132.34271804180798,
+   "z_max": 142.84271804180798
+  },
+  {
+   "fid": 732,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 6.8,
+   "z_min": 131.56766029156637,
+   "z_max": 138.36766029156638
+  },
+  {
+   "fid": 733,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 17,
+   "z_min": 129.21802579270638,
+   "z_max": 146.21802579270638
+  },
+  {
+   "fid": 734,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 15.4,
+   "z_min": 128.2193830139748,
+   "z_max": 143.6193830139748
+  },
+  {
+   "fid": 735,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.1,
+   "z_min": 128.41170831824596,
+   "z_max": 135.51170831824595
+  },
+  {
+   "fid": 736,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.5,
+   "z_min": 127.9957347438258,
+   "z_max": 142.4957347438258
+  },
+  {
+   "fid": 737,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.8,
+   "z_min": 127.85741917727906,
+   "z_max": 138.65741917727905
+  },
+  {
+   "fid": 738,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.8,
+   "z_min": 126.68368926967275,
+   "z_max": 138.48368926967277
+  },
+  {
+   "fid": 739,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.4,
+   "z_min": 126.02563138010031,
+   "z_max": 133.4256313801003
+  },
+  {
+   "fid": 740,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 13,
+   "z_min": 126.05530326215579,
+   "z_max": 139.0553032621558
+  },
+  {
+   "fid": 741,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.2,
+   "z_min": 125.28033605360123,
+   "z_max": 134.48033605360123
+  },
+  {
+   "fid": 742,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 11.1,
+   "z_min": 125.31797885646873,
+   "z_max": 136.41797885646872
+  },
+  {
+   "fid": 743,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.3,
+   "z_min": 125.57620544043942,
+   "z_max": 135.87620544043943
+  },
+  {
+   "fid": 744,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.9,
+   "z_min": 125.97789548679326,
+   "z_max": 133.87789548679325
+  },
+  {
+   "fid": 745,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 3.8,
+   "z_min": 124.95160561596367,
+   "z_max": 128.75160561596368
+  },
+  {
+   "fid": 746,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 3.9,
+   "z_min": 124.98436795732286,
+   "z_max": 128.88436795732287
+  },
+  {
+   "fid": 747,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 13.5,
+   "z_min": 125.02127463261144,
+   "z_max": 138.52127463261144
+  },
+  {
+   "fid": 748,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.7,
+   "z_min": 125.80679367612076,
+   "z_max": 130.50679367612076
+  },
+  {
+   "fid": 749,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 13.9,
+   "z_min": 125.18061612195937,
+   "z_max": 139.08061612195937
+  },
+  {
+   "fid": 750,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.4,
+   "z_min": 125.1593804928034,
+   "z_max": 130.5593804928034
+  },
+  {
+   "fid": 751,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5,
+   "z_min": 124.82729319909784,
+   "z_max": 129.82729319909782
+  },
+  {
+   "fid": 752,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.1,
+   "z_min": 125.00038972417131,
+   "z_max": 134.10038972417132
+  },
+  {
+   "fid": 753,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 16.1,
+   "z_min": 131.60875601329246,
+   "z_max": 147.70875601329246
+  },
+  {
+   "fid": 754,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.1,
+   "z_min": 132.05608409196444,
+   "z_max": 142.15608409196443
+  },
+  {
+   "fid": 755,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.6,
+   "z_min": 133.02723017598277,
+   "z_max": 142.62723017598276
+  },
+  {
+   "fid": 756,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.4,
+   "z_min": 133.64190823115263,
+   "z_max": 144.04190823115263
+  },
+  {
+   "fid": 757,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.7,
+   "z_min": 132.47792942514636,
+   "z_max": 137.17792942514635
+  },
+  {
+   "fid": 758,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.3,
+   "z_min": 128.89728889306073,
+   "z_max": 134.19728889306074
+  },
+  {
+   "fid": 759,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.5,
+   "z_min": 125.9698244577108,
+   "z_max": 136.46982445771079
+  },
+  {
+   "fid": 760,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.5,
+   "z_min": 128.78555913863156,
+   "z_max": 133.28555913863156
+  },
+  {
+   "fid": 761,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.5,
+   "z_min": 124.59853193660061,
+   "z_max": 136.0985319366006
+  },
+  {
+   "fid": 762,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.5,
+   "z_min": 123.64201808386079,
+   "z_max": 138.1420180838608
+  },
+  {
+   "fid": 763,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.4,
+   "z_min": 123.25866829866558,
+   "z_max": 131.6586682986656
+  },
+  {
+   "fid": 764,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.5,
+   "z_min": 126.98619251361731,
+   "z_max": 138.4861925136173
+  },
+  {
+   "fid": 765,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 13.7,
+   "z_min": 124.06792979703903,
+   "z_max": 137.76792979703902
+  },
+  {
+   "fid": 766,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.9,
+   "z_min": 123.05914376738993,
+   "z_max": 130.95914376738992
+  },
+  {
+   "fid": 767,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.9,
+   "z_min": 123.31355848521804,
+   "z_max": 138.21355848521804
+  },
+  {
+   "fid": 768,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 16.2,
+   "z_min": 128.28943317536448,
+   "z_max": 144.48943317536447
+  },
+  {
+   "fid": 769,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 15.2,
+   "z_min": 124.77159479655138,
+   "z_max": 139.9715947965514
+  },
+  {
+   "fid": 770,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 15,
+   "z_min": 123.03706835163173,
+   "z_max": 138.03706835163172
+  },
+  {
+   "fid": 771,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 13.2,
+   "z_min": 124.2549633445412,
+   "z_max": 137.4549633445412
+  },
+  {
+   "fid": 772,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.6,
+   "z_min": 129.12472915842778,
+   "z_max": 139.72472915842778
+  },
+  {
+   "fid": 773,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 3.9,
+   "z_min": 126.87638158179865,
+   "z_max": 130.77638158179866
+  },
+  {
+   "fid": 774,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.5,
+   "z_min": 125.5524353395398,
+   "z_max": 133.05243533953978
+  },
+  {
+   "fid": 775,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 12,
+   "z_min": 124.90265833252349,
+   "z_max": 136.9026583325235
+  },
+  {
+   "fid": 776,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.2,
+   "z_min": 125.48925484639815,
+   "z_max": 129.68925484639814
+  },
+  {
+   "fid": 777,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.3,
+   "z_min": 126.76987263943471,
+   "z_max": 138.06987263943472
+  },
+  {
+   "fid": 778,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 3.9,
+   "z_min": 125.75312544061366,
+   "z_max": 129.65312544061365
+  },
+  {
+   "fid": 779,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.9,
+   "z_min": 124.24522061580598,
+   "z_max": 139.14522061580598
+  },
+  {
+   "fid": 780,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.8,
+   "z_min": 124.43994186767557,
+   "z_max": 135.23994186767558
+  },
+  {
+   "fid": 781,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5,
+   "z_min": 124.55982981308026,
+   "z_max": 129.55982981308026
+  },
+  {
+   "fid": 782,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.7,
+   "z_min": 125.94608246021048,
+   "z_max": 130.64608246021047
+  },
+  {
+   "fid": 783,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 11,
+   "z_min": 125.98104656756394,
+   "z_max": 136.98104656756394
+  },
+  {
+   "fid": 784,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 16.9,
+   "z_min": 125.27924532127946,
+   "z_max": 142.17924532127947
+  },
+  {
+   "fid": 785,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.6,
+   "z_min": 124.8932768300585,
+   "z_max": 129.4932768300585
+  },
+  {
+   "fid": 786,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 11.8,
+   "z_min": 124.09712900403859,
+   "z_max": 135.8971290040386
+  },
+  {
+   "fid": 787,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.2,
+   "z_min": 124.16126358857437,
+   "z_max": 139.36126358857436
+  },
+  {
+   "fid": 788,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.7,
+   "z_min": 123.93513284677303,
+   "z_max": 131.63513284677302
+  },
+  {
+   "fid": 789,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 16.2,
+   "z_min": 123.12793821410692,
+   "z_max": 139.32793821410692
+  },
+  {
+   "fid": 790,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.1,
+   "z_min": 123.23647314042415,
+   "z_max": 128.33647314042415
+  },
+  {
+   "fid": 791,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.6,
+   "z_min": 123.57600866325882,
+   "z_max": 134.1760086632588
+  },
+  {
+   "fid": 792,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 15.8,
+   "z_min": 124.31795509397483,
+   "z_max": 140.11795509397484
+  },
+  {
+   "fid": 793,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.5,
+   "z_min": 122.67574024316093,
+   "z_max": 134.17574024316093
+  },
+  {
+   "fid": 794,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 16.2,
+   "z_min": 122.09312229451737,
+   "z_max": 138.29312229451736
+  },
+  {
+   "fid": 795,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.1,
+   "z_min": 122.70312426248131,
+   "z_max": 132.8031242624813
+  },
+  {
+   "fid": 796,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 12.1,
+   "z_min": 123.45857699300427,
+   "z_max": 135.55857699300427
+  },
+  {
+   "fid": 797,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.1,
+   "z_min": 124.24994692927156,
+   "z_max": 134.34994692927157
+  },
+  {
+   "fid": 798,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 12.4,
+   "z_min": 123.13092839085434,
+   "z_max": 135.53092839085434
+  },
+  {
+   "fid": 799,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.7,
+   "z_min": 122.42635060255037,
+   "z_max": 130.12635060255036
+  },
+  {
+   "fid": 800,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.5,
+   "z_min": 121.04548108950947,
+   "z_max": 131.54548108950945
+  },
+  {
+   "fid": 801,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8,
+   "z_min": 120.9910389985542,
+   "z_max": 128.9910389985542
+  },
+  {
+   "fid": 802,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.8,
+   "z_min": 122.68663795940537,
+   "z_max": 132.48663795940539
+  },
+  {
+   "fid": 803,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 16,
+   "z_min": 125.21591587032276,
+   "z_max": 141.21591587032276
+  },
+  {
+   "fid": 804,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 16.2,
+   "z_min": 125.24121071808584,
+   "z_max": 141.44121071808584
+  },
+  {
+   "fid": 805,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.9,
+   "z_min": 130.9531725998649,
+   "z_max": 140.8531725998649
+  },
+  {
+   "fid": 806,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.9,
+   "z_min": 130.43835057768575,
+   "z_max": 138.33835057768576
+  },
+  {
+   "fid": 807,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.3,
+   "z_min": 129.58382829925014,
+   "z_max": 143.88382829925015
+  },
+  {
+   "fid": 808,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.6,
+   "z_min": 128.90077536990722,
+   "z_max": 139.50077536990722
+  },
+  {
+   "fid": 809,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.3,
+   "z_min": 129.8188344175542,
+   "z_max": 140.1188344175542
+  },
+  {
+   "fid": 810,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.9,
+   "z_min": 127.69767079221288,
+   "z_max": 137.59767079221288
+  },
+  {
+   "fid": 811,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 6.9,
+   "z_min": 127.46870370942911,
+   "z_max": 134.3687037094291
+  },
+  {
+   "fid": 812,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.9,
+   "z_min": 123.72108129249526,
+   "z_max": 128.62108129249526
+  },
+  {
+   "fid": 813,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15,
+   "z_min": 128.90823223500567,
+   "z_max": 143.90823223500567
+  },
+  {
+   "fid": 814,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.4,
+   "z_min": 127.69378018471971,
+   "z_max": 137.09378018471972
+  },
+  {
+   "fid": 815,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.8,
+   "z_min": 124.95940709706949,
+   "z_max": 130.7594070970695
+  },
+  {
+   "fid": 816,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 13.6,
+   "z_min": 130.21869884582995,
+   "z_max": 143.81869884582994
+  },
+  {
+   "fid": 817,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.1,
+   "z_min": 128.30494049822587,
+   "z_max": 137.40494049822587
+  },
+  {
+   "fid": 818,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.6,
+   "z_min": 126.99041688733185,
+   "z_max": 136.59041688733186
+  },
+  {
+   "fid": 819,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 17.5,
+   "z_min": 130.18993093021166,
+   "z_max": 147.68993093021166
+  },
+  {
+   "fid": 820,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.4,
+   "z_min": 126.1173061055622,
+   "z_max": 140.5173061055622
+  },
+  {
+   "fid": 821,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.4,
+   "z_min": 126.18564453508212,
+   "z_max": 134.5856445350821
+  },
+  {
+   "fid": 822,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.2,
+   "z_min": 138.2960490657989,
+   "z_max": 148.4960490657989
+  },
+  {
+   "fid": 823,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 18.3,
+   "z_min": 138.45298524813154,
+   "z_max": 156.75298524813155
+  },
+  {
+   "fid": 824,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10,
+   "z_min": 138.40663758960866,
+   "z_max": 148.40663758960866
+  },
+  {
+   "fid": 825,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.6,
+   "z_min": 138.32713770670935,
+   "z_max": 145.92713770670935
+  },
+  {
+   "fid": 826,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.9,
+   "z_min": 138.81402995352704,
+   "z_max": 150.71402995352705
+  },
+  {
+   "fid": 827,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.3,
+   "z_min": 138.95851207448337,
+   "z_max": 148.25851207448338
+  },
+  {
+   "fid": 828,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.1,
+   "z_min": 139.00328542911637,
+   "z_max": 147.10328542911637
+  },
+  {
+   "fid": 829,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.4,
+   "z_min": 139.26153652127792,
+   "z_max": 144.66153652127792
+  },
+  {
+   "fid": 830,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 17.2,
+   "z_min": 138.9130091059628,
+   "z_max": 156.1130091059628
+  },
+  {
+   "fid": 831,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.2,
+   "z_min": 139.03086527745603,
+   "z_max": 154.23086527745602
+  },
+  {
+   "fid": 832,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 14,
+   "z_min": 139.15024133754093,
+   "z_max": 153.15024133754093
+  },
+  {
+   "fid": 833,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 10.3,
+   "z_min": 139.12518339575715,
+   "z_max": 149.42518339575716
+  },
+  {
+   "fid": 834,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.8,
+   "z_min": 139.11340666295433,
+   "z_max": 146.91340666295434
+  },
+  {
+   "fid": 835,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.8,
+   "z_min": 139.34454550509895,
+   "z_max": 145.14454550509896
+  },
+  {
+   "fid": 836,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.5,
+   "z_min": 139.12107315420616,
+   "z_max": 148.62107315420616
+  },
+  {
+   "fid": 837,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 14.2,
+   "z_min": 139.23178425384972,
+   "z_max": 153.4317842538497
+  },
+  {
+   "fid": 838,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.3,
+   "z_min": 138.73136070983358,
+   "z_max": 150.0313607098336
+  },
+  {
+   "fid": 839,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.3,
+   "z_min": 139.13926058887063,
+   "z_max": 146.43926058887064
+  },
+  {
+   "fid": 840,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.8,
+   "z_min": 139.5495522049193,
+   "z_max": 148.34955220491932
+  },
+  {
+   "fid": 841,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.9,
+   "z_min": 139.19929323278492,
+   "z_max": 147.09929323278493
+  },
+  {
+   "fid": 842,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 3.9,
+   "z_min": 138.778088570423,
+   "z_max": 142.678088570423
+  },
+  {
+   "fid": 843,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 13.9,
+   "z_min": 137.90752391575253,
+   "z_max": 151.80752391575254
+  },
+  {
+   "fid": 844,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.9,
+   "z_min": 138.92717911248133,
+   "z_max": 154.82717911248133
+  },
+  {
+   "fid": 845,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 17.5,
+   "z_min": 139.0519033500249,
+   "z_max": 156.5519033500249
+  },
+  {
+   "fid": 846,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.4,
+   "z_min": 139.34758279772635,
+   "z_max": 154.74758279772635
+  },
+  {
+   "fid": 847,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.7,
+   "z_min": 139.06361431020966,
+   "z_max": 149.76361431020965
+  },
+  {
+   "fid": 848,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 17.2,
+   "z_min": 137.3705192263466,
+   "z_max": 154.5705192263466
+  },
+  {
+   "fid": 849,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.6,
+   "z_min": 138.52461045174505,
+   "z_max": 144.12461045174504
+  },
+  {
+   "fid": 850,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.4,
+   "z_min": 138.7072596926884,
+   "z_max": 149.10725969268842
+  },
+  {
+   "fid": 851,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8,
+   "z_min": 138.74191168297799,
+   "z_max": 146.74191168297799
+  },
+  {
+   "fid": 852,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 3.9,
+   "z_min": 138.38856369221037,
+   "z_max": 142.28856369221037
+  },
+  {
+   "fid": 853,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.8,
+   "z_min": 137.03924801612334,
+   "z_max": 145.83924801612335
+  },
+  {
+   "fid": 854,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.5,
+   "z_min": 137.3222949525625,
+   "z_max": 142.8222949525625
+  },
+  {
+   "fid": 855,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 11.1,
+   "z_min": 137.40600679903582,
+   "z_max": 148.50600679903582
+  },
+  {
+   "fid": 856,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.8,
+   "z_min": 137.75414598450453,
+   "z_max": 145.55414598450454
+  },
+  {
+   "fid": 857,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 6.8,
+   "z_min": 136.36390452506885,
+   "z_max": 143.16390452506886
+  },
+  {
+   "fid": 858,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 3.9,
+   "z_min": 136.67636195913065,
+   "z_max": 140.57636195913065
+  },
+  {
+   "fid": 859,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.5,
+   "z_min": 136.59993123344572,
+   "z_max": 152.09993123344572
+  },
+  {
+   "fid": 860,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 14.8,
+   "z_min": 137.16505334106122,
+   "z_max": 151.96505334106124
+  },
+  {
+   "fid": 861,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.3,
+   "z_min": 134.80804827669823,
+   "z_max": 142.10804827669824
+  },
+  {
+   "fid": 862,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 12.9,
+   "z_min": 135.74880288330849,
+   "z_max": 148.6488028833085
+  },
+  {
+   "fid": 863,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.3,
+   "z_min": 135.36204458483965,
+   "z_max": 140.66204458483966
+  },
+  {
+   "fid": 864,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10,
+   "z_min": 135.3184083944272,
+   "z_max": 145.3184083944272
+  },
+  {
+   "fid": 865,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.8,
+   "z_min": 135.69173887464873,
+   "z_max": 140.49173887464875
+  },
+  {
+   "fid": 866,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.5,
+   "z_min": 134.41349501168335,
+   "z_max": 144.91349501168335
+  },
+  {
+   "fid": 867,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 18.4,
+   "z_min": 134.41153423745942,
+   "z_max": 152.81153423745943
+  },
+  {
+   "fid": 868,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8,
+   "z_min": 133.5658200839673,
+   "z_max": 141.5658200839673
+  },
+  {
+   "fid": 869,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 15.9,
+   "z_min": 134.87445229219517,
+   "z_max": 150.77445229219518
+  },
+  {
+   "fid": 870,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.2,
+   "z_min": 133.79422303035548,
+   "z_max": 141.99422303035547
+  },
+  {
+   "fid": 871,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.7,
+   "z_min": 133.8813785837334,
+   "z_max": 138.5813785837334
+  },
+  {
+   "fid": 872,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.3,
+   "z_min": 132.94916290367294,
+   "z_max": 140.24916290367295
+  },
+  {
+   "fid": 873,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.3,
+   "z_min": 132.90108470229518,
+   "z_max": 141.2010847022952
+  },
+  {
+   "fid": 874,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.1,
+   "z_min": 132.21103595724122,
+   "z_max": 141.31103595724122
+  },
+  {
+   "fid": 875,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.2,
+   "z_min": 132.08252426943665,
+   "z_max": 139.28252426943664
+  },
+  {
+   "fid": 876,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7,
+   "z_min": 130.7334761668774,
+   "z_max": 137.7334761668774
+  },
+  {
+   "fid": 877,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.4,
+   "z_min": 130.37792270511295,
+   "z_max": 140.77792270511296
+  },
+  {
+   "fid": 878,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7,
+   "z_min": 128.57955503690715,
+   "z_max": 135.57955503690715
+  },
+  {
+   "fid": 879,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 13.3,
+   "z_min": 127.75572235520508,
+   "z_max": 141.0557223552051
+  },
+  {
+   "fid": 880,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.4,
+   "z_min": 127.1126746084778,
+   "z_max": 137.5126746084778
+  },
+  {
+   "fid": 881,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.9,
+   "z_min": 127.11533246330006,
+   "z_max": 138.01533246330007
+  },
+  {
+   "fid": 882,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10,
+   "z_min": 127.07193331522171,
+   "z_max": 137.0719333152217
+  },
+  {
+   "fid": 883,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.2,
+   "z_min": 126.67317122237897,
+   "z_max": 134.87317122237897
+  },
+  {
+   "fid": 884,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 8.9,
+   "z_min": 126.56807070889721,
+   "z_max": 135.46807070889722
+  },
+  {
+   "fid": 885,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 7.4,
+   "z_min": 126.32194158926421,
+   "z_max": 133.72194158926422
+  },
+  {
+   "fid": 886,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "conifer",
+   "height": 11.3,
+   "z_min": 126.30427483438123,
+   "z_max": 137.60427483438124
+  },
+  {
+   "fid": 887,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 4.2,
+   "z_min": 125.66588066220646,
+   "z_max": 129.86588066220645
+  },
+  {
+   "fid": 888,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.4,
+   "z_min": 126.03148477851123,
+   "z_max": 136.43148477851122
+  },
+  {
+   "fid": 889,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 15.9,
+   "z_min": 125.80799269686935,
+   "z_max": 141.70799269686935
+  },
+  {
+   "fid": 890,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10,
+   "z_min": 126.40128940140907,
+   "z_max": 136.4012894014091
+  },
+  {
+   "fid": 891,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 12.7,
+   "z_min": 125.69016698668639,
+   "z_max": 138.39016698668638
+  },
+  {
+   "fid": 892,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 9.1,
+   "z_min": 126.01118614899622,
+   "z_max": 135.1111861489962
+  },
+  {
+   "fid": 893,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 6.8,
+   "z_min": 126.74395335794927,
+   "z_max": 133.54395335794928
+  },
+  {
+   "fid": 894,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "poplar",
+   "height": 17.4,
+   "z_min": 126.4287710875139,
+   "z_max": 143.8287710875139
+  },
+  {
+   "fid": 895,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "broadleaf",
+   "height": 10.2,
+   "z_min": 126.5378615273837,
+   "z_max": 136.7378615273837
+  },
+  {
+   "fid": 896,
+   "osm_id": 0,
+   "type": "tree",
+   "kind": "bush",
+   "height": 5.3,
+   "z_min": 125.44299265695602,
+   "z_max": 130.74299265695603
+  },
+  {
+   "fid": 897,
+   "osm_id": 1251814599,
+   "type": "furniture",
+   "kind": "traffic_sign",
+   "z_min": 132.24531670483992
+  },
+  {
+   "fid": 898,
+   "osm_id": 1873948756,
+   "type": "crossing",
+   "kind": "marked",
+   "z_min": 125.24747941350275,
+   "z_max": 125.33747941350275
+  },
+  {
+   "fid": 899,
+   "osm_id": 1873948761,
+   "type": "crossing",
+   "kind": "marked",
+   "z_min": 125.16186630783501,
+   "z_max": 125.25186630783502
+  },
+  {
+   "fid": 900,
+   "osm_id": 1873948786,
+   "type": "crossing",
+   "kind": "marked",
+   "z_min": 125.84012197773013,
+   "z_max": 125.93012197773014
+  },
+  {
+   "fid": 901,
+   "osm_id": 10214786628,
+   "type": "furniture",
+   "kind": "bus_stop",
+   "z_min": 125.6602592378405
+  },
+  {
+   "fid": 902,
+   "osm_id": 10214786629,
+   "type": "furniture",
+   "kind": "bus_stop",
+   "z_min": 127.1968331002296
+  },
+  {
+   "fid": 903,
+   "osm_id": 10214786630,
+   "type": "furniture",
+   "kind": "bus_stop",
+   "z_min": 143.52844235425977
+  },
+  {
+   "fid": 904,
+   "osm_id": 10214786631,
+   "type": "furniture",
+   "kind": "bus_stop",
+   "z_min": 142.1541180912999
+  },
+  {
+   "fid": 905,
+   "osm_id": 13352942884,
+   "type": "crossing",
+   "kind": "marked",
+   "z_min": 125.9590403993958,
+   "z_max": 126.0490403993958
+  },
+  {
+   "fid": 906,
+   "osm_id": 13352942922,
+   "type": "crossing",
+   "kind": "marked",
+   "z_min": 112.68390294578667,
+   "z_max": 112.77390294578667
+  },
+  {
+   "fid": 907,
+   "osm_id": 13352942923,
+   "type": "crossing",
+   "kind": "marked",
+   "z_min": 113.13817051423453,
+   "z_max": 113.22817051423453
+  },
+  {
+   "fid": 908,
+   "osm_id": 13352942932,
+   "type": "crossing",
+   "kind": "marked",
+   "z_min": 111.54843402467381,
+   "z_max": 111.63843402467381
+  },
+  {
+   "fid": 909,
+   "osm_id": 13352942934,
+   "type": "crossing",
+   "kind": "marked",
+   "z_min": 111.30797574052659,
+   "z_max": 111.39797574052659
+  },
+  {
+   "fid": 910,
+   "osm_id": 4707521197,
+   "type": "structure",
+   "kind": "tower",
+   "height": 30,
+   "z_min": 143.15546881840035,
+   "z_max": 173.15546881840035
+  },
+  {
+   "fid": 911,
+   "osm_id": 4707521272,
+   "type": "structure",
+   "kind": "tower",
+   "height": 30,
+   "z_min": 143.12749052888512,
+   "z_max": 173.12749052888512
+  },
+  {
+   "fid": 912,
+   "osm_id": 131948194,
+   "type": "powerline",
+   "kind": "tower_line",
+   "height": 28
+  },
+  {
+   "fid": 913,
+   "osm_id": 0,
+   "type": "tunnel",
+   "kind": "road",
+   "height": 5.7
+  },
+  {
+   "fid": 914,
+   "osm_id": 0,
+   "type": "tunnel",
+   "kind": "road",
+   "height": 5.7
+  },
+  {
+   "fid": 915,
+   "osm_id": 0,
+   "type": "tunnel",
+   "kind": "road",
+   "height": 5.7
+  },
+  {
+   "fid": 916,
+   "osm_id": 1191387759,
+   "type": "pool"
+  },
+  {
+   "fid": 917,
+   "osm_id": 1191387760,
+   "type": "pool"
+  },
+  {
+   "fid": 918,
+   "osm_id": 1191387761,
+   "type": "pool"
+  },
+  {
+   "fid": 919,
+   "osm_id": 1191387762,
+   "type": "pool"
+  },
+  {
+   "fid": 920,
+   "osm_id": 1191387763,
+   "type": "pool"
+  },
+  {
+   "fid": 921,
+   "osm_id": 1191387764,
+   "type": "pool"
+  },
+  {
+   "fid": 922,
+   "osm_id": 1191387765,
+   "type": "pool"
+  },
+  {
+   "fid": 923,
+   "osm_id": 1191387766,
+   "type": "pool"
+  },
+  {
+   "fid": 924,
+   "osm_id": 1191387767,
+   "type": "pool"
+  },
+  {
+   "fid": 925,
+   "osm_id": 1191387768,
+   "type": "pool"
+  },
+  {
+   "fid": 926,
+   "osm_id": 1191387769,
+   "type": "pool"
+  },
+  {
+   "fid": 927,
+   "osm_id": 1191387770,
+   "type": "pool"
+  },
+  {
+   "fid": 928,
+   "osm_id": 1191387771,
+   "type": "pool"
+  },
+  {
+   "fid": 929,
+   "osm_id": 387710467,
+   "type": "field"
+  },
+  {
+   "fid": 930,
+   "osm_id": 466941391,
+   "type": "field"
+  },
+  {
+   "fid": 931,
+   "osm_id": 466941398,
+   "type": "field"
+  },
+  {
+   "fid": 932,
+   "osm_id": 466941399,
+   "type": "field"
+  },
+  {
+   "fid": 933,
+   "osm_id": 466941403,
+   "type": "field"
+  },
+  {
+   "fid": 934,
+   "osm_id": 466941406,
+   "type": "field"
+  },
+  {
+   "fid": 935,
+   "osm_id": 466941410,
+   "type": "field"
+  },
+  {
+   "fid": 936,
+   "osm_id": 470810495,
+   "type": "field"
+  },
+  {
+   "fid": 937,
+   "osm_id": 474866517,
+   "type": "field"
+  },
+  {
+   "fid": 938,
+   "osm_id": 477387014,
+   "type": "field"
+  },
+  {
+   "fid": 939,
+   "osm_id": 694147467,
+   "type": "field"
+  }
+ ]
+}

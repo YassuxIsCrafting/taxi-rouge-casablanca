@@ -1,0 +1,227 @@
+{
+ "sector": {
+  "col": 5,
+  "row": 7
+ },
+ "features": [
+  {
+   "fid": 1,
+   "osm_id": 419812516,
+   "type": "building",
+   "height": 8,
+   "z_min": 7.847321530695453,
+   "z_max": 17.847321530695453
+  },
+  {
+   "fid": 2,
+   "osm_id": 419812598,
+   "type": "building",
+   "height": 8,
+   "z_min": 4.217172227233977,
+   "z_max": 14.217172227233977
+  },
+  {
+   "fid": 3,
+   "osm_id": 419812599,
+   "type": "building",
+   "height": 8,
+   "z_min": 9.661996079528315,
+   "z_max": 19.661996079528315
+  },
+  {
+   "fid": 4,
+   "osm_id": 419812488,
+   "type": "building",
+   "height": 8,
+   "z_min": 9.182607960686688,
+   "z_max": 19.18260796068669
+  },
+  {
+   "fid": 5,
+   "osm_id": 419812512,
+   "type": "building",
+   "height": 8,
+   "z_min": 7.265074065302464,
+   "z_max": 17.265074065302464
+  },
+  {
+   "fid": 6,
+   "osm_id": 419812517,
+   "type": "building",
+   "height": 8,
+   "z_min": 5.166452890273058,
+   "z_max": 15.166452890273058
+  },
+  {
+   "fid": 7,
+   "osm_id": 419812555,
+   "type": "building",
+   "height": 8,
+   "z_min": 4.620487318635436,
+   "z_max": 14.620487318635437
+  },
+  {
+   "fid": 8,
+   "osm_id": 419812575,
+   "type": "building",
+   "height": 8,
+   "z_min": 4.479552981403879,
+   "z_max": 14.479552981403879
+  },
+  {
+   "fid": 9,
+   "osm_id": 1117849185,
+   "type": "building",
+   "height": 8,
+   "z_min": 1.7935289765915878,
+   "z_max": 11.793528976591588
+  },
+  {
+   "fid": 10,
+   "osm_id": 335596863,
+   "type": "road",
+   "highway": "service",
+   "z_min": 9.36009268513623,
+   "z_max": 9.608188771727873
+  },
+  {
+   "fid": 11,
+   "osm_id": 422952711,
+   "type": "road",
+   "highway": "service",
+   "z_min": 7.76285763955907,
+   "z_max": 8.87919049091449
+  },
+  {
+   "fid": 12,
+   "osm_id": 551710913,
+   "type": "road",
+   "name": "Route de Zenata",
+   "highway": "primary",
+   "z_min": 9.36571791623161,
+   "z_max": 10.378973642275668
+  },
+  {
+   "fid": 13,
+   "osm_id": 575974697,
+   "type": "road",
+   "highway": "service",
+   "z_min": 7.085358924948973,
+   "z_max": 12.593461416269045
+  },
+  {
+   "fid": 14,
+   "osm_id": 575974698,
+   "type": "road",
+   "highway": "service",
+   "z_min": 4.986283151389274,
+   "z_max": 9.760303319663402
+  },
+  {
+   "fid": 15,
+   "osm_id": 575974701,
+   "type": "road",
+   "name": "Rue Abdelhamid Bnou Badis",
+   "highway": "residential",
+   "z_min": 9.578761011814205,
+   "z_max": 9.900577680728937
+  },
+  {
+   "fid": 16,
+   "osm_id": 893354423,
+   "type": "road",
+   "highway": "primary",
+   "z_min": -0.05597312959141694,
+   "z_max": 0.14745698483049485
+  },
+  {
+   "fid": 17,
+   "osm_id": 893354425,
+   "type": "road",
+   "highway": "primary",
+   "z_min": 0.05,
+   "z_max": 0.10412054160108797
+  },
+  {
+   "fid": 18,
+   "osm_id": 1150725906,
+   "type": "road",
+   "highway": "residential",
+   "z_min": 6.567532377620996,
+   "z_max": 7.799055565727931
+  },
+  {
+   "fid": 19,
+   "osm_id": 1153702506,
+   "type": "road",
+   "name": "Rue Abdelhamid Bnou Badis",
+   "highway": "residential",
+   "z_min": 10.79545268622552,
+   "z_max": 11.02199383972426
+  },
+  {
+   "fid": 20,
+   "osm_id": 1362821913,
+   "type": "road",
+   "highway": "service",
+   "z_min": 6.718433862190806,
+   "z_max": 15.601842239604032
+  },
+  {
+   "fid": 21,
+   "osm_id": 335596862,
+   "type": "road",
+   "highway": "service",
+   "z_min": 6.079421688440073,
+   "z_max": 9.502923909338529
+  },
+  {
+   "fid": 22,
+   "osm_id": 422952687,
+   "type": "road",
+   "highway": "service",
+   "z_min": 4.367529446167333,
+   "z_max": 7.484123637398395
+  },
+  {
+   "fid": 23,
+   "osm_id": 575974696,
+   "type": "road",
+   "highway": "service",
+   "z_min": 5.419602373548181,
+   "z_max": 6.253293720430841
+  },
+  {
+   "fid": 24,
+   "osm_id": 575974700,
+   "type": "road",
+   "highway": "service",
+   "z_min": 9.055296703203798,
+   "z_max": 10.406243607190001
+  },
+  {
+   "fid": 25,
+   "osm_id": 740023749,
+   "type": "road",
+   "highway": "service",
+   "z_min": 7.515472263586227,
+   "z_max": 10.473556182342513
+  },
+  {
+   "fid": 26,
+   "osm_id": -1,
+   "type": "water",
+   "name": "Sea",
+   "z_min": 0.2163205680789726,
+   "z_max": 0.2163205680789726
+  },
+  {
+   "fid": 27,
+   "osm_id": 5608149307,
+   "type": "crossing",
+   "kind": "uncontrolled",
+   "z_min": 9.730068130092542,
+   "z_max": 9.820068130092542
+  }
+ ]
+}

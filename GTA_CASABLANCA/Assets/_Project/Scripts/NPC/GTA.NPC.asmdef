@@ -1,0 +1,14 @@
+{
+    "name": "GTA.NPC",
+    "rootNamespace": "GTA.NPC",
+    "references": ["GTA.Core","Unity.AI.Navigation"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

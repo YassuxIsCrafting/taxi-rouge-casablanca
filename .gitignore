@@ -1,0 +1,47 @@
+# ---- Unity (projet dans GTA_CASABLANCA/) ----
+GTA_CASABLANCA/[Ll]ibrary/
+GTA_CASABLANCA/[Tt]emp/
+GTA_CASABLANCA/[Oo]bj/
+GTA_CASABLANCA/[Bb]uild/
+GTA_CASABLANCA/[Bb]uilds/
+GTA_CASABLANCA/[Ll]ogs/
+GTA_CASABLANCA/[Uu]ser[Ss]ettings/
+GTA_CASABLANCA/[Mm]emoryCaptures/
+GTA_CASABLANCA/[Rr]ecordings/
+GTA_CASABLANCA/Screenshots/
+GTA_CASABLANCA/ServerData/
+# Addressables : contenu construit (les réglages restent versionnés)
+GTA_CASABLANCA/Assets/AddressableAssetsData/*/*.bin*
+GTA_CASABLANCA/Assets/StreamingAssets/aa*
+GTA_CASABLANCA/Assets/StreamingAssets/aa.meta
+# IDE / générés
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+crashlytics-build.properties
+*.apk
+*.aab
+*.unitypackage
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+# ---- Carte source : les GLB bruts (1,8 Go) restent locaux ; ils entrent dans Git tuile par tuile via Assets/ ----
+Gen-map_export/Meshes_GLB/*.glb
