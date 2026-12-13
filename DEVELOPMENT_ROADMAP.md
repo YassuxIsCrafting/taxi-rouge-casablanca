@@ -10,9 +10,10 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 ## Phase 1 — La ville jouable à pied
 - Importer progressivement les 58 tuiles restantes (priorité : X1_Y5, X2_Y4, X2_Y3, X1_Y4 = quartiers les plus denses ; X3_Y6 = port).
 - Vérifier la continuité des routes aux bords de tuiles (coutures terrain/routes) et corriger dans Blender si besoin.
-- Personnage 3e personne : CharacterController, Cinemachine 3 (caméra orbitale), Input System (clavier/souris + manette),
-  marche/course/saut, animations (Mecanim, modèle humanoïde sous licence compatible).
-- Le joueur devient le `StreamingTarget` ; spawn sur `PlayerSpawn`.
+- ✅ Personnage 3e personne : CharacterController, Cinemachine 3, Input System (clavier/souris + manette),
+  marche/course/saut, Animator Humanoid ; joueur = `StreamingTarget` ; spawn Place Mohammed V.
+- Personnage : skinning lissé aux articulations, mains articulées, visage plus détaillé, animations plus riches
+  (démarrage/arrêt, virages, atterrissage, accroupi), IK des pieds sur trottoirs et pentes, variantes de tenue.
 - Bake de l'occlusion par secteur ; mesure des performances (cible : 60 fps en 1080p sur GPU milieu de gamme).
 
 ## Phase 2 — Qualité visuelle de la ville

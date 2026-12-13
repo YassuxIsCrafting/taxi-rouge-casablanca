@@ -9,7 +9,7 @@ Projet original : aucun asset, nom de personnage ou contenu d'un jeu existant n'
 | Rendu | Universal Render Pipeline 17.6 (profil PC) |
 | Plateforme | PC Windows (consoles prévues plus tard) |
 | Carte | Export gen-map de Casablanca (OSM + Copernicus DEM), 16 × 16 km, 64 tuiles de 2 km |
-| État | **Fondations** : architecture, streaming, 6 tuiles importées, aucun gameplay encore |
+| État | Fondations + **personnage jouable** (marche, course, saut, caméra 3e personne) dans 6 tuiles de la ville |
 
 ![Centre-ville de Casablanca dans Unity](Docs/Screenshots/casablanca_downtown_hassan2.png)
 
@@ -32,8 +32,21 @@ GTA Casablanca/                 ← racine du dépôt Git
 2. Ouvrir le dossier `GTA_CASABLANCA` (premier import : plusieurs minutes, ~3 Go de cache `Library/`).
 3. Ouvrir `Assets/_Project/Scenes/Casablanca_Map.unity` : les secteurs importés s'ouvrent automatiquement
    (édition multi-scènes, désactivable dans **GTA ▸ World ▸ Auto-open Sectors**).
-4. **Play** depuis `Bootstrap` pour le flux complet (Bootstrap → Menu → Carte), ou directement depuis `Casablanca_Map`.
-   Caméra de développement : clic droit = regarder, WASD = avancer, Q/E = descendre/monter, Maj = rapide, molette = vitesse.
+4. **Play** depuis `Bootstrap` pour le flux complet (Bootstrap → Menu → Carte), ou directement depuis `Casablanca_Map`
+   (le joueur apparaît Place Mohammed V) ou `Player_Test`.
+
+### Commandes
+
+| Action | Clavier / souris | Manette |
+|---|---|---|
+| Se déplacer (marche) | ZQSD / WASD, flèches | stick gauche |
+| Courir | Maj gauche (maintenu) | clic stick gauche |
+| Sauter | Espace | A / Croix |
+| Caméra | souris | stick droit |
+| Libérer / reprendre la souris | Échap / clic | — |
+| Caméra libre de développement | F1 (puis clic droit + WASD, Q/E, Maj, molette) | — |
+
+![Le protagoniste dans le centre-ville](Docs/Screenshots/player_downtown.png)
 
 ## Importer d'autres tuiles (tuile par tuile)
 
@@ -48,6 +61,15 @@ Addressables et met à jour `Settings/World/Casablanca_World.asset`. Puis commit
 
 Tuiles importées : **X3_Y3, X4_Y3, X3_Y4, X4_Y4** (centre géométrique) et **X2_Y5, X2_Y6** (centre-ville,
 Twin Center, Place Mohammed V, ancienne Médina, Mosquée Hassan II, front de mer).
+
+## Le protagoniste
+
+Personnage original modélisé, riggé et animé **par script dans Blender 5.2** ([Tools/Blender/build_protagonist.py](Tools/Blender/build_protagonist.py)) :
+~20 400 triangles, 21 os (avatar Humanoid Unity), animations Idle, Walk, Run, Jump, Fall. Style volontairement simplifié
+(« low-poly » lisse, couleurs unies) : ce n'est **pas** un modèle réaliste, c'est une base jouable à remplacer/raffiner.
+
+Régénérer : `blender --background --factory-startup --python Tools/Blender/build_protagonist.py -- <fbx> <blend> [dossier_aperçus]`,
+puis dans Unity **GTA ▸ Player ▸ Build Player** (Animator, prefab, caméra, placement dans les scènes).
 
 ## Version de Unity
 

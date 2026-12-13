@@ -48,3 +48,19 @@
 - Aucun build exécutable produit (non demandé à ce stade) ; les bundles Addressables seront générés au premier build.
 - Systèmes joueur/véhicules/PNJ/police/missions : contrats seulement (volontaire).
 - Unity 6.6 au lieu de 6.3 LTS (choix explicite).
+
+---
+
+# Ajout : personnage jouable (2026-12-13)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 14 | Génération Blender (headless) | ✅ 20 412 triangles, 21 os, 5 actions | sortie `PROTAGONIST_DONE`, aperçus `Docs/Screenshots/protagonist_*` |
+| 15 | Import Unity | ✅ avatar Humanoid valide (19 os mappés, clavicules optionnelles non utilisées), 5 clips, 10 matériaux URP Lit | requête `script eval` |
+| 16 | Compilation | ✅ 0 erreur | `console status` |
+| 17 | Tests PlayMode (Player_Test) | ✅ **4/4** : avatar, marche 1,7 m/s puis course 5,2 m/s, saut ≈ 1,1 m + état Jump + atterrissage, distance caméra | `unity command test run --mode playmode` |
+| 18 | Casablanca_Map en Play Mode, secteurs NON préouverts | ✅ spawn Place Mohammed V, attente du streaming (X2_Y5, X2_Y6, X3_Y4), joueur posé au sol, marche ~75 m jusqu'à un mur (collision bâtiment) | requêtes + `Docs/Screenshots/player_downtown.png` |
+
+Limites : style simplifié (pas réaliste) ; skinning rigide par pièce (petites coutures visibles aux genoux/coudes) ;
+pas d'IK des pieds ; caméra en orbite libre (pas de recentrage automatique derrière le joueur) ; contrôles manette
+non testés physiquement (liaisons présentes dans InputSystem_Actions).

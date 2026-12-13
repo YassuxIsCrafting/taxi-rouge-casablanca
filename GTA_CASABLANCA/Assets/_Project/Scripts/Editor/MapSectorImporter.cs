@@ -285,6 +285,44 @@ namespace GTA.Editor
             return result;
         }
 
+        /// <summary>
+        /// Moves PlayerSpawn (Casablanca_Map, must be the open scene) onto a road near the given local position:
+        /// spiral search until the first hit straight down is a Road collider (never a roof). Saves the scene.
+        /// </summary>
+        public static string PlaceSpawnOnRoad(Vector3 near)
+        {
+            var grid = AssetDatabase.LoadAssetAtPath<WorldSectorGrid>(ProjectSetup.WorldGridPath);
+            var sector = grid.FindAt(near);
+            if (sector == null || !sector.imported) return "(spawn: sector not imported, kept)";
+            var map = SceneManager.GetActiveScene();
+            var sectorScene = SceneManager.GetSceneByPath(sector.scenePath);
+            bool opened = false;
+            if (!sectorScene.IsValid() || !sectorScene.isLoaded) { sectorScene = EditorSceneManager.OpenScene(sector.scenePath, OpenSceneMode.Additive); opened = true; }
+            Physics.SyncTransforms();
+            var physics = sectorScene.GetPhysicsScene();
+            int road = LayerMask.NameToLayer(GameLayers.Road);
+            Vector3? found = null;
+            for (int i = 0; i < 4000 && found == null; i++)
+            {
+                float a = i * 0.35f, r = 0.6f * a; // archimedean spiral, ~2 m spacing
+                var p = new Vector3(near.x + Mathf.Cos(a) * r, 3000f, near.z + Mathf.Sin(a) * r);
+                if (physics.Raycast(p, Vector3.down, out var hit, 6000f) && hit.collider.gameObject.layer == road && hit.normal.y > 0.95f)
+                    found = hit.point;
+            }
+            var spawn = GameObject.FindGameObjectWithTag(GameTags.SpawnPoint);
+            string result;
+            if (found.HasValue && spawn != null)
+            {
+                spawn.transform.position = found.Value + Vector3.up * 0.1f;
+                EditorSceneManager.MarkSceneDirty(map);
+                EditorSceneManager.SaveScene(map);
+                result = $"(spawn on road at {found.Value:F1}, {Vector3.Distance(new Vector3(near.x, 0, near.z), new Vector3(found.Value.x, 0, found.Value.z)):F0} m from target)";
+            }
+            else result = "(spawn: no road found, kept)";
+            if (opened) EditorSceneManager.CloseScene(sectorScene, true);
+            return result;
+        }
+
         [MenuItem("GTA/World/Set Map Source Folder...")]
         static void PickSource()
         {

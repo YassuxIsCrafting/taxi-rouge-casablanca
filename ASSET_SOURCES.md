@@ -48,9 +48,12 @@ Texte complet d'origine : [`Gen-map_export/LICENSE_CREDITS.txt`](Gen-map_export/
 | Asset | Auteur | Licence |
 |---|---|---|
 | `Art/Materials/MapOverrides/OSM_Water.mat` | créé par script (`MapSectorImporter`) | propriété du projet |
+| `Art/Characters/Protagonist/Protagonist.fbx` (mesh, rig, 5 animations, 10 matériaux) | généré par `Tools/Blender/build_protagonist.py` (Blender 5.2), aucun asset tiers | propriété du projet |
+| `Tools/Blender/output/Protagonist.blend` | source Blender du personnage | propriété du projet |
+| `Animations/Protagonist.controller`, `Prefabs/Characters/Player.prefab` | générés par `PlayerSetup` | propriété du projet |
 | Scènes, scripts, réglages | projet GTA CASABLANCA | propriété du projet |
 | Police `LegacyRuntime.ttf` (menu) | ressource intégrée à Unity | licence de l'éditeur Unity |
 
 ## 4. Aucun autre asset externe
 
-Aucun modèle, texture, son ou animation tiers n'a été téléchargé à ce stade. Aucun asset d'un jeu existant n'est utilisé.
+Aucun modèle, texture, son ou animation tiers n'a été téléchargé à ce stade (le personnage est entièrement créé pour le projet). Aucun asset d'un jeu existant n'est utilisé.

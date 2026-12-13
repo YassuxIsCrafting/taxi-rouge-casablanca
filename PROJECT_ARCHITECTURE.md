@@ -17,15 +17,16 @@
 | `GTA.SaveSystem` | Scripts/SaveSystem | Core | `ISaveable`, `SaveManager` (slots JSON, écriture atomique, versionnée), `ISaveStorage` |
 | `GTA.Economy` | Scripts/Economy | Core | `Wallet` (dirhams, MAD) |
 | `GTA.Interaction` | Scripts/Interaction | Core | `IInteractable` |
-| `GTA.Player` | Scripts/Player | Core, Interaction, Input System, Cinemachine | `IPlayerCharacter`, `DevFlyCamera` (outil de dev) |
+| `GTA.Player` | Scripts/Player | Core, Interaction, Input System, Cinemachine | `PlayerCharacterController`, `ThirdPersonCameraInput`, `DevCameraToggle`, `DevFlyCamera`, `IPlayerCharacter` |
 | `GTA.Vehicles` | Scripts/Vehicles | Core, Interaction | `IVehicle`, `VehicleCategory` |
 | `GTA.NPC` | Scripts/NPC | Core, AI Navigation | `INpcAgent` |
 | `GTA.Traffic` | Scripts/Traffic | Core, Vehicles | `ITrafficLane` |
 | `GTA.Police` | Scripts/Police | Core | `WantedLevel` (0-5 étoiles) |
 | `GTA.Missions` | Scripts/Missions | Core | `IMission`, `MissionState` |
 | `GTA.UI` | Scripts/UI | Core, SaveSystem, Input System | `MainMenuController` |
-| `GTA.Editor` | Scripts/Editor | (Éditeur uniquement) | `ProjectSetup`, `MapSectorImporter`, `CasablancaMapEditorLoader` |
+| `GTA.Editor` | Scripts/Editor | (Éditeur uniquement) | `ProjectSetup`, `MapSectorImporter`, `CasablancaMapEditorLoader`, `CharacterImportPostprocessor`, `PlayerSetup` |
 | `GTA.Tests.EditMode` | Tests/EditMode | Core, World, SaveSystem, Economy | 12 tests NUnit |
+| `GTA.Tests.PlayMode` | Tests/PlayMode | Core, Player, World | 4 tests (avatar, marche/course, saut, caméra) |
 
 Les systèmes futurs n'ont volontairement **que des contrats** (interfaces/modèles) : leur implémentation suivra la
 validation de l'architecture (règle « pas de développement prématuré »).
@@ -81,6 +82,30 @@ Comme `EnsureServices()` tourne avant **n'importe quelle** première scène, cha
 | GPU instancing / GPU Resident Drawer | à activer pour la végétation et les props quand ils seront des prefabs instanciés |
 | Pooling | `ComponentPool<T>` prêt pour PNJ, trafic, VFX |
 | Physique | pas de collisions statique↔statique, matrice des triggers, pas fixe 1/60 (véhicules) |
+
+## Joueur (à pied)
+
+```
+Player (prefab, tag Player, layer Player)
+├ CharacterController (h 1,8 m, r 0,28, marche 0,35 m, pente 50°)
+├ PlayerCharacterController  ── Input System (map Player : Move, Look, Jump, Sprint)
+├ StreamingTarget (priorité 10 : le monde se charge autour du joueur)
+├ Model  (Protagonist.fbx, Animator Humanoid → Protagonist.controller)
+└ CameraTarget (1,55 m)
+Player Camera : CinemachineCamera + OrbitalFollow (sphère 4,2 m, -15°..60°) + RotationComposer
+               + Deoccluder (Building/Terrain/Road/Prop) + ThirdPersonCameraInput
+Main Camera   : CinemachineBrain + DevFlyCamera (désactivée) + DevCameraToggle (F1)
+```
+
+- Déplacement relatif à la caméra, marche 1,7 m/s, course 5,2 m/s (Sprint), saut 1,1 m, gravité -20 m/s², contrôle aérien 35 %.
+- Animator : blend tree 1D `Speed` (Idle 0 / Walk 1,7 / Run 5,2), états Jump et Fall pilotés par `Grounded` et `VerticalSpeed`.
+  Clips « in place » : le CharacterController déplace le corps, pas de root motion.
+- **Attente du sol** : au spawn, la gravité est suspendue tant qu'aucun collider n'existe sous le joueur
+  (les secteurs arrivent en asynchrone), puis le joueur est posé dessus.
+- `MoveOverride`, `SprintOverride`, `RequestJump()` : pilotage sans clavier (tests, cinématiques, IA).
+- Spawn par défaut : Place Mohammed V (33.5928 N, 7.6187 W), recherche en spirale d'un point de **route** (jamais un toit).
+- Import des personnages (`CharacterImportPostprocessor`) : tout FBX sous `Art/Characters/` devient Humanoid,
+  matériaux URP, clips renommés, boucles pour Idle/Walk/Run/Fall.
 
 ## Layers et tags
 
