@@ -17,7 +17,7 @@
 | `GTA.SaveSystem` | Scripts/SaveSystem | Core | `ISaveable`, `SaveManager` (slots JSON, écriture atomique, versionnée), `ISaveStorage` |
 | `GTA.Economy` | Scripts/Economy | Core | `Wallet` (dirhams, MAD) |
 | `GTA.Interaction` | Scripts/Interaction | Core | `IInteractable` |
-| `GTA.Player` | Scripts/Player | Core, Interaction, Input System, Cinemachine | `PlayerCharacterController`, `ThirdPersonCameraInput`, `DevCameraToggle`, `DevFlyCamera`, `IPlayerCharacter` |
+| `GTA.Player` | Scripts/Player | Core, Interaction, Input System, Cinemachine | `PlayerCharacterController`, `FootIK`, `ThirdPersonCameraInput`, `DevCameraToggle`, `DevFlyCamera`, `IPlayerCharacter` |
 | `GTA.Vehicles` | Scripts/Vehicles | Core, Interaction | `IVehicle`, `VehicleCategory` |
 | `GTA.NPC` | Scripts/NPC | Core, AI Navigation | `INpcAgent` |
 | `GTA.Traffic` | Scripts/Traffic | Core, Vehicles | `ITrafficLane` |
@@ -26,7 +26,7 @@
 | `GTA.UI` | Scripts/UI | Core, SaveSystem, Input System | `MainMenuController` |
 | `GTA.Editor` | Scripts/Editor | (Éditeur uniquement) | `ProjectSetup`, `MapSectorImporter`, `CasablancaMapEditorLoader`, `CharacterImportPostprocessor`, `PlayerSetup` |
 | `GTA.Tests.EditMode` | Tests/EditMode | Core, World, SaveSystem, Economy | 12 tests NUnit |
-| `GTA.Tests.PlayMode` | Tests/PlayMode | Core, Player, World | 4 tests (avatar, marche/course, saut, caméra) |
+| `GTA.Tests.PlayMode` | Tests/PlayMode | Core, Player, World, Cinemachine | 7 tests (avatar, doigts, marche/course, saut, caméra, recentrage, IK pieds) |
 
 Les systèmes futurs n'ont volontairement **que des contrats** (interfaces/modèles) : leur implémentation suivra la
 validation de l'architecture (règle « pas de développement prématuré »).
@@ -90,10 +90,10 @@ Player (prefab, tag Player, layer Player)
 ├ CharacterController (h 1,8 m, r 0,28, marche 0,35 m, pente 50°)
 ├ PlayerCharacterController  ── Input System (map Player : Move, Look, Jump, Sprint)
 ├ StreamingTarget (priorité 10 : le monde se charge autour du joueur)
-├ Model  (Protagonist.fbx, Animator Humanoid → Protagonist.controller)
+├ Model  (Protagonist.fbx, Animator Humanoid → Protagonist.controller, IK pass) + FootIK
 └ CameraTarget (1,55 m)
 Player Camera : CinemachineCamera + OrbitalFollow (sphère 4,2 m, -15°..60°) + RotationComposer
-               + Deoccluder (Building/Terrain/Road/Prop) + ThirdPersonCameraInput
+               + Deoccluder (Building/Terrain/Road/Prop) + ThirdPersonCameraInput (recentrage auto)
 Main Camera   : CinemachineBrain + DevFlyCamera (désactivée) + DevCameraToggle (F1)
 ```
 
@@ -102,10 +102,19 @@ Main Camera   : CinemachineBrain + DevFlyCamera (désactivée) + DevCameraToggle
   Clips « in place » : le CharacterController déplace le corps, pas de root motion.
 - **Attente du sol** : au spawn, la gravité est suspendue tant qu'aucun collider n'existe sous le joueur
   (les secteurs arrivent en asynchrone), puis le joueur est posé dessus.
-- `MoveOverride`, `SprintOverride`, `RequestJump()` : pilotage sans clavier (tests, cinématiques, IA).
+- `MoveOverride` (relatif caméra), `MoveWorldOverride` (direction monde), `SprintOverride`, `RequestJump()` : pilotage sans
+  clavier (tests, cinématiques, IA).
+- **FootIK** (`OnAnimatorIK`) : raycast sous chaque pied animé, cible = sol + hauteur animée du pied (les balancements
+  de marche/course sont conservés), rotation alignée sur la normale, bassin abaissé du décalage le plus bas ; poids
+  1 à l'arrêt, 0 à partir de 3,5 m/s et en l'air.
+- **Recentrage caméra** : après 1,2 s sans entrée de visée et si le joueur se déplace, l'orbite pivote derrière lui
+  (110°/s) et revient à l'inclinaison par défaut.
 - Spawn par défaut : Place Mohammed V (33.5928 N, 7.6187 W), recherche en spirale d'un point de **route** (jamais un toit).
 - Import des personnages (`CharacterImportPostprocessor`) : tout FBX sous `Art/Characters/` devient Humanoid,
-  matériaux URP, clips renommés, boucles pour Idle/Walk/Run/Fall.
+  matériaux URP, clips renommés, boucles pour Idle/Walk/Run/Fall. Si le squelette gagne des os (doigts) alors que le
+  mapping mémorisé n'en a pas, le mapping est réinitialisé pour que Unity refasse l'auto-mapping complet (51 os).
+- Personnage (Blender) : maillage en « lofts » continus, poids = inverse de la distance aux segments d'os (puissance 5-8),
+  filtrés par zone pour le torse (les cuisses n'agissent que sous la taille, les clavicules que sur le haut du buste).
 
 ## Layers et tags
 

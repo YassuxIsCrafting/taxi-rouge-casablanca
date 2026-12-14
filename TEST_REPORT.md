@@ -64,3 +64,22 @@
 Limites : style simplifié (pas réaliste) ; skinning rigide par pièce (petites coutures visibles aux genoux/coudes) ;
 pas d'IK des pieds ; caméra en orbite libre (pas de recentrage automatique derrière le joueur) ; contrôles manette
 non testés physiquement (liaisons présentes dans InputSystem_Actions).
+
+---
+
+# Ajout : personnage v2 (2026-12-14)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 19 | Génération Blender v2 | ✅ 43 856 triangles, 51 os, ≤ 3 influences/sommet, 17 matériaux, 5 actions | sortie `PROTAGONIST_DONE` + aperçus `Docs/Screenshots/protagonist_v2_*` |
+| 20 | Revue visuelle Blender (4 itérations) | ✅ corrigés : détails de veste qui flottaient en course, z-fighting barbe/panneau, yeux saillants, pouce perpendiculaire | rendus face/main/course |
+| 21 | Avatar Unity | ✅ valide, **51 os mappés** (doigts + clavicules) après correction du mapping mémorisé | requête `script eval` |
+| 22 | Tests EditMode | ✅ 12/12 | `unity command test run --mode editor` |
+| 23 | Tests PlayMode | ✅ **7/7** : avatar, doigts, marche/course, saut, distance caméra, recentrage caméra (cap fixe vers l'est), IK des pieds sur rampe 15° | `TestResults.xml` / journal éditeur |
+| 24 | IK en jeu (rampe) | ✅ bassin -6,5 cm, deux pieds posés, poids 1 | requête + `Docs/Screenshots/player_v2_ramp_ik.png` |
+| 25 | Casablanca_Map | ✅ spawn Place Mohammed V, sol trouvé après streaming | `Docs/Screenshots/player_v2_downtown_portrait.png` |
+
+Problème trouvé et corrigé : le premier test de recentrage était mal conçu (« droite » relative à la caméra fait tourner
+le joueur avec elle) ; ajout de `MoveWorldOverride` et test sur un cap monde fixe.
+Limites : pas de textures (couleurs unies), mains encore simplifiées (paume en volume lisse), pas d'expressions faciales,
+IK désactivée en course rapide (choix volontaire pour éviter les à-coups).

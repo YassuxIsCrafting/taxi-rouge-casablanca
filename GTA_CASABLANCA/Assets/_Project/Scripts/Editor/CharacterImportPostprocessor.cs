@@ -30,6 +30,24 @@ namespace GTA.Editor
             mi.isReadable = false;
             mi.meshCompression = ModelImporterMeshCompression.Off;
             mi.optimizeGameObjects = false; // keep bones visible (attachments: weapons, phone...)
+
+            // A stored mapping is reused as-is by Unity. When the rig gained bones (e.g. fingers) the stored mapping
+            // lacks them: drop it once so Unity auto-maps the whole skeleton again.
+            var human = mi.humanDescription.human;
+            bool hasFingers = human != null && System.Array.Exists(human, h => h.humanName.Contains("Index"));
+            if (human != null && human.Length > 0 && !hasFingers && ModelHasFingerBones(mi.assetPath))
+            {
+                mi.humanDescription = new HumanDescription();
+                mi.autoGenerateAvatarMappingIfUnspecified = true;
+            }
+        }
+
+        static bool ModelHasFingerBones(string path)
+        {
+            var go = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (go == null) return true; // first import: nothing stored anyway
+            foreach (var t in go.GetComponentsInChildren<Transform>(true)) if (t.name.EndsWith("HandIndex1")) return true;
+            return false;
         }
 
         void OnPreprocessAnimation()

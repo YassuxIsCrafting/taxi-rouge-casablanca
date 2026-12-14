@@ -15,7 +15,17 @@ namespace GTA.Player
         [SerializeField] float mouseSensitivity = 0.12f;
         [SerializeField] float stickSensitivity = 140f; // deg/s
         [SerializeField] bool invertY;
+
+        [Header("Auto-recentre behind the target (GTA-style)")]
+        [SerializeField] Transform recenterTarget;
+        [SerializeField] float recenterDelay = 1.2f;      // seconds without look input
+        [SerializeField] float recenterSpeed = 110f;      // deg/s
+        [SerializeField] float recenterMinSpeed = 0.5f;   // target must be moving (m/s)
         InputAction _look;
+        float _lastLookTime = -10f;
+        Vector3 _lastTargetPos;
+
+        public Transform RecenterTarget { get => recenterTarget; set => recenterTarget = value; }
 
         void Awake()
         {
@@ -45,9 +55,24 @@ namespace GTA.Player
             Vector2 delta = fromMouse ? d * mouseSensitivity : d * (stickSensitivity * Time.deltaTime);
             if (fromMouse && Cursor.lockState != CursorLockMode.Locked) delta = Vector2.zero;
 
+            if (delta.sqrMagnitude > 0.0001f) _lastLookTime = Time.time;
             orbital.HorizontalAxis.Value = Mathf.Repeat(orbital.HorizontalAxis.Value + delta.x + 180f, 360f) - 180f;
+            Recenter();
             float v = orbital.VerticalAxis.Value + (invertY ? delta.y : -delta.y);
             orbital.VerticalAxis.Value = Mathf.Clamp(v, orbital.VerticalAxis.Range.x, orbital.VerticalAxis.Range.y);
+        }
+
+        void Recenter()
+        {
+            if (recenterTarget == null || Time.deltaTime <= 0f) return;
+            Vector3 p = recenterTarget.position;
+            float speed = new Vector3(p.x - _lastTargetPos.x, 0f, p.z - _lastTargetPos.z).magnitude / Time.deltaTime;
+            _lastTargetPos = p;
+            if (Time.time - _lastLookTime < recenterDelay || speed < recenterMinSpeed) return;
+            float yaw = recenterTarget.eulerAngles.y;
+            float h = Mathf.MoveTowardsAngle(orbital.HorizontalAxis.Value, yaw, recenterSpeed * Time.deltaTime);
+            orbital.HorizontalAxis.Value = Mathf.Repeat(h + 180f, 360f) - 180f;
+            orbital.VerticalAxis.Value = Mathf.MoveTowards(orbital.VerticalAxis.Value, orbital.VerticalAxis.Center, recenterSpeed * 0.25f * Time.deltaTime);
         }
     }
 }

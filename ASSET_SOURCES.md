@@ -48,7 +48,7 @@ Texte complet d'origine : [`Gen-map_export/LICENSE_CREDITS.txt`](Gen-map_export/
 | Asset | Auteur | Licence |
 |---|---|---|
 | `Art/Materials/MapOverrides/OSM_Water.mat` | créé par script (`MapSectorImporter`) | propriété du projet |
-| `Art/Characters/Protagonist/Protagonist.fbx` (mesh, rig, 5 animations, 10 matériaux) | généré par `Tools/Blender/build_protagonist.py` (Blender 5.2), aucun asset tiers | propriété du projet |
+| `Art/Characters/Protagonist/Protagonist.fbx` (v2 : mesh continu ~44k triangles, rig 51 os avec doigts, 5 animations, 17 matériaux) | généré par `Tools/Blender/build_protagonist.py` (Blender 5.2), aucun asset tiers | propriété du projet |
 | `Tools/Blender/output/Protagonist.blend` | source Blender du personnage | propriété du projet |
 | `Animations/Protagonist.controller`, `Prefabs/Characters/Player.prefab` | générés par `PlayerSetup` | propriété du projet |
 | Scènes, scripts, réglages | projet GTA CASABLANCA | propriété du projet |

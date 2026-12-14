@@ -51,6 +51,8 @@ namespace GTA.Player
         /// <summary>Movement input override (tests, cutscenes, AI). Null = read the Input System.</summary>
         public Vector2? MoveOverride { get; set; }
         public bool SprintOverride { get; set; }
+        /// <summary>World-space move direction override (AI, cutscenes, tests). Takes precedence over MoveOverride.</summary>
+        public Vector3? MoveWorldOverride { get; set; }
 
         bool _jumpRequested;
         /// <summary>Queues a jump for the next grounded frame (tests, AI, cutscenes).</summary>
@@ -109,6 +111,11 @@ namespace GTA.Player
             if (fwd.sqrMagnitude < 0.01f) fwd = transform.forward;
             Vector3 right = Vector3.Cross(Vector3.up, fwd);
             Vector3 wishDir = fwd * input.y + right * input.x;
+            if (MoveWorldOverride is Vector3 world)
+            {
+                wishDir = Vector3.ProjectOnPlane(world, Vector3.up).normalized;
+                input = Vector2.up;
+            }
             float targetSpeed = (sprint ? runSpeed : walkSpeed) * input.magnitude;
 
             bool grounded = _cc.isGrounded;

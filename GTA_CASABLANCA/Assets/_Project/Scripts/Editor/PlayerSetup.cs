@@ -75,8 +75,9 @@ namespace GTA.Editor
             var t3 = T(jump, fall, 0.25f); t3.AddCondition(AnimatorConditionMode.Less, -1f, "VerticalSpeed");
             var t4 = T(jump, loco, 0.1f); t4.AddCondition(AnimatorConditionMode.If, 0, "Grounded"); t4.AddCondition(AnimatorConditionMode.Less, 0.1f, "VerticalSpeed");
             var t5 = T(fall, loco, 0.12f); t5.AddCondition(AnimatorConditionMode.If, 0, "Grounded");
+            var layers = ac.layers; layers[0].iKPass = true; ac.layers = layers; // FootIK
             AssetDatabase.SaveAssets();
-            return "Animator: Locomotion blend (Idle 0 / Walk 1.7 / Run 5.2 m/s), Jump, Fall";
+            return "Animator: Locomotion blend (Idle 0 / Walk 1.7 / Run 5.2 m/s), Jump, Fall, IK pass";
         }
 
         public static string BuildPrefab()
@@ -111,6 +112,12 @@ namespace GTA.Editor
             so.FindProperty("groundMask").intValue = LayerMask.GetMask("Default", GameLayers.Terrain, GameLayers.Road, GameLayers.Building, GameLayers.Prop);
             so.ApplyModifiedPropertiesWithoutUndo();
 
+            var ik = visual.AddComponent<FootIK>();
+            var iso = new SerializedObject(ik);
+            iso.FindProperty("controller").objectReferenceValue = pc;
+            iso.FindProperty("groundMask").intValue = LayerMask.GetMask("Default", GameLayers.Terrain, GameLayers.Road, GameLayers.Building, GameLayers.Prop);
+            iso.ApplyModifiedPropertiesWithoutUndo();
+
             var st = root.AddComponent<StreamingTarget>();
             var sso = new SerializedObject(st); sso.FindProperty("priority").intValue = 10; sso.ApplyModifiedPropertiesWithoutUndo();
 
@@ -143,12 +150,13 @@ namespace GTA.Editor
             scene = SceneManager.GetSceneByPath(scenePath);
             SceneManager.SetActiveScene(scene);
 
-            foreach (var old in new[] { "Player", "Player Camera" })
+            foreach (var old in new[] { "Player", "Player Camera", "TEST_Kerb", "TEST_Ramp", "TEST_Stairs" })
             {
                 var o = FindRoot(scene, old);
                 if (o != null) Object.DestroyImmediate(o);
             }
 
+            if (sceneName == SceneNames.PlayerTest) BuildTestObstacles(scene);
             var spawn = FindRoot(scene, "PlayerSpawn");
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             var player = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
@@ -182,6 +190,7 @@ namespace GTA.Editor
             var ci = new SerializedObject(camInput);
             ci.FindProperty("actions").objectReferenceValue = AssetDatabase.LoadAssetAtPath<InputActionAsset>(InputPath);
             ci.FindProperty("orbital").objectReferenceValue = orbit;
+            ci.FindProperty("recenterTarget").objectReferenceValue = player.transform;
             ci.ApplyModifiedPropertiesWithoutUndo();
             if (spawn != null) rig.transform.position = spawn.transform.position + new Vector3(0, 2.5f, -4f);
 
@@ -207,6 +216,25 @@ namespace GTA.Editor
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             return $"{sceneName}: Player at {player.transform.position:F1} + Cinemachine rig {spawnNote}";
+        }
+
+        /// <summary>TEST ONLY primitives (Player_Test): kerb, 15° ramp and stairs to exercise foot IK and step offset.</summary>
+        static void BuildTestObstacles(Scene scene)
+        {
+            GameObject Block(string name, Vector3 pos, Vector3 size, Vector3 euler)
+            {
+                var g = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                g.name = name; g.transform.SetPositionAndRotation(pos, Quaternion.Euler(euler)); g.transform.localScale = size;
+                g.layer = LayerMask.NameToLayer(GameLayers.Road);
+                SceneManager.MoveGameObjectToScene(g, scene);
+                return g;
+            }
+            Block("TEST_Kerb", new Vector3(0f, 0.075f, 6f), new Vector3(8f, 0.15f, 3f), Vector3.zero);
+            var ramp = Block("TEST_Ramp", new Vector3(-8f, 0.9f, 6f), new Vector3(4f, 0.2f, 7f), new Vector3(-15f, 0f, 0f));
+            var stairs = new GameObject("TEST_Stairs"); SceneManager.MoveGameObjectToScene(stairs, scene);
+            for (int i = 0; i < 8; i++)
+                Block($"Step{i}", new Vector3(8f, 0.09f * (i + 1), 4f + i * 0.3f), new Vector3(3f, 0.18f * (i + 1), 0.3f), Vector3.zero)
+                    .transform.SetParent(stairs.transform, true);
         }
 
         static GameObject FindRoot(Scene s, string name)

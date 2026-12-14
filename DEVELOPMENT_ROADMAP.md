@@ -12,8 +12,9 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 - Vérifier la continuité des routes aux bords de tuiles (coutures terrain/routes) et corriger dans Blender si besoin.
 - ✅ Personnage 3e personne : CharacterController, Cinemachine 3, Input System (clavier/souris + manette),
   marche/course/saut, Animator Humanoid ; joueur = `StreamingTarget` ; spawn Place Mohammed V.
-- Personnage : skinning lissé aux articulations, mains articulées, visage plus détaillé, animations plus riches
-  (démarrage/arrêt, virages, atterrissage, accroupi), IK des pieds sur trottoirs et pentes, variantes de tenue.
+- ✅ Personnage v2 : corps continu et skinning lissé, mains articulées (doigts), visage détaillé, IK des pieds, caméra recentrée.
+- Personnage, suite : textures (tissu, peau, denim) et normal maps, animations plus riches (démarrage/arrêt, virages,
+  atterrissage, accroupi, interactions), expressions faciales, variantes de tenue, PNJ dérivés du même générateur.
 - Bake de l'occlusion par secteur ; mesure des performances (cible : 60 fps en 1080p sur GPU milieu de gamme).
 
 ## Phase 2 — Qualité visuelle de la ville

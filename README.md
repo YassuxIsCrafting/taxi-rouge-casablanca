@@ -46,7 +46,7 @@ GTA Casablanca/                 ← racine du dépôt Git
 | Libérer / reprendre la souris | Échap / clic | — |
 | Caméra libre de développement | F1 (puis clic droit + WASD, Q/E, Maj, molette) | — |
 
-![Le protagoniste dans le centre-ville](Docs/Screenshots/player_downtown.png)
+![Le protagoniste dans le centre-ville](Docs/Screenshots/player_v2_downtown_portrait.png)
 
 ## Importer d'autres tuiles (tuile par tuile)
 
@@ -64,9 +64,20 @@ Twin Center, Place Mohammed V, ancienne Médina, Mosquée Hassan II, front de me
 
 ## Le protagoniste
 
-Personnage original modélisé, riggé et animé **par script dans Blender 5.2** ([Tools/Blender/build_protagonist.py](Tools/Blender/build_protagonist.py)) :
-~20 400 triangles, 21 os (avatar Humanoid Unity), animations Idle, Walk, Run, Jump, Fall. Style volontairement simplifié
-(« low-poly » lisse, couleurs unies) : ce n'est **pas** un modèle réaliste, c'est une base jouable à remplacer/raffiner.
+Personnage original modélisé, riggé et animé **par script dans Blender 5.2** ([Tools/Blender/build_protagonist.py](Tools/Blender/build_protagonist.py)), version 2 :
+
+- corps **continu** (torse, bras, jambes d'un seul tenant) avec poids lissés aux articulations (3 influences max) ;
+- **mains articulées** : 5 doigts × 3 phalanges (51 os, avatar Humanoid avec doigts) ; poings fermés en course ;
+- visage détaillé (paupières, lèvres, nez, oreilles, barbe, ligne de cheveux), veste ouverte avec fermeture, poches,
+  col, ceinture à boucle, poches de jean, baskets à bandes ;
+- ~43 900 triangles, 17 matériaux URP, animations Idle, Walk, Run, Jump, Fall ;
+- en jeu : **IK des pieds** (pieds posés sur trottoirs, marches, pentes) et caméra qui se **recentre** derrière le joueur.
+
+Style volontairement stylisé (formes lisses, couleurs unies, pas de textures) : ce n'est **pas** un modèle réaliste.
+
+| Blender | Visage | En jeu (IK sur rampe 15°) |
+|---|---|---|
+| ![](Docs/Screenshots/protagonist_v2_front_blender.png) | ![](Docs/Screenshots/protagonist_v2_face_blender.png) | ![](Docs/Screenshots/player_v2_ramp_ik.png) |
 
 Régénérer : `blender --background --factory-startup --python Tools/Blender/build_protagonist.py -- <fbx> <blend> [dossier_aperçus]`,
 puis dans Unity **GTA ▸ Player ▸ Build Player** (Animator, prefab, caméra, placement dans les scènes).
