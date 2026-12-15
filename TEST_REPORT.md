@@ -83,3 +83,18 @@ Problème trouvé et corrigé : le premier test de recentrage était mal conçu 
 le joueur avec elle) ; ajout de `MoveWorldOverride` et test sur un cap monde fixe.
 Limites : pas de textures (couleurs unies), mains encore simplifiées (paume en volume lisse), pas d'expressions faciales,
 IK désactivée en course rapide (choix volontaire pour éviter les à-coups).
+
+---
+
+# Ajout : personnage v3 d'après la planche de référence (2026-12-15)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 26 | Génération Blender v3 | ✅ 80 962 triangles, 51 os, ≤ 3 influences, 20 matériaux, 5 actions | `PROTAGONIST_DONE` |
+| 27 | Comparaison à la planche (face, profil, dos, visage, chaussures, course) — 4 itérations | ✅ corrigés : dégradé qui couvrait le visage (bug : découpes évaluées en mètres au lieu des coordonnées de la sphère), palmier du dos enfoui, tronc en pointillés, chaussures cubiques, lacets flottants, yeux saillants | `Docs/Screenshots/protagonist_v3_*` |
+| 28 | Avatar Unity | ✅ valide, 51 os mappés, 80 866 triangles importés | requête `script eval` |
+| 29 | Tests PlayMode | ✅ **7/7** | journal éditeur |
+| 30 | Rendu en jeu (URP) | ✅ face et dos (palmier visible) | `Docs/Screenshots/player_v3_front.png`, `player_v3_back.png` |
+
+Écarts assumés avec la planche : pas de logos sur les baskets (marque déposée), pas de textures (tissu, peau) ni de
+cheveux photoréalistes, visage stylisé. 81k triangles : à réduire avec un LOD pour les PNJ.

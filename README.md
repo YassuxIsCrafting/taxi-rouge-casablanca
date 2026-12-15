@@ -64,20 +64,20 @@ Twin Center, Place Mohammed V, ancienne Médina, Mosquée Hassan II, front de me
 
 ## Le protagoniste
 
-Personnage original modélisé, riggé et animé **par script dans Blender 5.2** ([Tools/Blender/build_protagonist.py](Tools/Blender/build_protagonist.py)), version 2 :
+Personnage original modélisé, riggé et animé **par script dans Blender 5.2** ([Tools/Blender/build_protagonist.py](Tools/Blender/build_protagonist.py)),
+version 3, d'après la planche de référence du projet ([Docs/Reference/protagonist_reference.webp](Docs/Reference/protagonist_reference.webp)) :
 
-- corps **continu** (torse, bras, jambes d'un seul tenant) avec poids lissés aux articulations (3 influences max) ;
-- **mains articulées** : 5 doigts × 3 phalanges (51 os, avatar Humanoid avec doigts) ; poings fermés en course ;
-- visage détaillé (paupières, lèvres, nez, oreilles, barbe, ligne de cheveux), veste ouverte avec fermeture, poches,
-  col, ceinture à boucle, poches de jean, baskets à bandes ;
-- ~43 900 triangles, 17 matériaux URP, animations Idle, Walk, Run, Jump, Fall ;
-- en jeu : **IK des pieds** (pieds posés sur trottoirs, marches, pentes) et caméra qui se **recentre** derrière le joueur.
+- jeune homme, cheveux bouclés en volume (~370 boucles) avec dégradé sur les côtés, sourcils épais, bouc et barbe légère ;
+- hoodie noir oversize (capuche baissée, cordons, poche kangourou, bord-côtes), **palmiers brodés** sur la poitrine et
+  dans le dos, t-shirt blanc qui dépasse, cargo noir à poches latérales, high-tops noir et blanc **sans logo de marque** ;
+- corps continu, skinning lissé, 51 os (doigts compris), ~81 000 triangles, 20 matériaux URP ;
+- animations Idle, Walk, Run, Jump, Fall ; en jeu : IK des pieds et caméra qui se recentre.
 
-Style volontairement stylisé (formes lisses, couleurs unies, pas de textures) : ce n'est **pas** un modèle réaliste.
+Style stylisé (formes lisses, couleurs unies, pas de textures) : inspiré de la planche, ce n'est **pas** un rendu photoréaliste.
 
-| Blender | Visage | En jeu (IK sur rampe 15°) |
-|---|---|---|
-| ![](Docs/Screenshots/protagonist_v2_front_blender.png) | ![](Docs/Screenshots/protagonist_v2_face_blender.png) | ![](Docs/Screenshots/player_v2_ramp_ik.png) |
+| Face | Dos | Visage | En jeu |
+|---|---|---|---|
+| ![](Docs/Screenshots/protagonist_v3_front_blender.png) | ![](Docs/Screenshots/protagonist_v3_back_blender.png) | ![](Docs/Screenshots/protagonist_v3_face_blender.png) | ![](Docs/Screenshots/player_v3_back.png) |
 
 Régénérer : `blender --background --factory-startup --python Tools/Blender/build_protagonist.py -- <fbx> <blend> [dossier_aperçus]`,
 puis dans Unity **GTA ▸ Player ▸ Build Player** (Animator, prefab, caméra, placement dans les scènes).

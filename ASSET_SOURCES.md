@@ -48,12 +48,19 @@ Texte complet d'origine : [`Gen-map_export/LICENSE_CREDITS.txt`](Gen-map_export/
 | Asset | Auteur | Licence |
 |---|---|---|
 | `Art/Materials/MapOverrides/OSM_Water.mat` | créé par script (`MapSectorImporter`) | propriété du projet |
-| `Art/Characters/Protagonist/Protagonist.fbx` (v2 : mesh continu ~44k triangles, rig 51 os avec doigts, 5 animations, 17 matériaux) | généré par `Tools/Blender/build_protagonist.py` (Blender 5.2), aucun asset tiers | propriété du projet |
+| `Art/Characters/Protagonist/Protagonist.fbx` (v3 : ~81k triangles, rig 51 os avec doigts, 5 animations, 20 matériaux) | généré par `Tools/Blender/build_protagonist.py` (Blender 5.2), aucun asset tiers | propriété du projet |
+| `Docs/Reference/protagonist_reference.webp` | planche fournie par le propriétaire du projet (référence visuelle uniquement, non incluse dans le jeu) | voir note ci-dessous |
 | `Tools/Blender/output/Protagonist.blend` | source Blender du personnage | propriété du projet |
 | `Animations/Protagonist.controller`, `Prefabs/Characters/Player.prefab` | générés par `PlayerSetup` | propriété du projet |
 | Scènes, scripts, réglages | projet GTA CASABLANCA | propriété du projet |
 | Police `LegacyRuntime.ttf` (menu) | ressource intégrée à Unity | licence de l'éditeur Unity |
 
-## 4. Aucun autre asset externe
+## 4. Marques
+
+La planche de référence montre des baskets d'une marque existante (logos déposés). Le modèle du jeu reprend seulement
+l'idée d'une high-top noir et blanc : **aucun logo, nom ou motif de marque** n'est reproduit. Le palmier brodé est un
+dessin original généré par le script. Ne pas ajouter de logos de marques réelles aux assets du jeu.
+
+## 5. Aucun autre asset externe
 
 Aucun modèle, texture, son ou animation tiers n'a été téléchargé à ce stade (le personnage est entièrement créé pour le projet). Aucun asset d'un jeu existant n'est utilisé.

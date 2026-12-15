@@ -1,13 +1,12 @@
 """
-GTA CASABLANCA - protagonist builder v2 (Blender 5.x, run headless):
+GTA CASABLANCA - protagonist builder v3 (Blender 5.x, run headless):
   blender --background --factory-startup --python build_protagonist.py -- <out_fbx> <out_blend> [preview_dir]
 
-Builds an ORIGINAL stylised character from scratch (no external assets):
-  - continuous lofted body (torso, arms, legs are single surfaces; no rigid pieces)
-  - smooth skinning: weights from distance to bone segments (blends naturally at elbows/knees/hips)
-  - articulated hands: palm + 5 fingers x 3 phalanges (Unity Humanoid finger bones)
-  - sculpted head (procedural deformation), eyelids, lips, nose, ears, beard, hairline
-  - clothing details: open jacket with zip/pockets/collar, t-shirt, belt + buckle, jeans pockets, sneakers with laces
+Builds an ORIGINAL stylised character from scratch, following the project's character sheet
+(Docs/Reference/protagonist_reference.webp): young man, curly top with skin fade, short goatee, oversized black hoodie
+with white palm-tree embroidery (chest + back), white tee showing at the hem, black cargo pants, black/white high-top
+sneakers WITHOUT any brand marks. No external assets.
+  - continuous lofted body, smooth distance-based skinning (3 influences), 51 bones incl. fingers
   - in-place actions: Idle, Walk, Run, Jump, Fall (with finger poses)
 Convention: character faces -Y (Blender front) -> faces +Z in Unity after FBX export. Units: metres.
 """
@@ -36,25 +35,29 @@ def material(name, rgb, rough=0.6, metal=0.0):
     return m
 
 MATS = {
-    "Skin":     material("PRO_Skin",     (0.50, 0.32, 0.22), 0.5),
-    "Lips":     material("PRO_Lips",     (0.38, 0.20, 0.16), 0.45),
-    "Hair":     material("PRO_Hair",     (0.030, 0.024, 0.020), 0.75),
-    "Beard":    material("PRO_Beard",    (0.060, 0.045, 0.036), 0.85),
-    "Jacket":   material("PRO_Jacket",   (0.16, 0.20, 0.12), 0.8),
-    "JacketDk": material("PRO_JacketDark",(0.10, 0.13, 0.08), 0.85),
-    "TShirt":   material("PRO_TShirt",   (0.86, 0.86, 0.83), 0.9),
-    "Jeans":    material("PRO_Jeans",    (0.10, 0.14, 0.24), 0.85),
-    "JeansDk":  material("PRO_JeansSeam",(0.07, 0.10, 0.18), 0.9),
-    "Belt":     material("PRO_Belt",     (0.10, 0.06, 0.04), 0.5),
-    "Metal":    material("PRO_Metal",    (0.70, 0.68, 0.62), 0.3, 1.0),
-    "Shoe":     material("PRO_Shoe",     (0.88, 0.88, 0.86), 0.6),
-    "ShoeAcc":  material("PRO_ShoeAccent",(0.62, 0.14, 0.10), 0.6),
-    "Sole":     material("PRO_Sole",     (0.18, 0.18, 0.19), 0.8),
-    "EyeWhite": material("PRO_EyeWhite", (0.85, 0.83, 0.80), 0.25),
-    "Iris":     material("PRO_Iris",     (0.10, 0.055, 0.025), 0.2),
-    "Pupil":    material("PRO_Pupil",    (0.01, 0.01, 0.01), 0.1),
+    "Skin":      material("PRO_Skin",       (0.56, 0.37, 0.27), 0.5),
+    "Lips":      material("PRO_Lips",       (0.44, 0.24, 0.20), 0.45),
+    "Stubble":   material("PRO_Stubble",    (0.30, 0.20, 0.15), 0.8),
+    "Hair":      material("PRO_Hair",       (0.040, 0.026, 0.020), 0.7),
+    "HairCurl":  material("PRO_HairCurl",   (0.075, 0.048, 0.034), 0.65),
+    "HairFade":  material("PRO_HairFade",   (0.16, 0.11, 0.085), 0.85),
+    "Hoodie":    material("PRO_Hoodie",     (0.030, 0.030, 0.033), 0.95),
+    "HoodieDk":  material("PRO_HoodiePocket",(0.042, 0.042, 0.046), 0.95),
+    "Rib":       material("PRO_HoodieRib",  (0.020, 0.020, 0.022), 0.98),
+    "Embroidery":material("PRO_Embroidery", (0.80, 0.80, 0.78), 0.9),
+    "Drawstring":material("PRO_Drawstring", (0.70, 0.70, 0.68), 0.8),
+    "TShirt":    material("PRO_TShirt",     (0.88, 0.88, 0.86), 0.9),
+    "Pants":     material("PRO_CargoPants", (0.050, 0.050, 0.055), 0.9),
+    "PantsDk":   material("PRO_CargoPocket",(0.036, 0.036, 0.040), 0.92),
+    "Metal":     material("PRO_Metal",      (0.55, 0.55, 0.55), 0.35, 1.0),
+    "ShoeWhite": material("PRO_ShoeWhite",  (0.90, 0.90, 0.89), 0.55),
+    "ShoeBlack": material("PRO_ShoeBlack",  (0.035, 0.035, 0.038), 0.45),
+    "EyeWhite":  material("PRO_EyeWhite",   (0.85, 0.83, 0.80), 0.25),
+    "Iris":      material("PRO_Iris",       (0.20, 0.11, 0.05), 0.2),
+    "Pupil":     material("PRO_Pupil",      (0.01, 0.01, 0.01), 0.1),
 }
 MAT_ORDER = list(MATS.keys())
+
 
 # ------------------------------------------------------------------ skeleton (T-pose)
 BONES = [  # name, head, tail, parent
@@ -200,12 +203,15 @@ def loft(name, rings, mats, bones, ref_up, segs=20, cap0=True, cap1=True, subdiv
 def ellipsoid(name, loc, scale, mat, bones, seg=24, rings=14, deform=None, keep=None, subdiv=0, rot=(0, 0, 0)):
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=1.0)
+    drop = []
     for v in bm.verts:
-        co = V((v.co.x * scale[0], v.co.y * scale[1], v.co.z * scale[2]))
-        if deform: co = deform(co, v.co.copy())
+        unit = v.co.copy()
+        if keep and not keep(unit): drop.append(v)
+        co = V((unit.x * scale[0], unit.y * scale[1], unit.z * scale[2]))
+        if deform: co = deform(co, unit)
         v.co = co
-    if keep:
-        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not keep(v.co)], context="VERTS")
+    if drop:
+        bmesh.ops.delete(bm, geom=drop, context="VERTS")
     for f in bm.faces: f.material_index = mi(mat)
     m = Matrix.Translation(V(loc)) @ Matrix.Rotation(rot[2], 4, "Z") @ Matrix.Rotation(rot[1], 4, "Y") @ Matrix.Rotation(rot[0], 4, "X")
     bmesh.ops.transform(bm, matrix=m, verts=bm.verts)
@@ -220,24 +226,29 @@ def box(name, loc, size, mat, bones, rot=(0, 0, 0), bevel=0.0, subdiv=0, smooth=
     bmesh.ops.transform(bm, matrix=m, verts=bm.verts)
     return finalize(new_obj(name, bm), bones, subdiv=subdiv, bevel=bevel, smooth=smooth, allow=allow, power=power)
 
-# ------------------------------------------------------------------ torso (one continuous surface)
-TORSO = [  # z, half width, half depth, y offset, material of segment above
-    (0.855, 0.085, 0.07, 0.00, "Jeans"),
-    (0.88, 0.150, 0.105, 0.00, "Jeans"),
-    (0.94, 0.172, 0.115, 0.004, "Jeans"),
-    (1.00, 0.170, 0.112, 0.004, "Jeans"),
-    (1.055, 0.160, 0.106, 0.004, "Belt"),
-    (1.085, 0.158, 0.105, 0.004, "TShirt"),
-    (1.095, 0.176, 0.122, 0.006, "Jacket"),
-    (1.16, 0.170, 0.118, 0.006, "Jacket"),
-    (1.24, 0.172, 0.118, 0.008, "Jacket"),
-    (1.32, 0.186, 0.124, 0.010, "Jacket"),
-    (1.39, 0.192, 0.120, 0.010, "Jacket"),
-    (1.44, 0.180, 0.105, 0.012, "Jacket"),
-    (1.475, 0.120, 0.085, 0.012, "Jacket"),
-    (1.495, 0.070, 0.066, 0.006, "Skin"),
-    (1.52, 0.054, 0.054, 0.000, "Skin"),
-    (1.60, 0.050, 0.052, 0.004, "Skin"),
+# ------------------------------------------------------------------ torso: oversized hoodie over a white tee, cargo pants
+import random
+random.seed(7)
+TORSO = [  # z, half width, half depth, y offset, material of the segment BELOW this ring
+    (0.855, 0.090, 0.075, 0.000, "Pants"),
+    (0.880, 0.156, 0.110, 0.000, "Pants"),
+    (0.925, 0.178, 0.120, 0.004, "Pants"),
+    (0.945, 0.180, 0.122, 0.004, "Pants"),
+    (0.950, 0.182, 0.124, 0.004, "TShirt"),
+    (0.972, 0.190, 0.130, 0.005, "TShirt"),
+    (0.975, 0.205, 0.142, 0.006, "Rib"),
+    (1.030, 0.203, 0.140, 0.006, "Rib"),
+    (1.040, 0.210, 0.146, 0.006, "Hoodie"),
+    (1.130, 0.210, 0.145, 0.008, "Hoodie"),
+    (1.230, 0.210, 0.142, 0.010, "Hoodie"),
+    (1.320, 0.216, 0.142, 0.012, "Hoodie"),
+    (1.400, 0.218, 0.138, 0.012, "Hoodie"),
+    (1.450, 0.198, 0.122, 0.012, "Hoodie"),
+    (1.485, 0.125, 0.092, 0.012, "Hoodie"),
+    (1.498, 0.078, 0.072, 0.008, "TShirt"),
+    (1.512, 0.057, 0.057, 0.002, "Skin"),
+    (1.530, 0.054, 0.054, 0.000, "Skin"),
+    (1.600, 0.050, 0.052, 0.004, "Skin"),
 ]
 TORSO_BONES = ["Hips", "Spine", "Chest", "Neck", "Head", "LeftShoulder", "RightShoulder", "LeftUpLeg", "RightUpLeg"]
 def torso_allow(b, p):
@@ -247,97 +258,212 @@ def torso_allow(b, p):
     if b == "Hips": return p.z < 1.14
     return True
 loft("Torso", [((0, t[3], t[0]), t[1], t[2]) for t in TORSO], [t[4] for t in TORSO[1:]],
-     TORSO_BONES, ref_up=(0, 1, 0), segs=28, power=5.0, allow=torso_allow,
-     face_mat=lambda c, m: "TShirt" if (m == "Jacket" and c.y < 0 and abs(c.x) < 0.038 and 1.10 < c.z < 1.46) else None)
+     TORSO_BONES, ref_up=(0, 1, 0), segs=28, power=5.0, allow=torso_allow)
 
-# jacket details (open front shows the t-shirt; zip edges, pockets, collar)
+SHRINK = 0.965  # subdivision pulls the lofted surface inward by ~3.5 %
+def torso_surface_y(x, z, face):
+    """Y of the (subdivided) torso surface at (x, z); face=-1 front, +1 back."""
+    for i in range(len(TORSO) - 1):
+        z0, z1 = TORSO[i][0], TORSO[i + 1][0]
+        if z0 <= z <= z1:
+            t = (z - z0) / (z1 - z0)
+            hw = TORSO[i][1] + (TORSO[i + 1][1] - TORSO[i][1]) * t
+            hd = TORSO[i][2] + (TORSO[i + 1][2] - TORSO[i][2]) * t
+            yo = TORSO[i][3] + (TORSO[i + 1][3] - TORSO[i][3]) * t
+            return yo + face * hd * SHRINK * math.sqrt(max(0.0, 1 - (x / (hw * SHRINK)) ** 2))
+    return 0.0
+
+def decal_blobs(name, blobs, mat, face, lift=0.0032):
+    """Flat ellipsoids pressed onto the torso surface (embroidery). blobs: (x, z, length, width, angle_rad)."""
+    bm = bmesh.new()
+    for (x, z, L, W, ang) in blobs:
+        y = torso_surface_y(x, z, face) + face * lift
+        m = (Matrix.Translation(V((x, y, z))) @ Matrix.Rotation(-face * ang, 4, "Y")
+             @ Matrix.Diagonal(V((L, 0.0012, W, 1.0))))
+        bmesh.ops.create_uvsphere(bm, u_segments=6, v_segments=4, radius=1.0, matrix=m)
+    for f in bm.faces: f.material_index = mi(mat)
+    return finalize(new_obj(name, bm), TORSO_BONES, power=5.0, allow=torso_allow)
+
+def palm_tree(name, cx, cz, h, face):
+    """Original stylised palm-tree embroidery (trunk + 9 drooping fronds), mirrored for the back."""
+    blobs = []
+    crown = V((cx + 0.04 * h, 0, cz + 0.22 * h))
+    base = V((cx - 0.02 * h, 0, cz - 0.50 * h))
+    n = 12
+    for i in range(n):              # slightly curved trunk, thicker at the base
+        t = i / (n - 1)
+        x = base.x + (crown.x - base.x) * t + 0.05 * h * math.sin(t * math.pi)
+        z = base.z + (crown.z - base.z) * t
+        blobs.append((x, z, 0.026 * h * (1.25 - 0.45 * t), 0.055 * h, math.radians(-8 * math.cos(t * math.pi))))
+    for k in range(9):              # fronds fanning out and drooping
+        a0 = math.radians(-5 + k * 23.75)          # 0 = right, 180 = left
+        length = h * (0.40 if 2 <= k <= 6 else 0.33)
+        for j in range(7):
+            t = (j + 0.5) / 7
+            droop = math.radians(55) * t * t * (1 if math.cos(a0) >= 0 else -1)
+            ang = a0 - droop if math.cos(a0) >= 0 else a0 - droop
+            px = crown.x + math.cos(a0) * length * t - math.sin(a0) * 0.0
+            pz = crown.z + math.sin(a0) * length * t - (0.30 + 0.35 * abs(math.cos(a0))) * length * t * t
+            w = 0.045 * h * (1.0 - 0.75 * t) + 0.006 * h
+            blobs.append((px, pz, length / 7 * 0.75, w, -math.atan2(pz - crown.z, px - crown.x)))
+            # leaflets: small side blobs give the embroidered frond texture
+            if j % 2 == 0 and j > 0:
+                for sgn in (1, -1):
+                    lx = px + sgn * 0.035 * h * math.sin(a0); lz = pz - sgn * 0.035 * h * math.cos(a0)
+                    blobs.append((lx, lz, 0.028 * h, 0.009 * h, -math.atan2(pz - crown.z, px - crown.x) + sgn * 0.6))
+    if face > 0:  # seen from behind: mirror so it reads the same way
+        blobs = [(2 * cx - x, z, L, W, -a) for (x, z, L, W, a) in blobs]
+    return decal_blobs(name, blobs, "Embroidery", face)
+
+palm_tree("PalmChest", 0.098, 1.355, 0.085, -1)   # wearer's left chest
+palm_tree("PalmBack", 0.0, 1.215, 0.29, +1)       # large back print
+
+# kangaroo pocket + side openings, drawstrings, rolled hood
+box("KangarooPocket", (0, torso_surface_y(0, 1.095, -1) - 0.0015, 1.095), (0.25, 0.007, 0.125), "HoodieDk", TORSO_BONES,
+    bevel=0.008, allow=torso_allow, power=5.0)
 for s in (1, -1):
-    box(f"ZipEdge{s}", (0.041 * s, -0.1095, 1.27), (0.008, 0.008, 0.35), "JacketDk", TORSO_BONES, bevel=0.002, allow=torso_allow, power=5.0)
-    box(f"Pocket{s}", (0.11 * s, -0.103, 1.15), (0.07, 0.008, 0.075), "JacketDk", TORSO_BONES, rot=(0, 0, 0.12 * s), bevel=0.004, allow=torso_allow, power=5.0)
-    box(f"Collar{s}", (0.07 * s, -0.045, 1.495), (0.05, 0.13, 0.05), "Jacket", TORSO_BONES, rot=(0.5, 0, -0.5 * s), bevel=0.012, subdiv=1, allow=torso_allow, power=5.0)
-    box(f"BackPocket{s}", (0.08 * s, 0.108, 0.97), (0.075, 0.008, 0.08), "JeansDk", TORSO_BONES, bevel=0.004, allow=torso_allow, power=5.0)
-box("Buckle", (0, -0.104, 1.028), (0.045, 0.012, 0.032), "Metal", TORSO_BONES, bevel=0.004, allow=torso_allow, power=5.0)
-box("BackSeam", (0, 0.112, 1.28), (0.006, 0.005, 0.3), "JacketDk", TORSO_BONES, allow=torso_allow, power=5.0)
+    box(f"PocketEdge{s}", (0.118 * s, torso_surface_y(0.118, 1.10, -1) - 0.003, 1.10), (0.012, 0.008, 0.115), "Rib", TORSO_BONES,
+        rot=(0, 0.35 * s, 0), bevel=0.003, allow=torso_allow, power=5.0)
+    pts = [((0.030 * s, -0.098, 1.482), 0.0045, 0.0045), ((0.033 * s, torso_surface_y(0.033, 1.43, -1) - 0.006, 1.43), 0.004, 0.004),
+           ((0.036 * s, torso_surface_y(0.036, 1.36, -1) - 0.006, 1.36), 0.004, 0.004),
+           ((0.038 * s, torso_surface_y(0.038, 1.29, -1) - 0.006, 1.29), 0.004, 0.004)]
+    loft(f"Drawstring{s}", pts, ["Drawstring"] * 3, TORSO_BONES, ref_up=(0, 1, 0), segs=8, subdiv=0, power=5.0, allow=torso_allow)
+    ellipsoid(f"Aglet{s}", (0.038 * s, torso_surface_y(0.038, 1.283, -1) - 0.006, 1.283), (0.005, 0.005, 0.012), "Metal", ["Spine", "Chest"])
+    ellipsoid(f"Eyelet{s}", (0.030 * s, -0.096, 1.478), (0.008, 0.003, 0.008), "Metal", ["Chest"], seg=12, rings=6)
+HOOD = []
+for i in range(15):
+    th = math.radians(-38 + i * (256 / 14))
+    x, y = 0.100 * math.cos(th), 0.090 * math.sin(th) + 0.012
+    back = max(0.0, math.sin(th))
+    HOOD.append(((x, y, 1.478 + 0.040 * back), 0.030 + 0.016 * back, 0.034 + 0.012 * back))
+loft("HoodRoll", HOOD, ["Hoodie"] * 14, TORSO_BONES, ref_up=(0, 0, 1), segs=16, power=5.0, allow=torso_allow)
+ellipsoid("HoodDrape", (0, 0.106, 1.442), (0.112, 0.026, 0.072), "Hoodie", TORSO_BONES, seg=24, rings=12, keep=lambda c: c.y > -0.2)
+parts[-1].vertex_groups.clear(); skin(parts[-1], TORSO_BONES, 5.0, torso_allow)
 
-# ------------------------------------------------------------------ head (sculpted ellipsoid)
+# ------------------------------------------------------------------ head (young man, curly top with skin fade)
 def head_shape(co, unit):
     x, y, z = co
-    if unit.z < 0:   # jaw narrows, chin comes forward
+    if unit.z < 0:
         k = -unit.z
         x *= 1 - 0.30 * k ** 1.5
         if unit.y < 0: y *= 1 - 0.08 * k
-    if unit.y < -0.6:  # flatter face plane
+    if unit.y < -0.6:
         y = -0.6 * 0.105 + (y + 0.6 * 0.105) * 0.55
-    if unit.y > 0: y *= 1.06   # fuller occiput
-    if abs(unit.x) > 0.7 and unit.z > -0.2 and unit.z < 0.4: x *= 0.97  # temples
+    if unit.y > 0: y *= 1.06
+    if abs(unit.x) > 0.7 and -0.2 < unit.z < 0.4: x *= 0.97
     return V((x, y, z))
 
-HEAD_C = V((0, 0.006, 1.675))
-ellipsoid("Head", HEAD_C, (0.090, 0.105, 0.118), "Skin", ["Head"], seg=36, rings=22, deform=head_shape, subdiv=1)
-ellipsoid("Jaw", (0, -0.035, 1.603), (0.066, 0.066, 0.045), "Skin", ["Head"], seg=24, rings=12)
-ellipsoid("Chin", (0, -0.075, 1.583), (0.030, 0.022, 0.022), "Skin", ["Head"], seg=16, rings=10)
-# beard shell: lower face only
-ellipsoid("Beard", (0, -0.035, 1.601), (0.0700, 0.0712, 0.0488), "Beard", ["Head"], seg=28, rings=14,
-          keep=lambda c: c.z < 0.35 and c.y < 0.55)
-ellipsoid("ChinBeard", (0, -0.0775, 1.581), (0.0330, 0.0240, 0.0240), "Beard", ["Head"], seg=16, rings=10,
-          keep=lambda c: c.z < 0.5)
-ellipsoid("Moustache", (0, -0.098, 1.626), (0.028, 0.010, 0.007), "Beard", ["Head"], seg=16, rings=8)
-ellipsoid("UpperLip", (0, -0.101, 1.616), (0.020, 0.008, 0.0055), "Lips", ["Head"], seg=16, rings=8)
-ellipsoid("LowerLip", (0, -0.099, 1.606), (0.018, 0.009, 0.0065), "Lips", ["Head"], seg=16, rings=8)
-# nose: bridge + tip + wings
-loft("NoseBridge", [((0, -0.098, 1.690), 0.007, 0.006), ((0, -0.108, 1.665), 0.010, 0.009), ((0, -0.114, 1.648), 0.0095, 0.0090)],
+HEAD_C = V((0, 0.006, 1.675)); HEAD_S = (0.088, 0.104, 0.117)
+ellipsoid("Head", HEAD_C, HEAD_S, "Skin", ["Head"], seg=36, rings=22, deform=head_shape, subdiv=1)
+ellipsoid("Jaw", (0, -0.034, 1.603), (0.064, 0.064, 0.044), "Skin", ["Head"], seg=24, rings=12)
+ellipsoid("Chin", (0, -0.074, 1.584), (0.026, 0.021, 0.021), "Skin", ["Head"], seg=16, rings=10)
+# light stubble on the jaw line, short goatee and moustache
+ellipsoid("JawStubble", (0, -0.035, 1.602), (0.0650, 0.0652, 0.0450), "Stubble", ["Head"], seg=24, rings=12,
+          keep=lambda c: c.z < -0.35 and c.y < 0.3)
+ellipsoid("Goatee", (0, -0.0755, 1.583), (0.0215, 0.0222, 0.0222), "Stubble", ["Head"], seg=16, rings=10, keep=lambda c: c.z < 0.2 and c.y < 0.2)
+ellipsoid("Moustache", (0, -0.0985, 1.6265), (0.023, 0.006, 0.0042), "Stubble", ["Head"], seg=16, rings=8)
+ellipsoid("UpperLip", (0, -0.0985, 1.6155), (0.019, 0.0068, 0.0052), "Lips", ["Head"], seg=16, rings=8)
+ellipsoid("LowerLip", (0, -0.0968, 1.6050), (0.0180, 0.0078, 0.0068), "Lips", ["Head"], seg=16, rings=8)
+loft("NoseBridge", [((0, -0.096, 1.690), 0.0075, 0.006), ((0, -0.106, 1.666), 0.0105, 0.009), ((0, -0.113, 1.648), 0.0100, 0.0092)],
      ["Skin", "Skin"], ["Head"], ref_up=(0, 1, 0), segs=12, subdiv=1)
-ellipsoid("NoseTip", (0, -0.1165, 1.644), (0.0105, 0.0095, 0.0095), "Skin", ["Head"], seg=16, rings=10)
+ellipsoid("NoseTip", (0, -0.1155, 1.6435), (0.0112, 0.0098, 0.0098), "Skin", ["Head"], seg=16, rings=10)
 for s in (1, -1):
-    ellipsoid(f"NoseWing{s}", (0.0095 * s, -0.1075, 1.642), (0.0068, 0.0072, 0.0060), "Skin", ["Head"], seg=12, rings=8)
-    # eyes: ball, iris, pupil, upper lid, brow
+    ellipsoid(f"NoseWing{s}", (0.0108 * s, -0.1055, 1.6415), (0.0078, 0.0078, 0.0064), "Skin", ["Head"], seg=12, rings=8)
     ex = 0.035 * s
-    ellipsoid(f"EyeBall{s}", (ex, -0.0755, 1.686), (0.0150, 0.0110, 0.0110), "EyeWhite", ["Head"], seg=16, rings=10)
-    ellipsoid(f"Iris{s}", (ex, -0.0855, 1.686), (0.0068, 0.0025, 0.0068), "Iris", ["Head"], seg=16, rings=8)
-    ellipsoid(f"Pupil{s}", (ex, -0.0876, 1.686), (0.0030, 0.0010, 0.0030), "Pupil", ["Head"], seg=12, rings=6)
-    ellipsoid(f"UpperLid{s}", (ex, -0.0760, 1.688), (0.0162, 0.0122, 0.0115), "Skin", ["Head"], seg=16, rings=10,
-              keep=lambda c: c.z > 0.02)
-    ellipsoid(f"LowerLid{s}", (ex, -0.0762, 1.6845), (0.0160, 0.0119, 0.0105), "Skin", ["Head"], seg=16, rings=10,
-              keep=lambda c: c.z < -0.40)
-    ellipsoid(f"Brow{s}", (0.036 * s, -0.0905, 1.707), (0.019, 0.005, 0.0042), "Hair", ["Head"], seg=16, rings=8, rot=(0, 0.13 * s, 0))
-    ellipsoid(f"Ear{s}", (0.089 * s, 0.012, 1.668), (0.013, 0.024, 0.033), "Skin", ["Head"], seg=16, rings=10)
-    ellipsoid(f"EarInner{s}", (0.096 * s, 0.010, 1.668), (0.006, 0.014, 0.022), "Lips", ["Head"], seg=12, rings=8)
+    ellipsoid(f"EyeBall{s}", (ex, -0.0730, 1.686), (0.0150, 0.0110, 0.0110), "EyeWhite", ["Head"], seg=16, rings=10)
+    ellipsoid(f"Iris{s}", (ex, -0.0828, 1.686), (0.0070, 0.0025, 0.0070), "Iris", ["Head"], seg=16, rings=8)
+    ellipsoid(f"Pupil{s}", (ex, -0.0849, 1.686), (0.0030, 0.0010, 0.0030), "Pupil", ["Head"], seg=12, rings=6)
+    ellipsoid(f"UpperLid{s}", (ex, -0.0735, 1.6875), (0.0163, 0.0123, 0.0118), "Skin", ["Head"], seg=16, rings=10, keep=lambda c: c.z > -0.05)
+    ellipsoid(f"LowerLid{s}", (ex, -0.0737, 1.6845), (0.0160, 0.0119, 0.0105), "Skin", ["Head"], seg=16, rings=10, keep=lambda c: c.z < -0.40)
+    ellipsoid(f"Brow{s}", (0.036 * s, -0.0905, 1.7045), (0.0215, 0.0058, 0.0060), "Hair", ["Head"], seg=16, rings=8, rot=(0, 0.10 * s, 0))
+    ellipsoid(f"Ear{s}", (0.087 * s, 0.012, 1.668), (0.013, 0.024, 0.033), "Skin", ["Head"], seg=16, rings=10)
+    ellipsoid(f"EarInner{s}", (0.094 * s, 0.010, 1.668), (0.006, 0.014, 0.022), "Lips", ["Head"], seg=12, rings=8)
 
-def hair_shape(co, unit):
-    # pull the shell inside the skull below a hairline (forehead + sideburns), short fade on the sides
-    if unit.y < -0.25 and unit.z < 0.42:
-        return co * 0.80
-    if abs(unit.x) > 0.75 and unit.z < -0.15 and unit.y < 0.3:
-        return co * 0.85
-    return co
-ellipsoid("Hair", (0, 0.012, 1.698), (0.097, 0.112, 0.103), "Hair", ["Head"], seg=36, rings=22, deform=hair_shape, subdiv=1)
+# skin fade: tight shell on the sides/back, cut around face and ears
+def fade_keep(c):
+    if c.z < -0.32: return False                    # stops above the neck
+    if c.y < -0.15 and c.z < 0.66: return False     # face, forehead and temples stay clear
+    if c.y < 0.25 and c.z < 0.05: return False      # cheeks / sideburn area
+    if abs(c.x) > 0.75 and -0.40 < c.z < 0.25 and c.y < 0.45: return False  # ears
+    return True
+ellipsoid("HairFade", HEAD_C, (HEAD_S[0] * 1.014, HEAD_S[1] * 1.012, HEAD_S[2] * 1.012), "HairFade", ["Head"], seg=36, rings=22,
+          deform=head_shape, keep=fade_keep, subdiv=1)
+
+# curly top: dark base cap + ~350 scattered curls (one mesh)
+CAP_C, CAP_S = V((0, 0.004, 1.708)), V((0.090, 0.106, 0.093))
+def cap_keep(c):
+    if c.z < 0.10: return False
+    if c.y < -0.55 and c.z < 0.45: return False
+    return True
+ellipsoid("HairCap", tuple(CAP_C), tuple(CAP_S), "Hair", ["Head"], seg=32, rings=18, keep=cap_keep, subdiv=1)
+bm = bmesh.new()
+curl_faces = []
+def add_curl(u, r, mat):
+    p = CAP_C + V((u.x * CAP_S.x, u.y * CAP_S.y, u.z * CAP_S.z)) + u * (r * 0.55)
+    m = Matrix.Translation(p) @ Matrix.Rotation(random.uniform(0, 6.28), 4, V((random.random(), random.random(), random.random())).normalized()) \
+        @ Matrix.Diagonal(V((r, r * 0.85, r * 1.1, 1.0)))
+    before = set(bm.faces)
+    bmesh.ops.create_uvsphere(bm, u_segments=7, v_segments=5, radius=1.0, matrix=m)
+    for f in bm.faces:
+        if f not in before: f.material_index = mi(mat)
+n = 0
+while n < 340:
+    u = V((random.uniform(-1, 1), random.uniform(-1, 1), random.uniform(0.05, 1))).normalized()
+    if u.z < 0.22 or (u.y < -0.55 and u.z < 0.45): continue
+    add_curl(u, random.uniform(0.0105, 0.0165), "HairCurl" if random.random() < 0.35 else "Hair"); n += 1
+for i in range(26):  # a few curls falling on the forehead
+    u = V((random.uniform(-0.45, 0.45), -0.92, random.uniform(0.28, 0.48))).normalized()
+    add_curl(u, random.uniform(0.010, 0.014), "Hair" if i % 3 else "HairCurl")
+finalize(new_obj("Curls", bm), ["Head"])
 
 # ------------------------------------------------------------------ limbs and hands
 for side, s in (("Left", 1), ("Right", -1)):
-    ARM = [  # x, radius depth(y), radius height(z), material of next segment
-        (0.11, 0.070, 0.074, "Jacket"), (0.18, 0.068, 0.072, "Jacket"), (0.25, 0.060, 0.062, "Jacket"),
-        (0.34, 0.054, 0.056, "Jacket"), (0.42, 0.050, 0.050, "Jacket"), (0.47, 0.048, 0.047, "Jacket"),
-        (0.53, 0.048, 0.046, "Jacket"), (0.62, 0.044, 0.042, "Jacket"), (0.688, 0.042, 0.041, "JacketDk"),
-        (0.705, 0.043, 0.042, "Skin"), (0.707, 0.032, 0.026, "Skin"), (0.730, 0.031, 0.023, "Skin"),
+    ARM = [  # x, radius depth(y), radius height(z), material of the segment BELOW this ring
+        (0.11, 0.080, 0.084, "Hoodie"), (0.19, 0.078, 0.082, "Hoodie"), (0.26, 0.070, 0.072, "Hoodie"),
+        (0.35, 0.064, 0.065, "Hoodie"), (0.43, 0.060, 0.060, "Hoodie"), (0.47, 0.059, 0.058, "Hoodie"),
+        (0.54, 0.058, 0.056, "Hoodie"), (0.62, 0.055, 0.053, "Hoodie"), (0.655, 0.051, 0.049, "Hoodie"),
+        (0.668, 0.041, 0.039, "Rib"), (0.703, 0.038, 0.036, "Rib"), (0.706, 0.032, 0.026, "Skin"), (0.730, 0.031, 0.023, "Skin"),
     ]
     loft(f"{side}ArmSkin", [((a[0] * s, 0.0, 1.45 - 0.003 * (a[0] > 0.6)), a[1], a[2]) for a in ARM], [a[3] for a in ARM[1:]],
          [f"{side}Shoulder", f"{side}Arm", f"{side}ForeArm", f"{side}Hand", "Chest"], ref_up=(0, 0, 1), segs=20)
     LEG = [  # z, radius x, radius y, y offset, material
-        (0.985, 0.092, 0.098, 0.004, "Jeans"), (0.92, 0.094, 0.100, 0.004, "Jeans"), (0.82, 0.083, 0.088, 0.0, "Jeans"),
-        (0.70, 0.073, 0.077, 0.0, "Jeans"), (0.60, 0.066, 0.068, 0.0, "Jeans"), (0.51, 0.060, 0.062, 0.0, "Jeans"),
-        (0.44, 0.058, 0.062, 0.005, "Jeans"), (0.34, 0.057, 0.062, 0.010, "Jeans"), (0.22, 0.052, 0.054, 0.014, "Jeans"),
-        (0.135, 0.054, 0.056, 0.018, "JeansDk"), (0.115, 0.056, 0.058, 0.018, "JeansDk"),
+        (0.985, 0.100, 0.105, 0.004, "Pants"), (0.92, 0.102, 0.108, 0.004, "Pants"), (0.82, 0.094, 0.098, 0.0, "Pants"),
+        (0.70, 0.087, 0.090, 0.0, "Pants"), (0.60, 0.081, 0.084, 0.0, "Pants"), (0.51, 0.077, 0.080, 0.002, "Pants"),
+        (0.42, 0.075, 0.078, 0.006, "Pants"), (0.32, 0.073, 0.076, 0.010, "Pants"), (0.23, 0.071, 0.074, 0.014, "Pants"),
+        (0.185, 0.075, 0.079, 0.016, "Pants"), (0.165, 0.079, 0.083, 0.017, "Pants"), (0.150, 0.080, 0.084, 0.018, "Pants"),
     ]
     loft(f"{side}LegSkin", [((0.095 * s, l[3], l[0]), l[1], l[2]) for l in LEG], [l[4] for l in LEG[1:]],
          ["Hips", f"{side}UpLeg", f"{side}Leg", f"{side}Foot"], ref_up=(0, 1, 0), segs=20, power=6.0)
-    # sneakers
-    fx = 0.095 * s
-    box(f"{side}Shoe", (fx, -0.040, 0.062), (0.105, 0.245, 0.080), "Shoe", [f"{side}Foot", f"{side}ToeBase"], bevel=0.032, subdiv=1)
-    box(f"{side}ShoeCollar", (fx, 0.035, 0.108), (0.092, 0.09, 0.03), "Shoe", [f"{side}Foot"], bevel=0.012, subdiv=1)
-    box(f"{side}Sole", (fx, -0.040, 0.014), (0.112, 0.258, 0.028), "Sole", [f"{side}Foot", f"{side}ToeBase"], bevel=0.012, subdiv=1)
-    box(f"{side}Stripe", (fx + 0.052 * s, -0.03, 0.06), (0.006, 0.12, 0.035), "ShoeAcc", [f"{side}Foot"], rot=(0.25, 0, 0), bevel=0.002)
-    box(f"{side}Stripe2", (fx - 0.052 * s, -0.03, 0.06), (0.006, 0.12, 0.035), "ShoeAcc", [f"{side}Foot"], rot=(0.25, 0, 0), bevel=0.002)
-    box(f"{side}Laces", (fx, -0.055, 0.100), (0.042, 0.085, 0.008), "TShirt", [f"{side}Foot", f"{side}ToeBase"], rot=(-0.12, 0, 0), bevel=0.003)
+    # cargo pocket with flap and snap on the outer thigh, back pocket
+    def leg_rx(z):
+        for i in range(len(LEG) - 1):
+            if LEG[i + 1][0] <= z <= LEG[i][0]:
+                t = (z - LEG[i][0]) / (LEG[i + 1][0] - LEG[i][0]); return LEG[i][1] + (LEG[i + 1][1] - LEG[i][1]) * t
+        return 0.08
+    ox = 0.095 + leg_rx(0.64) * SHRINK
+    leg_bones = ["Hips", f"{side}UpLeg", f"{side}Leg"]
+    box(f"{side}CargoPocket", ((ox + 0.002) * s, 0.004, 0.635), (0.010, 0.135, 0.165), "PantsDk", leg_bones, bevel=0.004, power=6.0)
+    box(f"{side}CargoFlap", ((ox + 0.0075) * s, 0.004, 0.722), (0.011, 0.142, 0.045), "Pants", leg_bones, bevel=0.004, power=6.0)
+    ellipsoid(f"{side}Snap", ((ox + 0.014) * s, 0.004, 0.712), (0.003, 0.007, 0.007), "Metal", [f"{side}UpLeg"], seg=10, rings=6)
+    box(f"{side}BackPocket", (0.085 * s, 0.118, 0.905), (0.080, 0.006, 0.085), "PantsDk", TORSO_BONES + leg_bones[1:], bevel=0.004,
+        allow=lambda b, p: torso_allow(b, p) if b in TORSO_BONES else True, power=5.0)
+    # high-top sneakers (black/white colour blocking, no brand marks)
+    fx = 0.095 * s; fb = [f"{side}Foot", f"{side}ToeBase"]
+    UPPER = [  # y, z centre, half width, half height, material of the segment BELOW (heel -> toe)
+        (0.104, 0.074, 0.036, 0.046, "ShoeBlack"), (0.090, 0.078, 0.050, 0.064, "ShoeBlack"), (0.050, 0.074, 0.054, 0.066, "ShoeBlack"),
+        (0.012, 0.068, 0.055, 0.060, "ShoeWhite"), (-0.040, 0.060, 0.055, 0.050, "ShoeWhite"), (-0.084, 0.053, 0.054, 0.040, "ShoeWhite"),
+        (-0.112, 0.047, 0.052, 0.034, "ShoeBlack"), (-0.142, 0.041, 0.046, 0.027, "ShoeBlack"), (-0.164, 0.036, 0.032, 0.018, "ShoeBlack"),
+    ]
+    loft(f"{side}Upper", [((fx, u[0], u[1]), u[2], u[3]) for u in UPPER], [u[4] for u in UPPER[1:]], fb, ref_up=(0, 0, 1), segs=20, power=6.0)
+    SOLE = [(0.108, 0.040), (0.090, 0.052), (0.040, 0.056), (-0.030, 0.057), (-0.100, 0.056), (-0.145, 0.050), (-0.172, 0.032)]
+    loft(f"{side}Midsole", [((fx, y, 0.023), w + 0.002, 0.016) for y, w in SOLE], ["ShoeWhite"] * 6, fb, ref_up=(0, 0, 1), segs=20, power=6.0)
+    loft(f"{side}Outsole", [((fx, y, 0.009), w + 0.004, 0.009) for y, w in SOLE], ["ShoeBlack"] * 6, fb, ref_up=(0, 0, 1), segs=20, power=6.0)
+    box(f"{side}Tongue", (fx, -0.030, 0.124), (0.046, 0.060, 0.030), "ShoeBlack", fb, rot=(-0.45, 0, 0), bevel=0.010)
+    COLLAR = [((fx, 0.020, 0.090), 0.056, 0.066), ((fx, 0.018, 0.135), 0.062, 0.070), ((fx, 0.016, 0.180), 0.064, 0.068)]
+    loft(f"{side}Collar", COLLAR, ["ShoeBlack", "ShoeBlack"], [f"{side}Leg", f"{side}Foot"], ref_up=(0, 1, 0), segs=20, power=6.0)
+    for k in range(5):  # white laces crossing the throat
+        y = -0.088 + k * 0.019; z = 0.088 + k * 0.0085
+        box(f"{side}Lace{k}", (fx, y, z), (0.050, 0.007, 0.006), "ShoeWhite", fb, rot=(-0.45, 0, 0.18 * (1 if k % 2 else -1)), bevel=0.002)
     # palm (back of hand faces +Z in T-pose)
     loft(f"{side}Palm", [((0.712 * s, 0.0, 1.448), 0.030, 0.022), ((0.745 * s, -0.002, 1.448), 0.034, 0.018),
                         ((0.790 * s, -0.001, 1.448), 0.041, 0.016), ((0.832 * s, 0.000, 1.447), 0.042, 0.0135),
@@ -361,6 +487,7 @@ for side, s in (("Left", 1), ("Right", -1)):
     loft(f"{side}Thumb", [(tuple(p), radii[i], radii[i] * 0.9) for i, p in enumerate(pts)], ["Skin"] * 3,
          [f"{side}Hand"] + [f"{side}HandThumb{i + 1}" for i in range(3)], ref_up=(0, 0, 1), segs=10, cap0=True, cap1=False, subdiv=1, power=8.0)
     ellipsoid(f"{side}ThumbTip", tuple(pts[-1]), (0.0098, 0.0098, 0.009), "Skin", [f"{side}HandThumb3"], seg=10, rings=6)
+
 
 # ------------------------------------------------------------------ join + armature
 bpy.ops.object.select_all(action="DESELECT")
@@ -499,12 +626,12 @@ def preview(prefix):
     scene.world = bpy.data.worlds.new("w"); scene.world.color = (0.55, 0.6, 0.65)
     cd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("PreviewCam", cd)
     scene.collection.objects.link(cam); scene.camera = cam
-    shots = [  # action, frame, ortho?, scale/lens, loc, target, tag
+    shots = [  # action, frame, ortho?, scale/lens, loc (or bone name), target (or camera offset), tag
         ("Idle", 0, True, 2.0, (0, -4, 0.92), (0, 0, 0.92), "front"),
-        ("Idle", 0, False, 50, (2.6, -3.2, 1.35), (0, 0, 0.9), "threequarter"),
-        ("Idle", 0, False, 85, (0.25, -0.75, 1.68), (0, -0.02, 1.665), "face"),
-        ("Run", 5, False, 70, "LeftHand", (0.35, -0.30, 0.10), "fist"),
-        ("Idle", 0, False, 70, "LeftHand", (0.30, -0.35, 0.05), "hand_idle"),
+        ("Idle", 0, True, 2.0, (4, 0, 0.92), (0, 0, 0.92), "side"),
+        ("Idle", 0, True, 2.0, (0, 4, 0.92), (0, 0, 0.92), "back"),
+        ("Idle", 0, False, 85, (0.30, -0.70, 1.67), (0, -0.01, 1.68), "face"),
+        ("Idle", 0, False, 70, "LeftFoot", (0.45, -0.55, 0.12), "shoes"),
         ("Walk", 8, True, 2.0, (4, 0, 0.92), (0, 0, 0.92), "walk_side"),
         ("Run", 5, True, 2.0, (4, 0, 0.92), (0, 0, 0.92), "run_side"),
     ]
@@ -525,7 +652,7 @@ def preview(prefix):
 
 if PREVIEW:
     os.makedirs(PREVIEW, exist_ok=True)
-    preview(os.path.join(PREVIEW, "protagonist_v2"))
+    preview(os.path.join(PREVIEW, "protagonist_v3"))
 
 # ------------------------------------------------------------------ export
 os.makedirs(os.path.dirname(os.path.abspath(OUT_BLEND)), exist_ok=True)
