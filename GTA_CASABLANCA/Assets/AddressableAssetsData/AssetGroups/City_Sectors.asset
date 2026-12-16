@@ -1,0 +1,280 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: City_Sectors
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: City_Sectors
+  m_GUID: 249282ff51de36349aad27292607dc81
+  m_SerializeEntries:
+  - m_GUID: 010e4e458efba7041bcf00a005df78c4
+    m_Address: City_X4_Y1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 082dded0f86865e4386b36fd0df3f1e9
+    m_Address: City_X5_Y0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 11a294f0c73f8c44eb259a6e73e2a62b
+    m_Address: City_X5_Y2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 17f28dc1dbceabf4da0aff89051e0dc8
+    m_Address: City_X0_Y5
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 18b5c572a86aaf945a888db23afceb2f
+    m_Address: City_X2_Y1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 205c8af7b39b40c4cbd8199bebf17caf
+    m_Address: City_X5_Y3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 24ee1b6037d66fd4db9cbf141b397fd0
+    m_Address: City_X2_Y4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2db2cc02fb01f0247936150bcc239a9d
+    m_Address: City_X1_Y0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 32624f7f54554db4ca57798d17458719
+    m_Address: City_X0_Y3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 37577b74d7ce6d542b626e2a254ed407
+    m_Address: City_X1_Y5
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 49c512995f6c6594788147c8a0bd71d4
+    m_Address: City_X4_Y2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4b779a6afec554b469ca380192352bdd
+    m_Address: City_X3_Y4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6441d4be7cf06584cac8eeddc4ba090a
+    m_Address: City_X1_Y3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 683669b86b1ef834ba5e982eeedba506
+    m_Address: City_X0_Y1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 72df91c00ca06a148a46bba74bffcec8
+    m_Address: City_X4_Y3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 74d54593a2062954e8ba3b1cd60be0c6
+    m_Address: City_X0_Y0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 784a056766573134d8eab4431984b2b5
+    m_Address: City_X3_Y1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 79dd971e5b371d743b78b48e87910c77
+    m_Address: City_X3_Y3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8102a316f4f240e42af16812d3d733d7
+    m_Address: City_X2_Y3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8f839a24e8158844db94302267cc047d
+    m_Address: City_X1_Y4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8ffb107bc18038541870e259f5622ec1
+    m_Address: City_X0_Y2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a1964aff1b9f7a74b8c19541c6646af4
+    m_Address: City_X2_Y2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: b9fa849793d8d6642847aec2e5573769
+    m_Address: City_X5_Y4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: baec2af8f9f5598449e1bb00d4aa2647
+    m_Address: City_X1_Y1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c215d3669ed4d7f42b0552b999e36ab5
+    m_Address: City_X3_Y0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cf4d46a455f287f4d840dfe3e9d42031
+    m_Address: City_X4_Y4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d1bffce2ed6fd2b4aa5d966f0db26f27
+    m_Address: City_X5_Y1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d62dca767d5987242a0d14c5e3aaf0d8
+    m_Address: City_X1_Y2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d9e994104382bae41bc8f0b97b3a5a01
+    m_Address: City_X2_Y5
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: da6bd48b4c3010443a5dc29cb19443b6
+    m_Address: City_X3_Y5
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e779ec52aa21e7d44ae20605e6f7b8a9
+    m_Address: City_X2_Y0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f299cd07980925e49b7683e0b0185d73
+    m_Address: City_X5_Y5
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f8fff0a76e624a348875420707729cf5
+    m_Address: City_X3_Y2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: f95ed62b9a2b7da489c2bbdb2024b889
+    m_Address: City_X0_Y4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fa6e292c79a52fe4996d3e3af73f3ac9
+    m_Address: City_X4_Y5
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fc16f54df1c8d8a4b91c161209dbd001
+    m_Address: City_X4_Y0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - sector
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 55bbc708f7fab0443ba95141e17ec868, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 61b32ad00f23085488e0bd8f03219c31, type: 2}
+    - {fileID: 11400000, guid: 036000b4238e3aa48b1232b1bf7f8d3f, type: 2}
+    m_SchemaDisplayOrder:
+    - City_Sectors_BundledAssetGroupSchema
+    - City_Sectors_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

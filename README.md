@@ -8,10 +8,10 @@ Projet original : aucun asset, nom de personnage ou contenu d'un jeu existant n'
 | Moteur | Unity **6000.6.8f1** (Unity 6.6) — voir « Version de Unity » |
 | Rendu | Universal Render Pipeline 17.6 (profil PC) |
 | Plateforme | PC Windows (consoles prévues plus tard) |
-| Carte | Export gen-map de Casablanca (OSM + Copernicus DEM), 16 × 16 km, 64 tuiles de 2 km |
-| État | Fondations + **personnage jouable** (marche, course, saut, caméra 3e personne) dans 6 tuiles de la ville |
+| Monde | **Casablanca fictive** 3 × 3 km générée par code (quartiers, médina, Corniche, port, mosquée), streamée par secteurs de 500 m |
+| État | Fondations + personnage jouable + **ville v1** (routes, ~9 800 bâtiments, props, collisions) |
 
-![Centre-ville de Casablanca dans Unity](Docs/Screenshots/casablanca_downtown_hassan2.png)
+![La Casablanca fictive vue du ciel](Docs/Screenshots/city_aerial.png)
 
 ## Organisation du dépôt
 
@@ -30,10 +30,10 @@ GTA Casablanca/                 ← racine du dépôt Git
 
 1. Installer Unity **6000.6.8f1** via Unity Hub (ou `unity install 6000.6.8f1`).
 2. Ouvrir le dossier `GTA_CASABLANCA` (premier import : plusieurs minutes, ~3 Go de cache `Library/`).
-3. Ouvrir `Assets/_Project/Scenes/Casablanca_Map.unity` : les secteurs importés s'ouvrent automatiquement
+3. Ouvrir `Assets/_Project/Scenes/City_Main.unity` : les secteurs proches du spawn s'ouvrent automatiquement
    (édition multi-scènes, désactivable dans **GTA ▸ World ▸ Auto-open Sectors**).
-4. **Play** depuis `Bootstrap` pour le flux complet (Bootstrap → Menu → Carte), ou directement depuis `Casablanca_Map`
-   (le joueur apparaît Place Mohammed V) ou `Player_Test`.
+4. **Play** depuis `Bootstrap` pour le flux complet (Bootstrap → Menu → Ville), ou directement depuis `City_Main`
+   (le joueur apparaît sur la place centrale de la ville) ou `Player_Test`.
 
 ### Commandes
 
@@ -48,19 +48,33 @@ GTA Casablanca/                 ← racine du dépôt Git
 
 ![Le protagoniste dans le centre-ville](Docs/Screenshots/player_v2_downtown_portrait.png)
 
-## Importer d'autres tuiles (tuile par tuile)
+## La ville : Casablanca fictive
 
-La carte source reste dans `Gen-map_export/`. Pour ajouter un quartier :
+Comme Los Santos pour Los Angeles : une ville **originale** inspirée de Casablanca, pensée pour le jeu (3 × 3 km).
 
-- Menu **GTA ▸ World ▸ Import Central Sectors**, ou
-- via la CLI : `unity command script eval --code "GTA.Editor.MapSectorImporter.ImportSector(2,4)"`
+| Quartier | Contenu |
+|---|---|
+| Centre | damier art déco (4-8 étages, balcons, corniches, boutiques à auvents), deux boulevards de palmiers, **place centrale** avec fontaine |
+| Médina | vieille ville fortifiée (remparts, 4 portes), ruelles pavées, maisons blanches à portes arquées, moucharabiehs, échoppes |
+| Corniche | boulevard, promenade de palmiers, plage, **grande mosquée** (création originale) sur presqu'île |
+| Affaires | tours de verre, dont deux tours jumelles |
+| Villas | villas blanches à jardins et palmiers sur la côte ouest |
+| Maârif / Populaire | immeubles résidentiels (volets roulants, climatiseurs, balcons), rues commerçantes, deux parcs |
+| Industriel / Port | entrepôts, quais, trois jetées, parcs à conteneurs ; rocade autoroutière sud et est |
 
-Chaque import copie le GLB dans `Assets/_Project/Art/Environment/Casablanca_Map/Tiles/`, crée la scène
-`Scenes/Sectors/Sector_Xc_Yr.unity` (orientation vérifiée, colliders, layers, flags statiques), l'enregistre dans
-Addressables et met à jour `Settings/World/Casablanca_World.asset`. Puis commit + push de la tuile.
+**Fonctionnement** : le plan entier est calculé à partir d'une graine (`CityLayoutGenerator`, même graine = même ville).
+Chaque scène-secteur (`City_Xc_Yr`, 36 × 500 m) ne contient qu'un composant `CitySector` qui construit routes, trottoirs,
+bâtiments, props et collisions quand le streaming la charge (calcul en arrière-plan, création étalée sur plusieurs images).
+Une **silhouette lointaine** de toute la ville (`CitySkyline`) reste toujours affichée. Rien de généré n'est stocké :
+le dépôt reste léger et la ville se modifie en changeant le code.
 
-Tuiles importées : **X3_Y3, X4_Y3, X3_Y4, X4_Y4** (centre géométrique) et **X2_Y5, X2_Y6** (centre-ville,
-Twin Center, Place Mohammed V, ancienne Médina, Mosquée Hassan II, front de mer).
+Reconstruire après modification : **GTA ▸ City ▸ Build City** (atlas de façades, matériaux, props, secteurs, scène `City_Main`).
+
+| Place centrale | Médina | Corniche et mosquée | Quartier populaire |
+|---|---|---|---|
+| ![](Docs/Screenshots/city_place2.png) | ![](Docs/Screenshots/city_medina.png) | ![](Docs/Screenshots/city_corniche.png) | ![](Docs/Screenshots/city_populaire2.png) |
+
+L'ancienne carte OSM (`Casablanca_Map`, tuiles gen-map) reste dans le projet comme référence mais n'est plus jouée.
 
 ## Le protagoniste
 

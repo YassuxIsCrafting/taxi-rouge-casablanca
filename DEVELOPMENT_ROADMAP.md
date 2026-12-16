@@ -8,14 +8,24 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 - Carte gen-map : 6 tuiles importées, scènes secteur, Addressables, streaming testé en Play Mode.
 
 ## Phase 1 — La ville jouable à pied
-- Importer progressivement les 58 tuiles restantes (priorité : X1_Y5, X2_Y4, X2_Y3, X1_Y4 = quartiers les plus denses ; X3_Y6 = port).
-- Vérifier la continuité des routes aux bords de tuiles (coutures terrain/routes) et corriger dans Blender si besoin.
+- ~~Importer les tuiles OSM~~ : remplacé par la ville fictive générée (décision du 2026-12-16).
 - ✅ Personnage 3e personne : CharacterController, Cinemachine 3, Input System (clavier/souris + manette),
   marche/course/saut, Animator Humanoid ; joueur = `StreamingTarget` ; spawn Place Mohammed V.
 - ✅ Personnage v2 : corps continu et skinning lissé, mains articulées (doigts), visage détaillé, IK des pieds, caméra recentrée.
 - Personnage, suite : textures (tissu, peau, denim) et normal maps, animations plus riches (démarrage/arrêt, virages,
   atterrissage, accroupi, interactions), expressions faciales, variantes de tenue, PNJ dérivés du même générateur.
 - Bake de l'occlusion par secteur ; mesure des performances (cible : 60 fps en 1080p sur GPU milieu de gamme).
+
+## Ville fictive v1 ✅ (2026-12-16)
+- Casablanca fictive 3 × 3 km générée par code, 9 quartiers, médina, Corniche, port, mosquée, ~9 800 bâtiments, streaming 36 secteurs.
+
+## Ville v2 (prochaine)
+- Variété : plus de tuiles de façade par style, bâtiments d'angle à pans coupés, rez-de-chaussée à arcades, enseignes sans marques.
+- Médina : terrasses, linge, petites mosquées de quartier, souks couverts ; portes d'entrée praticables.
+- Côte : vagues/shader d'eau, parasols, phare ; port : grues et navires.
+- Routes : courbes (Corniche, échangeurs), feux tricolores, panneaux, rond-points ; graphe de voies pour le trafic.
+- Performances : LOD par bâtiment, occlusion, création des maillages via MeshData/Jobs pour supprimer les dernières saccades.
+- Nuit : fenêtres éclairées (émission dans l'atlas), éclairage public.
 
 ## Phase 2 — Qualité visuelle de la ville
 - Découper les bâtiments fusionnés par `_FEATURE_ID` (features.json) → un objet par bâtiment, LODGroup, culling fin.

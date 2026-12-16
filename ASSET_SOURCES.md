@@ -30,6 +30,21 @@ Tout asset externe ajouté au projet **doit** être listé ici avec sa source, s
 
 Texte complet d'origine : [`Gen-map_export/LICENSE_CREDITS.txt`](Gen-map_export/LICENSE_CREDITS.txt).
 
+## 1 bis. Textures photo CC0 — ambientCG
+
+Licence **CC0 1.0** (domaine public, aucune attribution obligatoire) — https://ambientcg.com (téléchargées le 2026-12-16,
+résolution 1K JPG ; seules les cartes Color, NormalGL, Roughness et AmbientOcclusion sont conservées).
+
+| Asset ambientCG | Usage | Dossier |
+|---|---|---|
+| Asphalt031 | routes | `Art/City/Textures/CC0/Asphalt031` |
+| Concrete034 | trottoirs, bordures, toits, quais, façades modernes | `…/Concrete034` |
+| PaintedPlaster017 | base des façades (enduit blanc), remparts | `…/PaintedPlaster017` |
+| PavingStones138 | ruelles de la médina, places, esplanades | `…/PavingStones138` |
+| Ground054 | plage, campagne lointaine | `…/Ground054` |
+| Grass004 | parcs, jardins, terre-pleins | `…/Grass004` |
+| RoofingTiles006 | (réserve : toits de tuiles) | `…/RoofingTiles006` |
+
 ## 2. Packages Unity (Unity Package Manager, registre officiel Unity)
 
 | Package | Version | Licence |
@@ -49,6 +64,9 @@ Texte complet d'origine : [`Gen-map_export/LICENSE_CREDITS.txt`](Gen-map_export/
 |---|---|---|
 | `Art/Materials/MapOverrides/OSM_Water.mat` | créé par script (`MapSectorImporter`) | propriété du projet |
 | `Art/Characters/Protagonist/Protagonist.fbx` (v3 : ~81k triangles, rig 51 os avec doigts, 5 animations, 20 matériaux) | généré par `Tools/Blender/build_protagonist.py` (Blender 5.2), aucun asset tiers | propriété du projet |
+| `Art/City/Props/*.fbx` (palmier, lampadaire, ficus, fontaine, conteneur, banc, **mosquée**) | générés par `Tools/Blender/build_city_props.py` | propriété du projet (mosquée : création originale, non copie d'un édifice existant) |
+| `Art/City/Textures/Facades/*.png` (atlas de façades, silhouette) | générés par `FacadeTextureGenerator` sur les photos CC0 ci-dessus | propriété du projet |
+| Ville (plan, bâtiments, routes) | générée par `CityLayoutGenerator` | propriété du projet — ville fictive, aucune enseigne ni marque réelle |
 | `Docs/Reference/protagonist_reference.webp` | planche fournie par le propriétaire du projet (référence visuelle uniquement, non incluse dans le jeu) | voir note ci-dessous |
 | `Tools/Blender/output/Protagonist.blend` | source Blender du personnage | propriété du projet |
 | `Animations/Protagonist.controller`, `Prefabs/Characters/Player.prefab` | générés par `PlayerSetup` | propriété du projet |

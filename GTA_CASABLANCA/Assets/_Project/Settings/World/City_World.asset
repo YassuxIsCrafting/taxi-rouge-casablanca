@@ -1,0 +1,420 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ff179f489628fc458ec676d338e6bbd, type: 3}
+  m_Name: City_World
+  m_EditorClassIdentifier: GTA.World::GTA.World.WorldSectorGrid
+  cityName: Casablanca (fictional)
+  geoReference:
+    originLatitude: 33.5624
+    originLongitude: -7.59114
+  sectorSize: 500
+  areaMin: {x: -1500, y: -1500}
+  columns: 6
+  rows: 6
+  attribution: 'Original fictional city. Textures: ambientCG (CC0).'
+  sectors:
+  - col: 0
+    row: 0
+    boundsMin: {x: -1500, y: -1500}
+    boundsMax: {x: -1000, y: -1000}
+    imported: 1
+    sceneAddress: City_X0_Y0
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X0_Y0.unity
+    buildings: 299
+    roads: 10
+    trees: 450
+    sceneName: City_X0_Y0
+  - col: 0
+    row: 1
+    boundsMin: {x: -1500, y: -1000}
+    boundsMax: {x: -1000, y: -500}
+    imported: 1
+    sceneAddress: City_X0_Y1
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X0_Y1.unity
+    buildings: 337
+    roads: 10
+    trees: 495
+    sceneName: City_X0_Y1
+  - col: 0
+    row: 2
+    boundsMin: {x: -1500, y: -500}
+    boundsMax: {x: -1000, y: 0}
+    imported: 1
+    sceneAddress: City_X0_Y2
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X0_Y2.unity
+    buildings: 109
+    roads: 12
+    trees: 373
+    sceneName: City_X0_Y2
+  - col: 0
+    row: 3
+    boundsMin: {x: -1500, y: 0}
+    boundsMax: {x: -1000, y: 500}
+    imported: 1
+    sceneAddress: City_X0_Y3
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X0_Y3.unity
+    buildings: 31
+    roads: 11
+    trees: 331
+    sceneName: City_X0_Y3
+  - col: 0
+    row: 4
+    boundsMin: {x: -1500, y: 500}
+    boundsMax: {x: -1000, y: 1000}
+    imported: 1
+    sceneAddress: City_X0_Y4
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X0_Y4.unity
+    buildings: 49
+    roads: 7
+    trees: 346
+    sceneName: City_X0_Y4
+  - col: 0
+    row: 5
+    boundsMin: {x: -1500, y: 1000}
+    boundsMax: {x: -1000, y: 1500}
+    imported: 1
+    sceneAddress: City_X0_Y5
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X0_Y5.unity
+    buildings: 0
+    roads: 5
+    trees: 105
+    sceneName: City_X0_Y5
+  - col: 1
+    row: 0
+    boundsMin: {x: -1000, y: -1500}
+    boundsMax: {x: -500, y: -1000}
+    imported: 1
+    sceneAddress: City_X1_Y0
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X1_Y0.unity
+    buildings: 284
+    roads: 10
+    trees: 460
+    sceneName: City_X1_Y0
+  - col: 1
+    row: 1
+    boundsMin: {x: -1000, y: -1000}
+    boundsMax: {x: -500, y: -500}
+    imported: 1
+    sceneAddress: City_X1_Y1
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X1_Y1.unity
+    buildings: 310
+    roads: 10
+    trees: 514
+    sceneName: City_X1_Y1
+  - col: 1
+    row: 2
+    boundsMin: {x: -1000, y: -500}
+    boundsMax: {x: -500, y: 0}
+    imported: 1
+    sceneAddress: City_X1_Y2
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X1_Y2.unity
+    buildings: 107
+    roads: 14
+    trees: 376
+    sceneName: City_X1_Y2
+  - col: 1
+    row: 3
+    boundsMin: {x: -1000, y: 0}
+    boundsMax: {x: -500, y: 500}
+    imported: 1
+    sceneAddress: City_X1_Y3
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X1_Y3.unity
+    buildings: 30
+    roads: 14
+    trees: 324
+    sceneName: City_X1_Y3
+  - col: 1
+    row: 4
+    boundsMin: {x: -1000, y: 500}
+    boundsMax: {x: -500, y: 1000}
+    imported: 1
+    sceneAddress: City_X1_Y4
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X1_Y4.unity
+    buildings: 35
+    roads: 7
+    trees: 315
+    sceneName: City_X1_Y4
+  - col: 1
+    row: 5
+    boundsMin: {x: -1000, y: 1000}
+    boundsMax: {x: -500, y: 1500}
+    imported: 1
+    sceneAddress: City_X1_Y5
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X1_Y5.unity
+    buildings: 0
+    roads: 4
+    trees: 105
+    sceneName: City_X1_Y5
+  - col: 2
+    row: 0
+    boundsMin: {x: -500, y: -1500}
+    boundsMax: {x: 0, y: -1000}
+    imported: 1
+    sceneAddress: City_X2_Y0
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X2_Y0.unity
+    buildings: 398
+    roads: 14
+    trees: 375
+    sceneName: City_X2_Y0
+  - col: 2
+    row: 1
+    boundsMin: {x: -500, y: -1000}
+    boundsMax: {x: 0, y: -500}
+    imported: 1
+    sceneAddress: City_X2_Y1
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X2_Y1.unity
+    buildings: 489
+    roads: 16
+    trees: 423
+    sceneName: City_X2_Y1
+  - col: 2
+    row: 2
+    boundsMin: {x: -500, y: -500}
+    boundsMax: {x: 0, y: 0}
+    imported: 1
+    sceneAddress: City_X2_Y2
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X2_Y2.unity
+    buildings: 358
+    roads: 14
+    trees: 486
+    sceneName: City_X2_Y2
+  - col: 2
+    row: 3
+    boundsMin: {x: -500, y: 0}
+    boundsMax: {x: 0, y: 500}
+    imported: 1
+    sceneAddress: City_X2_Y3
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X2_Y3.unity
+    buildings: 309
+    roads: 9
+    trees: 515
+    sceneName: City_X2_Y3
+  - col: 2
+    row: 4
+    boundsMin: {x: -500, y: 500}
+    boundsMax: {x: 0, y: 1000}
+    imported: 1
+    sceneAddress: City_X2_Y4
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X2_Y4.unity
+    buildings: 1024
+    roads: 5
+    trees: 53
+    sceneName: City_X2_Y4
+  - col: 2
+    row: 5
+    boundsMin: {x: -500, y: 1000}
+    boundsMax: {x: 0, y: 1500}
+    imported: 1
+    sceneAddress: City_X2_Y5
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X2_Y5.unity
+    buildings: 28
+    roads: 1
+    trees: 93
+    sceneName: City_X2_Y5
+  - col: 3
+    row: 0
+    boundsMin: {x: 0, y: -1500}
+    boundsMax: {x: 500, y: -1000}
+    imported: 1
+    sceneAddress: City_X3_Y0
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X3_Y0.unity
+    buildings: 588
+    roads: 12
+    trees: 309
+    sceneName: City_X3_Y0
+  - col: 3
+    row: 1
+    boundsMin: {x: 0, y: -1000}
+    boundsMax: {x: 500, y: -500}
+    imported: 1
+    sceneAddress: City_X3_Y1
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X3_Y1.unity
+    buildings: 700
+    roads: 13
+    trees: 378
+    sceneName: City_X3_Y1
+  - col: 3
+    row: 2
+    boundsMin: {x: 0, y: -500}
+    boundsMax: {x: 500, y: 0}
+    imported: 1
+    sceneAddress: City_X3_Y2
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X3_Y2.unity
+    buildings: 412
+    roads: 16
+    trees: 494
+    sceneName: City_X3_Y2
+  - col: 3
+    row: 3
+    boundsMin: {x: 0, y: 0}
+    boundsMax: {x: 500, y: 500}
+    imported: 1
+    sceneAddress: City_X3_Y3
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X3_Y3.unity
+    buildings: 297
+    roads: 10
+    trees: 593
+    sceneName: City_X3_Y3
+  - col: 3
+    row: 4
+    boundsMin: {x: 0, y: 500}
+    boundsMax: {x: 500, y: 1000}
+    imported: 1
+    sceneAddress: City_X3_Y4
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X3_Y4.unity
+    buildings: 399
+    roads: 15
+    trees: 483
+    sceneName: City_X3_Y4
+  - col: 3
+    row: 5
+    boundsMin: {x: 0, y: 1000}
+    boundsMax: {x: 500, y: 1500}
+    imported: 1
+    sceneAddress: City_X3_Y5
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X3_Y5.unity
+    buildings: 18
+    roads: 6
+    trees: 103
+    sceneName: City_X3_Y5
+  - col: 4
+    row: 0
+    boundsMin: {x: 500, y: -1500}
+    boundsMax: {x: 1000, y: -1000}
+    imported: 1
+    sceneAddress: City_X4_Y0
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X4_Y0.unity
+    buildings: 610
+    roads: 12
+    trees: 298
+    sceneName: City_X4_Y0
+  - col: 4
+    row: 1
+    boundsMin: {x: 500, y: -1000}
+    boundsMax: {x: 1000, y: -500}
+    imported: 1
+    sceneAddress: City_X4_Y1
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X4_Y1.unity
+    buildings: 714
+    roads: 13
+    trees: 373
+    sceneName: City_X4_Y1
+  - col: 4
+    row: 2
+    boundsMin: {x: 500, y: -500}
+    boundsMax: {x: 1000, y: 0}
+    imported: 1
+    sceneAddress: City_X4_Y2
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X4_Y2.unity
+    buildings: 297
+    roads: 16
+    trees: 327
+    sceneName: City_X4_Y2
+  - col: 4
+    row: 3
+    boundsMin: {x: 500, y: 0}
+    boundsMax: {x: 1000, y: 500}
+    imported: 1
+    sceneAddress: City_X4_Y3
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X4_Y3.unity
+    buildings: 124
+    roads: 11
+    trees: 307
+    sceneName: City_X4_Y3
+  - col: 4
+    row: 4
+    boundsMin: {x: 500, y: 500}
+    boundsMax: {x: 1000, y: 1000}
+    imported: 1
+    sceneAddress: City_X4_Y4
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X4_Y4.unity
+    buildings: 133
+    roads: 9
+    trees: 318
+    sceneName: City_X4_Y4
+  - col: 4
+    row: 5
+    boundsMin: {x: 500, y: 1000}
+    boundsMax: {x: 1000, y: 1500}
+    imported: 1
+    sceneAddress: City_X4_Y5
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X4_Y5.unity
+    buildings: 10
+    roads: 3
+    trees: 46
+    sceneName: City_X4_Y5
+  - col: 5
+    row: 0
+    boundsMin: {x: 1000, y: -1500}
+    boundsMax: {x: 1500, y: -1000}
+    imported: 1
+    sceneAddress: City_X5_Y0
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X5_Y0.unity
+    buildings: 518
+    roads: 12
+    trees: 253
+    sceneName: City_X5_Y0
+  - col: 5
+    row: 1
+    boundsMin: {x: 1000, y: -1000}
+    boundsMax: {x: 1500, y: -500}
+    imported: 1
+    sceneAddress: City_X5_Y1
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X5_Y1.unity
+    buildings: 620
+    roads: 13
+    trees: 308
+    sceneName: City_X5_Y1
+  - col: 5
+    row: 2
+    boundsMin: {x: 1000, y: -500}
+    boundsMax: {x: 1500, y: 0}
+    imported: 1
+    sceneAddress: City_X5_Y2
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X5_Y2.unity
+    buildings: 181
+    roads: 12
+    trees: 209
+    sceneName: City_X5_Y2
+  - col: 5
+    row: 3
+    boundsMin: {x: 1000, y: 0}
+    boundsMax: {x: 1500, y: 500}
+    imported: 1
+    sceneAddress: City_X5_Y3
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X5_Y3.unity
+    buildings: 5
+    roads: 6
+    trees: 140
+    sceneName: City_X5_Y3
+  - col: 5
+    row: 4
+    boundsMin: {x: 1000, y: 500}
+    boundsMax: {x: 1500, y: 1000}
+    imported: 1
+    sceneAddress: City_X5_Y4
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X5_Y4.unity
+    buildings: 2
+    roads: 2
+    trees: 57
+    sceneName: City_X5_Y4
+  - col: 5
+    row: 5
+    boundsMin: {x: 1000, y: 1000}
+    boundsMax: {x: 1500, y: 1500}
+    imported: 1
+    sceneAddress: City_X5_Y5
+    scenePath: Assets/_Project/Scenes/CitySectors/City_X5_Y5.unity
+    buildings: 0
+    roads: 1
+    trees: 0
+    sceneName: City_X5_Y5

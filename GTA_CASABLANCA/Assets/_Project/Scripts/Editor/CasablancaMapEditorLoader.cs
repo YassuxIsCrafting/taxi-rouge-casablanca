@@ -1,45 +1,63 @@
 using System.IO;
-using GTA.Core;
 using GTA.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace GTA.Editor
 {
     /// <summary>
-    /// Multi-scene editing: when Casablanca_Map is opened in the Editor, the imported sector scenes are opened
-    /// additively so the real city is visible and editable. At runtime the WorldStreamer adopts them, then
-    /// streams the others. Toggle with GTA/World/Auto-open Sectors.
+    /// Multi-scene editing for streamed worlds: when a scene containing a WorldStreamer is opened in the Editor, the sector
+    /// scenes near its PlayerSpawn (or all of them for small worlds) are opened additively so the world is visible.
+    /// At runtime the WorldStreamer adopts them, then streams the others. Toggle with GTA/World/Auto-open Sectors.
     /// </summary>
     [InitializeOnLoad]
     public static class CasablancaMapEditorLoader
     {
         const string PrefKey = "GTA.AutoOpenSectors";
-        const string MenuPath = "GTA/World/Auto-open Sectors with Casablanca_Map";
+        const string MenuPath = "GTA/World/Auto-open Sectors";
+        const float PreviewRadius = 700f;
 
         static CasablancaMapEditorLoader() => EditorSceneManager.sceneOpened += OnSceneOpened;
 
         static void OnSceneOpened(Scene scene, OpenSceneMode mode)
         {
-            if (mode != OpenSceneMode.Single || scene.name != SceneNames.CasablancaMap || !EditorPrefs.GetBool(PrefKey, true)) return;
+            if (mode != OpenSceneMode.Single || !EditorPrefs.GetBool(PrefKey, true)) return;
             if (BuildPipeline.isBuildingPlayer || EditorApplication.isPlayingOrWillChangePlaymode) return;
+            if (FindStreamer(scene) == null) return;
             EditorApplication.delayCall += OpenImportedSectors;
         }
 
-        [MenuItem("GTA/World/Open Imported Sectors", priority = 20)]
+        static WorldStreamer FindStreamer(Scene scene)
+        {
+            if (!scene.IsValid() || !scene.isLoaded) return null;
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                var s = root.GetComponentInChildren<WorldStreamer>(true);
+                if (s != null) return s;
+            }
+            return null;
+        }
+
+        [MenuItem("GTA/World/Open Nearby Sectors", priority = 20)]
         public static void OpenImportedSectors()
         {
-            var grid = AssetDatabase.LoadAssetAtPath<WorldSectorGrid>(ProjectSetup.WorldGridPath);
-            if (grid == null) return;
-            foreach (var s in grid.sectors)
+            var main = SceneManager.GetActiveScene();
+            var streamer = FindStreamer(main);
+            if (streamer == null || streamer.Grid == null) return;
+            Vector3 center = Vector3.zero;
+            var spawn = GameObject.FindGameObjectWithTag(GTA.Core.GameTags.SpawnPoint);
+            if (spawn != null) center = spawn.transform.position;
+            bool small = streamer.Grid.sectors.Count <= 9;
+            foreach (var s in streamer.Grid.sectors)
             {
-                if (!s.imported || !File.Exists(s.scenePath)) continue;
+                if (!s.imported || string.IsNullOrEmpty(s.scenePath) || !File.Exists(s.scenePath)) continue;
+                if (!small && s.DistanceTo(center) > PreviewRadius) continue;
                 var open = SceneManager.GetSceneByPath(s.scenePath);
                 if (!open.IsValid() || !open.isLoaded) EditorSceneManager.OpenScene(s.scenePath, OpenSceneMode.Additive);
             }
-            var map = SceneManager.GetSceneByName(SceneNames.CasablancaMap);
-            if (map.IsValid()) SceneManager.SetActiveScene(map);
+            SceneManager.SetActiveScene(main);
         }
 
         [MenuItem("GTA/World/Close Sector Scenes", priority = 21)]
@@ -48,7 +66,7 @@ namespace GTA.Editor
             for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
             {
                 var s = SceneManager.GetSceneAt(i);
-                if (s.name.StartsWith("Sector_")) EditorSceneManager.CloseScene(s, true);
+                if (s.name.StartsWith("Sector_") || s.name.StartsWith("City_X")) EditorSceneManager.CloseScene(s, true);
             }
         }
 

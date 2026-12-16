@@ -14,6 +14,7 @@
 |---|---|---|---|
 | `GTA.Core` | Scripts/Core | — | `GameBootstrap`, `ServiceLocator`, `EventBus`, `SceneLoader`, `ComponentPool<T>`, `SceneNames`, `GameLayers/GameTags` |
 | `GTA.World` | Scripts/World | Core, Addressables | `GeoReference` (WGS84 ⇄ local), `WorldSectorGrid`, `WorldStreamer`, `StreamingTarget`, `SectorRoot` |
+| `GTA.City` | Scripts/City | Core, World | `CityLayoutGenerator` (plan), `CitySectorBuilder` (géométrie), `CitySector`, `CitySkyline`, `CityConfig`, `MeshSink` |
 | `GTA.SaveSystem` | Scripts/SaveSystem | Core | `ISaveable`, `SaveManager` (slots JSON, écriture atomique, versionnée), `ISaveStorage` |
 | `GTA.Economy` | Scripts/Economy | Core | `Wallet` (dirhams, MAD) |
 | `GTA.Interaction` | Scripts/Interaction | Core | `IInteractable` |
@@ -83,6 +84,33 @@ Comme `EnsureServices()` tourne avant **n'importe quelle** première scène, cha
 | Pooling | `ComponentPool<T>` prêt pour PNJ, trafic, VFX |
 | Physique | pas de collisions statique↔statique, matrice des triggers, pas fixe 1/60 (véhicules) |
 
+## Ville procédurale (Casablanca fictive)
+
+```
+CityLayoutGenerator.Generate(seed)  ── données pures, déterministes (~0,3 s) ──►  CityLayout
+   routes de délimitation + quadrillage par quartier (lignes fixes aux boulevards traversants)
+   ResolveIntersections : aucune surface de route ne se chevauche (croisement : la route E-O possède le carré,
+                          la N-S est coupée ; T : la route continue possède le carré ; coin : la route E-O l'étend)
+   îlots = cellules entre routes ; parcelles en périmètre (centre, résidentiel), tours, villas, entrepôts, place, parcs
+   médina : partition récursive avec ruelles, remparts et 4 portes alignées sur les deux ruelles principales
+   côte : promenade, plage (talus dans l'eau), presqu'île de la mosquée, port à jetées, mobilier urbain
+CitySector (une scène par secteur de 500 m, 6 × 6)
+   Play Mode : CitySectorBuilder.Generate sur un thread de fond (C# pur, tangentes analytiques)
+               puis création étalée : colliders → un maillage par image → props par lots de 120
+   Éditeur   : construction synchrone en aperçu (HideFlags.DontSave : rien n'est sauvegardé dans la scène)
+CitySkyline (scène City_Main, toujours chargée) : volumes de tous les bâtiments avec texture de fenêtres répétée,
+   sol, routes, mer, campagne jusqu'à 6 km ; légèrement en retrait/plus bas que la géométrie détaillée
+```
+
+- **Façades** : atlas 1024×512 par style (`FacadeTextureGenerator`), 4 tuiles RDC + 4 tuiles d'étage, peints sur les
+  photos CC0 d'enduit/béton, carte de normales issue d'une carte de hauteur. Teintes = 5 matériaux par style.
+  Géométrie par travée (3,3 m × 3,2 m), RDC 4,2 m ; balcons art déco et corniches en 3D sur les faces côté rue ;
+  faces sur cour simplifiées ; acrotère, toit, réservoirs et climatiseurs.
+- **Collisions** : boîtes (bâtiments, trottoirs surélevés de 15 cm, terre-pleins, quais), props (troncs, lampadaires, mosquée).
+- **Layers** : sol/routes `Road`, bâtiments `Building`, props `Prop` (caméra et IK des pieds les prennent en compte).
+- **Chiffres (graine 1907)** : 115 routes, 607 îlots, 9 825 bâtiments, 11 123 props ; secteur du centre ≈ 300 bâtiments,
+  ≈ 380 000 sommets.
+
 ## Joueur (à pied)
 
 ```
@@ -144,7 +172,9 @@ dédiés, certification (suspend/resume). Aucun build console n'est possible san
 |---|---|
 | `Bootstrap` | point d'entrée (index 0), services, puis menu |
 | `MainMenu` | menu uGUI (Jouer, Test joueur, Test véhicules, Quitter) + attribution OSM |
-| `Casablanca_Map` | **scène principale du monde** : soleil, volume post-process, brouillard, WorldStreamer, caméra de dev, PlayerSpawn (posé au sol par raycast) |
+| `City_Main` | **scène principale du monde** (ville fictive) : soleil, volume, brouillard, WorldStreamer (650/950 m), CitySkyline, joueur + caméra |
+| `CitySectors/City_Xc_Yr` | 36 secteurs de 500 m (un `CitySector` chacun), Addressables groupe `City_Sectors` |
+| `Casablanca_Map` | *ancienne* carte OSM (référence, hors build) : soleil, volume post-process, brouillard, WorldStreamer, caméra de dev, PlayerSpawn (posé au sol par raycast) |
 | `Player_Test` | banc d'essai joueur (sol primitif de test 500 m — temporaire) |
 | `Vehicle_Test` | banc d'essai véhicules (sol primitif de test 2 km — temporaire) |
 | `Sectors/Sector_*` | une scène par tuile importée, chargée par Addressables |

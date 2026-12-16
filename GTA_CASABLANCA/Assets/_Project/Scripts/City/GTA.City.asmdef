@@ -1,0 +1,14 @@
+{
+    "name": "GTA.City",
+    "rootNamespace": "GTA.City",
+    "references": ["GTA.Core","GTA.World"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

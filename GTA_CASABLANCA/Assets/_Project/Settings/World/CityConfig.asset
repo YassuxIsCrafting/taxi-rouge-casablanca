@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d48e51b3216238a498f9b56c56f09be1, type: 3}
+  m_Name: CityConfig
+  m_EditorClassIdentifier: GTA.City::GTA.City.CityConfig
+  seed: 1907
+  sectorSize: 500
+  asphalt: {fileID: 2100000, guid: d567764d29f02af4e9dcebdc063f94ae, type: 2}
+  sidewalk: {fileID: 2100000, guid: 31aabaf1f6114a844bc6826aa3e3a3e4, type: 2}
+  concrete: {fileID: 2100000, guid: 9fba9f8596bcd5d49a970434685243c9, type: 2}
+  kerb: {fileID: 2100000, guid: 8953a059cacac614b9ed3944d9c41ca7, type: 2}
+  grass: {fileID: 2100000, guid: 8e616b50f559380429535f66d0797c23, type: 2}
+  cobbles: {fileID: 2100000, guid: 30b7ad1258f547c4e81e4d98da79d6d1, type: 2}
+  sand: {fileID: 2100000, guid: a2bef2167738c1b4491892b69fff9c61, type: 2}
+  plaza: {fileID: 2100000, guid: 3d514fc6a4073e34d95d5ce5d42ef6bd, type: 2}
+  docks: {fileID: 2100000, guid: 14d74db84e63d1e4b860130877bd5a5f, type: 2}
+  marking: {fileID: 2100000, guid: 2ccc22167c4724748bc3a7323939ef52, type: 2}
+  roof: {fileID: 2100000, guid: b129f472c727f5c418cf2e6d3cf0acf3, type: 2}
+  wall: {fileID: 2100000, guid: c35a4862ad31910498b16cbfb646e0e1, type: 2}
+  water: {fileID: 2100000, guid: fc5db0c01aec2fd4caaed7233c2bcfd9, type: 2}
+  skyline: {fileID: 2100000, guid: ee448f8386ccef34fb982d6815214caa, type: 2}
+  distantGround: {fileID: 2100000, guid: 48103e5e70f6d7a45b052fea26005cf9, type: 2}
+  distantRoad: {fileID: 2100000, guid: e4231866daffdad41a99b46e744988e1, type: 2}
+  facades:
+  - style: 0
+    tints:
+    - {fileID: 2100000, guid: eab33dbfe9c6dd446a796f3f893332b6, type: 2}
+    - {fileID: 2100000, guid: 8e49bbf9003b94547895bfb5bc10b2f8, type: 2}
+    - {fileID: 2100000, guid: 63ecfe250ec4deb449ea22df9ae02a55, type: 2}
+    - {fileID: 2100000, guid: a7aede9bf9c90c146b3253859c7aaff4, type: 2}
+    - {fileID: 2100000, guid: 7a132806f52786d40a7811b0c457e7bd, type: 2}
+  - style: 1
+    tints:
+    - {fileID: 2100000, guid: 4ba3b3cd6fa0f0c47960af25f41d9cab, type: 2}
+    - {fileID: 2100000, guid: cd936126ae56f5d43b7d2272afb9b37c, type: 2}
+    - {fileID: 2100000, guid: 736af08a1ef84964cb18d0a3121c70c1, type: 2}
+    - {fileID: 2100000, guid: cc0e11a70b16da0449c3c5013096fd36, type: 2}
+    - {fileID: 2100000, guid: cccf4c9529bf70244b9476502ce4bec7, type: 2}
+  - style: 2
+    tints:
+    - {fileID: 2100000, guid: 44628312c91713f40aee0b3a8e71f44c, type: 2}
+    - {fileID: 2100000, guid: 6686c716f65c12a44ba407dad8c63133, type: 2}
+    - {fileID: 2100000, guid: 99ea3c35bbf3d2f4792c73425e5df923, type: 2}
+    - {fileID: 2100000, guid: c060a867c99457b4bb6f811c142e01c9, type: 2}
+    - {fileID: 2100000, guid: 6a336ddf2cd5f12449e52e0f06d901a4, type: 2}
+  - style: 3
+    tints:
+    - {fileID: 2100000, guid: f2e7a9e4621c5d646a1907857c645ae1, type: 2}
+    - {fileID: 2100000, guid: 2b97797f90718fa40b0d7ce32ead74bf, type: 2}
+    - {fileID: 2100000, guid: cd37b76305322fa4493e027194e0fffc, type: 2}
+    - {fileID: 2100000, guid: 0de26375233f50648bac69fc229be8b9, type: 2}
+    - {fileID: 2100000, guid: 32e6d06700b87fa47af454a7a8944e51, type: 2}
+  props:
+  - kind: 0
+    mesh: {fileID: -7393208624950175828, guid: cbc2b20afdab893419e92d7ab1f127a8, type: 3}
+    materials:
+    - {fileID: 7082199631481524707, guid: cbc2b20afdab893419e92d7ab1f127a8, type: 3}
+    - {fileID: -7358002224587410250, guid: cbc2b20afdab893419e92d7ab1f127a8, type: 3}
+    colliders:
+    - m_Center: {x: 0, y: 4, z: 0}
+      m_Extent: {x: 0.3, y: 4, z: 0.3}
+  - kind: 1
+    mesh: {fileID: 3468755486377148355, guid: c0be1e3d8d9c26945b84eb5e8db558bc, type: 3}
+    materials:
+    - {fileID: 7466200513824444430, guid: c0be1e3d8d9c26945b84eb5e8db558bc, type: 3}
+    - {fileID: 4578542433915212542, guid: c0be1e3d8d9c26945b84eb5e8db558bc, type: 3}
+    colliders:
+    - m_Center: {x: 0, y: 3.5, z: 0}
+      m_Extent: {x: 0.15, y: 3.5, z: 0.15}
+  - kind: 2
+    mesh: {fileID: 7792950746103645144, guid: cf0c2077e4eb2d646b0600258eaeb425, type: 3}
+    materials:
+    - {fileID: 7941705591333875151, guid: cf0c2077e4eb2d646b0600258eaeb425, type: 3}
+    - {fileID: -5622206155633001841, guid: cf0c2077e4eb2d646b0600258eaeb425, type: 3}
+    colliders:
+    - m_Center: {x: 0, y: 1.5, z: 0}
+      m_Extent: {x: 0.25, y: 1.5, z: 0.25}
+  - kind: 3
+    mesh: {fileID: -7545831556655825222, guid: 53593e4a9153b324197e383a1a160da8, type: 3}
+    materials:
+    - {fileID: 5769191371402988765, guid: 53593e4a9153b324197e383a1a160da8, type: 3}
+    - {fileID: -5892356000116899586, guid: 53593e4a9153b324197e383a1a160da8, type: 3}
+    - {fileID: 7279147219002693579, guid: 53593e4a9153b324197e383a1a160da8, type: 3}
+    colliders:
+    - m_Center: {x: 0, y: 0.35, z: 0}
+      m_Extent: {x: 3.8, y: 0.35, z: 3.8}
+    - m_Center: {x: 0, y: 1.8, z: 0}
+      m_Extent: {x: 0.5, y: 1.2, z: 0.5}
+  - kind: 4
+    mesh: {fileID: -5685363115531012651, guid: 9a2f3f72ce1ed654e9dfce2c65e312ef, type: 3}
+    materials:
+    - {fileID: -782444006024778946, guid: 9a2f3f72ce1ed654e9dfce2c65e312ef, type: 3}
+    - {fileID: 1826593506533124831, guid: 9a2f3f72ce1ed654e9dfce2c65e312ef, type: 3}
+    colliders:
+    - m_Center: {x: -0, y: 1.3, z: -0}
+      m_Extent: {x: 1.22, y: 1.3, z: 6}
+  - kind: 5
+    mesh: {fileID: -1926403951900781465, guid: 40d94c23c60c1eb4a833924e658e5acb, type: 3}
+    materials:
+    - {fileID: -6173119892127118821, guid: 40d94c23c60c1eb4a833924e658e5acb, type: 3}
+    - {fileID: -4928992818687235776, guid: 40d94c23c60c1eb4a833924e658e5acb, type: 3}
+    colliders:
+    - m_Center: {x: 0, y: 0.4, z: 0}
+      m_Extent: {x: 0.95, y: 0.4, z: 0.3}
+  - kind: 6
+    mesh: {fileID: 100964029688215800, guid: 4d9147c2857bca84b80b2d2e6e60d332, type: 3}
+    materials:
+    - {fileID: 83596068838018576, guid: 4d9147c2857bca84b80b2d2e6e60d332, type: 3}
+    - {fileID: 2397292859539939164, guid: 4d9147c2857bca84b80b2d2e6e60d332, type: 3}
+    - {fileID: 6841804353489295386, guid: 4d9147c2857bca84b80b2d2e6e60d332, type: 3}
+    - {fileID: -6887978734338287663, guid: 4d9147c2857bca84b80b2d2e6e60d332, type: 3}
+    - {fileID: -2000812365368530429, guid: 4d9147c2857bca84b80b2d2e6e60d332, type: 3}
+    - {fileID: -83578973595619227, guid: 4d9147c2857bca84b80b2d2e6e60d332, type: 3}
+    colliders:
+    - m_Center: {x: -0, y: 0.6, z: -0}
+      m_Extent: {x: 60, y: 0.6, z: 45}
+    - m_Center: {x: -0, y: 9.2, z: -12}
+      m_Extent: {x: 45, y: 8, z: 25}
+    - m_Center: {x: -0, y: 1.5, z: 40}
+      m_Extent: {x: 50, y: 1.5, z: 0.6}
+    - m_Center: {x: 49.5, y: 1.5, z: 27}
+      m_Extent: {x: 0.6, y: 1.5, z: 13.5}
+    - m_Center: {x: -49.5, y: 1.5, z: 27}
+      m_Extent: {x: 0.6, y: 1.5, z: 13.5}
+    - m_Center: {x: -52, y: 33.2, z: 36}
+      m_Extent: {x: 6, y: 32, z: 6}

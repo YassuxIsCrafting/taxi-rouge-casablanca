@@ -18,9 +18,10 @@ namespace GTA.World
         public int buildings;
         public int roads;
         public int trees;
+        [Tooltip("Scene name override (empty = Sector_Xc_Yr).")] public string sceneName;
 
         public string Id => $"X{col}_Y{row}";
-        public string SceneName => $"Sector_{Id}";
+        public string SceneName => string.IsNullOrEmpty(sceneName) ? $"Sector_{Id}" : sceneName;
         public Vector2 Center => (boundsMin + boundsMax) * 0.5f;
 
         /// <summary>Planar distance from a world position to this sector's rectangle (0 when inside).</summary>

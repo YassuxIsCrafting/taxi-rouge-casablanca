@@ -5,7 +5,8 @@ namespace GTA.Core
     {
         public const string Bootstrap = "Bootstrap";
         public const string MainMenu = "MainMenu";
-        public const string CasablancaMap = "Casablanca_Map";
+        public const string CasablancaMap = "Casablanca_Map"; // legacy OSM import (kept for reference)
+        public const string CityMain = "City_Main";        // the fictional Casablanca (main playable world)
         public const string PlayerTest = "Player_Test";
         public const string VehicleTest = "Vehicle_Test";
     }

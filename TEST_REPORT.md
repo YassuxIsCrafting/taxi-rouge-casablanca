@@ -98,3 +98,21 @@ IK désactivée en course rapide (choix volontaire pour éviter les à-coups).
 
 Écarts assumés avec la planche : pas de logos sur les baskets (marque déposée), pas de textures (tissu, peau) ni de
 cheveux photoréalistes, visage stylisé. 81k triangles : à réduire avec un LOD pour les PNJ.
+
+---
+
+# Ajout : ville fictive v1 (2026-12-16)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 31 | Textures CC0 ambientCG (7) | ✅ archives ZIP valides, seules les images extraites (pas de .blend/.usdc) | contenu des archives listé |
+| 32 | Props Blender (7) | ✅ 84 à 2 676 triangles, rendus vérifiés | planche de contrôle |
+| 33 | Tests EditMode | ✅ **18/18** dont 6 sur la ville : déterminisme, tous les quartiers, **aucun chevauchement de routes**, **aucun bâtiment sur une route ni superposé**, spawn sur la terre, portes de la médina dégagées | `unity command test run` |
+| 34 | Bugs trouvés par ces tests et corrigés | ✅ 74 bâtiments sur le boulevard x = −520 (quadrillage ignorant un boulevard traversant) ; socle des tours jumelles chevauchant les tours | tests rouges puis verts |
+| 35 | Build City | ✅ 36 secteurs, City_Main, 22 matériaux, 4 atlas | sortie de `CitySetup.BuildAll` |
+| 36 | Play Mode City_Main | ✅ streaming de 11 secteurs autour du spawn, joueur posé sur le trottoir de la place, aucune erreur | journal `[WorldStreamer]` |
+| 37 | Visite (place, médina, Corniche/mosquée, affaires, populaire, vue aérienne) | ✅ | `Docs/Screenshots/city_*.png` |
+| 38 | Saccades de streaming | ⚠️ amélioré : 160 ms – 2,3 s → 48 – 150 ms (pic 300 ms) par secteur, mesuré dans l'éditeur | `CitySector.LastStats` |
+
+Limites : façades répétitives (4 tuiles par style), routes uniquement droites, pas de feux/panneaux, eau sans vagues,
+mosquée et props simples ; performances non mesurées en build autonome ; quelques saccades de 50 à 300 ms au chargement d'un secteur.

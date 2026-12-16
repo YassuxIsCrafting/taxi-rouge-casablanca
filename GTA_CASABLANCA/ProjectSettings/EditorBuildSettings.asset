@@ -12,8 +12,8 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/MainMenu.unity
     guid: c64bfb7f49b799749928f8091aaaad7a
   - enabled: 1
-    path: Assets/_Project/Scenes/Casablanca_Map.unity
-    guid: b974b39886cb7f445aefdcd52f5f6b78
+    path: Assets/_Project/Scenes/City_Main.unity
+    guid: 3ba7bf9714bc88b45bb71aa248371ec1
   - enabled: 1
     path: Assets/_Project/Scenes/Player_Test.unity
     guid: 87c918981c9561243b9ff58ccb05a907

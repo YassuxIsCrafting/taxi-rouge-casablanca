@@ -32,7 +32,7 @@ namespace GTA.Editor
         {
             var log = new List<string> { BuildAnimatorController(), BuildPrefab() };
             log.Add(PlaceInScene(SceneNames.PlayerTest, false));
-            log.Add(PlaceInScene(SceneNames.CasablancaMap, true));
+            if (File.Exists($"{ProjectSetup.ScenesDir}/{SceneNames.CityMain}.unity")) log.Add(PlaceInScene(SceneNames.CityMain, false));
             AssetDatabase.SaveAssets();
             return string.Join("\n", log);
         }
