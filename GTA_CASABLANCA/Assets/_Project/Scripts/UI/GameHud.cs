@@ -1,0 +1,198 @@
+using GTA.City;
+using GTA.Economy;
+using GTA.Missions;
+using GTA.Player;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace GTA.UI
+{
+    /// <summary>
+    /// In-game HUD, built in code on Start: money (top right), objective + meter (top centre), messages, a rotating
+    /// minimap drawn from the city plan with the player's arrow and the objective's blip (bottom left), the district
+    /// name under it, and the speed while driving (bottom right).
+    /// </summary>
+    public sealed class GameHud : MonoBehaviour
+    {
+        public CityConfig config;
+        public TaxiJob job;
+
+        const float MapSize = 300f, MetresShown = 420f, MapPxPerMetre = 0.2f;   // texture: 5 m per pixel
+        Text _money, _objective, _timer, _toast, _district, _speed;
+        RectTransform _mapImage, _arrow, _blip;
+        CityLayout _layout;
+        PlayerVehicleInteraction _player;
+        Transform _cam;
+        float _toastTime, _zoneCheck;
+        long _shownMoney = -1;
+
+        public string MoneyText => _money != null ? _money.text : "";
+        public string ObjectiveText => _objective != null ? _objective.text : "";
+        public string DistrictText => _district != null ? _district.text : "";
+        public string ToastText => _toast != null && _toast.enabled ? _toast.text : "";
+
+        void Start()
+        {
+            if (config != null) _layout = CityRuntime.GetLayout(config.seed);
+            Build();
+            if (job != null) job.Message += Toast;
+            PlayerMoney.Wallet.Changed += OnMoney;
+        }
+
+        void OnMoney(long o, long n) { if (n > o && _toast != null && job == null) Toast($"+{n - o} DH"); }
+
+        void OnDestroy() { if (job != null) job.Message -= Toast; PlayerMoney.Wallet.Changed -= OnMoney; }
+
+        public void Toast(string msg) { _toast.text = msg; _toast.enabled = true; _toastTime = 4f; }
+
+        // ---- layout ---------------------------------------------------------------------------------------
+
+        void Build()
+        {
+            var canvas = new GameObject("HUD Canvas", typeof(Canvas), typeof(CanvasScaler));
+            canvas.transform.SetParent(transform, false);
+            var c = canvas.GetComponent<Canvas>(); c.renderMode = RenderMode.ScreenSpaceOverlay; c.sortingOrder = 10;
+            var sc = canvas.GetComponent<CanvasScaler>(); sc.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            sc.referenceResolution = new Vector2(1920, 1080); sc.matchWidthOrHeight = 0.5f;
+            var root = canvas.transform;
+
+            _money = Label(root, "Money", new Vector2(1, 1), new Vector2(-40, -40), 46, TextAnchor.UpperRight, new Color(0.55f, 0.95f, 0.55f));
+            _objective = Label(root, "Objective", new Vector2(0.5f, 1), new Vector2(0, -40), 32, TextAnchor.UpperCenter, Color.white);
+            _timer = Label(root, "Timer", new Vector2(0.5f, 1), new Vector2(0, -90), 40, TextAnchor.UpperCenter, new Color(1f, 0.85f, 0.3f));
+            _toast = Label(root, "Toast", new Vector2(0.5f, 0.72f), Vector2.zero, 40, TextAnchor.MiddleCenter, new Color(1f, 0.9f, 0.5f));
+            _toast.enabled = false;
+            _speed = Label(root, "Speed", new Vector2(1, 0), new Vector2(-40, 40), 54, TextAnchor.LowerRight, Color.white);
+
+            // minimap
+            var frame = new GameObject("Minimap", typeof(RectTransform), typeof(Image), typeof(RectMask2D)).GetComponent<RectTransform>();
+            frame.SetParent(root, false);
+            frame.anchorMin = frame.anchorMax = frame.pivot = Vector2.zero;
+            frame.anchoredPosition = new Vector2(40, 80); frame.sizeDelta = new Vector2(MapSize, MapSize);
+            frame.GetComponent<Image>().color = new Color(0.12f, 0.2f, 0.32f, 0.9f);
+            var tex = _layout != null ? DrawMap(_layout) : Texture2D.grayTexture;
+            _mapImage = new GameObject("Map", typeof(RectTransform), typeof(RawImage)).GetComponent<RectTransform>();
+            _mapImage.SetParent(frame, false);
+            _mapImage.GetComponent<RawImage>().texture = tex;
+            _mapImage.anchorMin = _mapImage.anchorMax = new Vector2(0.5f, 0.5f);
+            float scale = MapSize / (MetresShown * MapPxPerMetre);
+            _mapImage.sizeDelta = new Vector2(tex.width, tex.height) * scale;
+            _blip = Dot(frame, "Blip", new Color(1f, 0.85f, 0.2f), 16f);
+            _arrow = Dot(frame, "Player", new Color(1f, 0.95f, 0.8f), 30f);
+            _arrow.GetComponent<Image>().sprite = Triangle();
+            _district = Label(root, "District", new Vector2(0, 0), new Vector2(40, 40), 28, TextAnchor.LowerLeft, Color.white);
+        }
+
+        static Text Label(Transform parent, string name, Vector2 anchor, Vector2 pos, int size, TextAnchor align, Color color)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Text), typeof(Shadow));
+            go.transform.SetParent(parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = rt.pivot = anchor; rt.anchoredPosition = pos; rt.sizeDelta = new Vector2(1100, 70);
+            var t = go.GetComponent<Text>();
+            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); t.fontSize = size; t.alignment = align; t.color = color;
+            t.horizontalOverflow = HorizontalWrapMode.Overflow; t.raycastTarget = false;
+            go.GetComponent<Shadow>().effectDistance = new Vector2(2, -2);
+            return t;
+        }
+
+        static RectTransform Dot(Transform parent, string name, Color color, float size)
+        {
+            var rt = new GameObject(name, typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
+            rt.SetParent(parent, false);
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f); rt.sizeDelta = new Vector2(size, size);
+            rt.GetComponent<Image>().color = color;
+            return rt;
+        }
+
+        static Sprite Triangle()
+        {
+            var t = new Texture2D(32, 32, TextureFormat.RGBA32, false);
+            for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++)
+                t.SetPixel(x, y, Mathf.Abs(x - 15.5f) < (31 - y) * 0.5f ? Color.white : Color.clear);
+            t.Apply();
+            return Sprite.Create(t, new Rect(0, 0, 32, 32), new Vector2(0.5f, 0.5f));
+        }
+
+        /// <summary>The city plan at 5 m per pixel: sea, blocks tinted by district, buildings, roads.</summary>
+        public static Texture2D DrawMap(CityLayout l)
+        {
+            var b = l.bounds;
+            int w = Mathf.CeilToInt(b.W * MapPxPerMetre), h = Mathf.CeilToInt(b.D * MapPxPerMetre);
+            var px = new Color32[w * h];
+            var land = new Color32(214, 200, 168, 255); var sea = new Color32(40, 92, 140, 255);
+            for (int y = 0; y < h; y++) { float z = b.z0 + y / MapPxPerMetre; for (int x = 0; x < w; x++) px[y * w + x] = z > l.coastZ ? sea : land; }
+            void Fill(RectF r, Color32 c)
+            {
+                int x0 = Mathf.Max(0, (int)((r.x0 - b.x0) * MapPxPerMetre)), x1 = Mathf.Min(w - 1, (int)((r.x1 - b.x0) * MapPxPerMetre));
+                int y0 = Mathf.Max(0, (int)((r.z0 - b.z0) * MapPxPerMetre)), y1 = Mathf.Min(h - 1, (int)((r.z1 - b.z0) * MapPxPerMetre));
+                for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) px[y * w + x] = c;
+            }
+            foreach (var bl in l.blocks) Fill(bl.rect, bl.zone switch
+            {
+                Zone.Park => new Color32(110, 160, 90, 255),
+                Zone.Medina => new Color32(225, 205, 170, 255),
+                Zone.Industrial or Zone.Port => new Color32(170, 168, 160, 255),
+                Zone.Villas => new Color32(205, 210, 180, 255),
+                _ => new Color32(232, 226, 210, 255),
+            });
+            foreach (var bd in l.buildings) Fill(bd.rect, new Color32(178, 166, 146, 255));
+            foreach (var r in l.roads) Fill(r.Rect, new Color32(70, 72, 78, 255));
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+            tex.SetPixels32(px); tex.Apply(false, true);
+            return tex;
+        }
+
+        // ---- per frame ------------------------------------------------------------------------------------
+
+        void LateUpdate()
+        {
+            if (_player == null) { var p = GameObject.FindGameObjectWithTag("Player"); if (p != null) _player = p.GetComponent<PlayerVehicleInteraction>(); }
+            if (_cam == null && Camera.main != null) _cam = Camera.main.transform;
+
+            long money = PlayerMoney.Wallet.Balance;
+            if (money != _shownMoney) { _shownMoney = money; _money.text = $"{money:N0} DH".Replace(',', ' '); }
+
+            if (_toast.enabled && (_toastTime -= Time.deltaTime) <= 0f) _toast.enabled = false;
+
+            if (job != null)
+            {
+                _objective.text = job.Objective;
+                _timer.text = job.Current == TaxiJob.Phase.ToDestination ? $"{Mathf.FloorToInt(job.TimeLeft / 60f)}:{Mathf.FloorToInt(job.TimeLeft % 60f):00}" : "";
+                _timer.color = job.TimeLeft < 15f ? new Color(1f, 0.35f, 0.3f) : new Color(1f, 0.85f, 0.3f);
+            }
+
+            if (_player == null) return;
+            var car = _player.CurrentVehicle;
+            _speed.text = car != null ? $"{Mathf.RoundToInt(car.Speed * 3.6f)} km/h" : "";
+
+            Vector3 me = car != null ? car.transform.position : _player.transform.position;
+            if (_layout != null && (_zoneCheck -= Time.deltaTime) <= 0f)
+            {
+                _zoneCheck = 0.5f;
+                _district.text = CityZones.TryZoneAt(_layout, me.x, me.z, out var zone) ? CityZones.Name(zone) : "Casablanca";
+            }
+
+            // minimap: north-up texture rotated so the camera's forward points up
+            float yaw = _cam != null ? _cam.eulerAngles.y : 0f;
+            if (_layout != null)
+            {
+                var b = _layout.bounds;
+                _mapImage.pivot = new Vector2((me.x - b.x0) / b.W, (me.z - b.z0) / b.D);
+                _mapImage.anchoredPosition = Vector2.zero;
+                _mapImage.localEulerAngles = new Vector3(0, 0, yaw);
+            }
+            float heading = car != null ? car.transform.eulerAngles.y : _player.transform.eulerAngles.y;
+            _arrow.localEulerAngles = new Vector3(0, 0, yaw - heading);
+
+            var target = job != null ? job.Target : null;
+            _blip.gameObject.SetActive(target.HasValue);
+            if (target.HasValue)
+            {
+                var d = target.Value - me;
+                var v = Quaternion.Euler(0, 0, yaw) * new Vector3(d.x, d.z, 0f) * (MapSize / MetresShown);
+                _blip.anchoredPosition = Vector2.ClampMagnitude(v, MapSize * 0.47f);
+                _blip.GetComponent<Image>().color = job.Current == TaxiJob.Phase.ToClient ? new Color(1f, 0.85f, 0.2f) : new Color(0.3f, 1f, 0.45f);
+            }
+        }
+    }
+}

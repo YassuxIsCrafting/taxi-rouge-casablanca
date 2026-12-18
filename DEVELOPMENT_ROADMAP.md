@@ -19,6 +19,10 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 ## Ville fictive v1 ✅ (2026-12-16)
 - Casablanca fictive 3 × 3 km générée par code, 9 quartiers, médina, Corniche, port, mosquée, ~9 800 bâtiments, streaming 36 secteurs.
 
+## Interface + courses de taxi ✅ (2026-12-18)
+- HUD (argent, objectif, chrono, mini-carte, quartier, vitesse), courses de taxi rémunérées.
+- Suite pour la démo : son, menu pause/options, build .exe testé, variété des voitures et passants, écran de crédits, 2e type de mission.
+
 ## Piétons v1 ✅ (2026-12-18)
 - 40 passants, 6 tenues, trottoirs, traversées, fuite, renversement ; voitures IA qui s'arrêtent pour eux.
 - Suite : ragdoll, femmes et personnes âgées, djellabas, téléphone/conversation, réactions au joueur (insultes, bagarre), médina et Corniche.

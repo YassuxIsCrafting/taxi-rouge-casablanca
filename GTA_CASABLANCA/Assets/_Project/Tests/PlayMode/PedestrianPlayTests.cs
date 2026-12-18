@@ -74,13 +74,15 @@ namespace GTA.Tests
             Assert.That(fled, "the pedestrian reacts to the car coming at them");
             // a direct hit knocks a pedestrian down
             PedestrianAgent victim = null;
-            foreach (var p in _peds.Pedestrians) if (p != null && !p.IsDown) { victim = p; break; }
+            foreach (var p in _peds.Pedestrians) if (p != null && !p.IsDown && !p.IsCrossing && p.Mood != NpcMood.Fleeing) { victim = p; break; }
             var v2 = victim.transform.position - victim.transform.forward * 6f + Vector3.up * 0.3f;
             car.Body.position = v2; car.transform.position = v2;
             car.transform.rotation = car.Body.rotation = Quaternion.LookRotation(victim.transform.forward);
             for (float t = 0; t < 1.5f && !victim.IsDown; t += Time.fixedDeltaTime)
             {
-                car.Body.linearVelocity = car.transform.forward * 12f;
+                var to = victim.transform.position + Vector3.up * 0.6f - car.Body.position; to.y = 0f;   // home in: the pedestrian keeps walking
+                car.Body.rotation = Quaternion.LookRotation(to);
+                car.Body.linearVelocity = to.normalized * 12f;
                 yield return new WaitForFixedUpdate();
             }
             Assert.That(victim.IsDown, "a car hitting a pedestrian knocks them over");

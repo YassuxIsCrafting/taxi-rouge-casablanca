@@ -1,7 +1,14 @@
 {
     "name": "GTA.Missions",
     "rootNamespace": "GTA.Missions",
-    "references": ["GTA.Core"],
+    "references": [
+        "GTA.Core",
+        "GTA.City",
+        "GTA.NPC",
+        "GTA.Vehicles",
+        "GTA.Player",
+        "GTA.Economy"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

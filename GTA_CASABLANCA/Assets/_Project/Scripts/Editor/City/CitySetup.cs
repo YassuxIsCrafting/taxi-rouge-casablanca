@@ -308,6 +308,10 @@ namespace GTA.Editor.City
             NpcSetup.BuildPrefabs();
             var peds = new GameObject("Pedestrians").AddComponent<GTA.NPC.PedestrianManager>();
             peds.config = cfg; peds.prefabs = NpcSetup.LoadPrefabs();
+            var job = new GameObject("TaxiJob").AddComponent<GTA.Missions.TaxiJob>();
+            job.config = cfg; job.peds = peds; job.markerMaterial = MissionSetup.MarkerMaterial();
+            var hud = new GameObject("HUD").AddComponent<GTA.UI.GameHud>();
+            hud.config = cfg; hud.job = job;
 
             var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
             var cam = camGo.AddComponent<Camera>(); cam.nearClipPlane = 0.2f; cam.farClipPlane = 6000f;

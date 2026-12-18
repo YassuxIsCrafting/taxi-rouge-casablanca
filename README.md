@@ -14,7 +14,7 @@ Projet original : aucun asset, nom de personnage ou contenu d'un jeu existant n'
 | Rendu | Universal Render Pipeline 17.6 (profil PC) |
 | Plateforme | PC Windows (consoles prévues plus tard) |
 | Monde | **Casablanca fictive** 3 × 3 km générée par code (quartiers, médina, Corniche, port, mosquée), streamée par secteurs de 500 m |
-| État | Fondations + personnage + ville v1 + voitures + trafic IA + **piétons** |
+| État | Ville + voitures + trafic + piétons + **HUD et courses de taxi** (première activité) |
 
 ![La Casablanca fictive vue du ciel](Docs/Screenshots/city_aerial.png)
 
@@ -115,6 +115,22 @@ Une trentaine de taxis IA circulent autour du joueur, **à droite** comme au Mar
 | Dans la rue | Vue aérienne |
 |---|---|
 | ![](Docs/Screenshots/traffic_street.png) | ![](Docs/Screenshots/traffic_aerial.png) |
+
+## Courses de taxi et interface
+
+La première activité du jeu : monte dans un taxi rouge (E), un client appelle.
+
+1. **Va le chercher** : un repère jaune (et un point jaune sur la mini-carte) marque le trottoir où il attend, à 120-350 m.
+2. **Arrête-toi à côté** : il monte, et sa destination s'affiche en vert, avec un chrono.
+3. **Dépose-le à temps** : 15 DH + 6 DH par 100 m, +25 % de pourboire si tu arrives vite. Trop lent : il part sans payer.
+   Quitter le taxi plus de 15 s annule la course.
+
+Interface (`GameHud`) : argent en dirhams (sauvegardé), objectif et chrono, messages, mini-carte qui tourne avec la
+caméra (dessinée depuis le plan de la ville), nom du quartier, vitesse en km/h.
+
+| En route | Le client attend |
+|---|---|
+| ![](Docs/Screenshots/hud_taxi.png) | ![](Docs/Screenshots/taxi_pickup.png) |
 
 ## Piétons
 

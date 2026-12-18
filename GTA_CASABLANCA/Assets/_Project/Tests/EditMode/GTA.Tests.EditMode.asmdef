@@ -1,14 +1,31 @@
 {
     "name": "GTA.Tests.EditMode",
     "rootNamespace": "GTA.Tests",
-    "references": ["GTA.Core","GTA.NPC","GTA.Traffic","GTA.World","GTA.City","GTA.SaveSystem","GTA.Economy","UnityEngine.TestRunner","UnityEditor.TestRunner"],
-    "includePlatforms": ["Editor"],
+    "references": [
+        "GTA.Core",
+        "GTA.NPC",
+        "GTA.Traffic",
+        "GTA.World",
+        "GTA.City",
+        "GTA.SaveSystem",
+        "GTA.Economy",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "GTA.Missions"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": true,
-    "precompiledReferences": ["nunit.framework.dll"],
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
     "autoReferenced": false,
-    "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
     "versionDefines": [],
     "noEngineReferences": false
 }

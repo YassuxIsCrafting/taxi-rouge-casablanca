@@ -1,7 +1,16 @@
 {
     "name": "GTA.UI",
     "rootNamespace": "GTA.UI",
-    "references": ["GTA.Core","GTA.SaveSystem","Unity.InputSystem"],
+    "references": [
+        "GTA.Core",
+        "GTA.SaveSystem",
+        "Unity.InputSystem",
+        "GTA.Missions",
+        "GTA.Economy",
+        "GTA.City",
+        "GTA.Player",
+        "GTA.Vehicles"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

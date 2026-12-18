@@ -189,3 +189,18 @@ la médina ni sur la Corniche, chevauchements possibles quand deux passants se c
 | 62 | Renommage | ✅ productName « Taxi Rouge : Casablanca », identifiant com.taxirouge.casablanca, titre et crédits du menu (Meshy CC BY 4.0, ambientCG CC0) | capture `Docs/Screenshots/menu_title.png` |
 
 Note : le changement de productName déplace le dossier persistentDataPath (et TestResults.xml) vers LocalLow/Taxi Rouge/Taxi Rouge _ Casablanca.
+
+---
+
+# Ajout : interface et courses de taxi (2026-12-18)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 63 | Course complète en jeu | ✅ client appelé au Centre-ville, pris en charge, déposé au Quartier des affaires, payé 86 DH (200 → 286 DH), client suivant appelé | `script eval` + captures |
+| 64 | Interface | ✅ argent, objectif, chrono, mini-carte orientée avec repère, quartier, vitesse ; repère jaune visible dans la rue | `hud_taxi.png`, `taxi_pickup.png` |
+| 65 | Tests EditMode | ✅ 25/25 (tarifs, nom de quartier pour chaque îlot) | journal |
+| 66 | Tests PlayMode | ✅ 18/18 (course payée + HUD, annulation après 15 s hors du taxi) | journal |
+
+Correction : le test de renversement de piéton visait en ligne droite et pouvait manquer un passant en marche ;
+la voiture de test le suit désormais. Limites : pas de GPS sur la route (seulement un point sur la mini-carte),
+le client « monte » sans animation, repère en cylindre translucide (signal de jeu), tests qui remettent l'argent à 200 DH.
