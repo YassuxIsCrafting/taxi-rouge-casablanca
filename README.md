@@ -1,4 +1,9 @@
-# GTA CASABLANCA
+# Taxi Rouge : Casablanca
+
+> Titre public du jeu. « GTA Casablanca » reste le nom de code interne (dossier, dépôt, espaces de noms `GTA.*`) ;
+> il ne doit pas apparaître dans ce que voient les joueurs, « GTA » étant une marque de Take-Two/Rockstar.
+
+![Menu principal](Docs/Screenshots/menu_title.png)
 
 Jeu d'action-aventure en monde ouvert situé à **Casablanca (Maroc)**, inspiré de GTA IV et des GTA modernes.
 Projet original : aucun asset, nom de personnage ou contenu d'un jeu existant n'est utilisé.

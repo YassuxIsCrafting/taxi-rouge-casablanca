@@ -1,4 +1,4 @@
-# Feuille de route — GTA CASABLANCA
+# Feuille de route — Taxi Rouge : Casablanca (nom de code GTA Casablanca)
 
 Les estimations sont indicatives. Chaque phase se termine par une vérification dans Unity (tests + Play Mode + capture).
 

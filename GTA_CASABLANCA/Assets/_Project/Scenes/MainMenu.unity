@@ -492,18 +492,18 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 110
+    m_FontSize: 96
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 110
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: GTA CASABLANCA
+  m_Text: 'Taxi Rouge : Casablanca'
 --- !u!222 &544529830
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1314,7 +1314,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Donn\xE9es cartographiques \xA9 contributeurs OpenStreetMap (ODbL) \xB7 Relief : Copernicus DEM GLO-30"
+  m_Text: "Ville fictive \xB7 Mod\xE8les du protagoniste et du taxi : Meshy (CC BY 4.0) \xB7 Textures : ambientCG (CC0)"
 --- !u!222 &955546512
 CanvasRenderer:
   m_ObjectHideFlags: 0

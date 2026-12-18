@@ -111,12 +111,15 @@ namespace GTA.Editor
             return "Physics: trigger matrix, static-vs-static disabled, solver 8/2, fixed step 1/60";
         }
 
+        public const string GameTitle = "Taxi Rouge : Casablanca";
+        public const string Credits = "Ville fictive · Modèles du protagoniste et du taxi : Meshy (CC BY 4.0) · Textures : ambientCG (CC0)";
+
         [MenuItem("GTA/Setup/Player Settings")]
         public static string ConfigurePlayer()
         {
-            PlayerSettings.companyName = "GTA Casablanca";
-            PlayerSettings.productName = "GTA CASABLANCA";
-            PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone, "com.gtacasablanca.game");
+            PlayerSettings.companyName = "Taxi Rouge";
+            PlayerSettings.productName = GameTitle;
+            PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone, "com.taxirouge.casablanca");
             PlayerSettings.bundleVersion = "0.1.0";
             PlayerSettings.defaultScreenWidth = 1920;
             PlayerSettings.defaultScreenHeight = 1080;
@@ -127,7 +130,7 @@ namespace GTA.Editor
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.bakeCollisionMeshes = true; // MeshColliders of the city are cooked at build time
             PlayerSettings.gpuSkinning = true;
-            return "Player: GTA CASABLANCA 0.1.0, 1920x1080 fullscreen window, Linear, prebaked collision meshes";
+            return "Player: " + GameTitle + " 0.1.0, 1920x1080 fullscreen window, Linear, prebaked collision meshes";
         }
 
         [MenuItem("GTA/Setup/Quality and URP")]
@@ -216,7 +219,7 @@ namespace GTA.Editor
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1920, 1080); scaler.matchWidthOrHeight = 0.5f;
             var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
-            var title = CreateText(canvasGo.transform, "Title", "GTA CASABLANCA", font, 110, new Color(0.96f, 0.78f, 0.36f));
+            var title = CreateText(canvasGo.transform, "Title", GameTitle, font, 96, new Color(0.96f, 0.78f, 0.36f));
             SetRect(title.rectTransform, new Vector2(0.5f, 0.72f), new Vector2(1400, 160));
             var subtitle = CreateText(canvasGo.transform, "Subtitle", "Prototype de développement — build 0.1.0", font, 30, new Color(0.85f, 0.85f, 0.85f));
             SetRect(subtitle.rectTransform, new Vector2(0.5f, 0.62f), new Vector2(1200, 60));
@@ -231,7 +234,7 @@ namespace GTA.Editor
             UnityEventTools.AddPersistentListener(CreateButton(panel.transform, "Test véhicules", font).onClick, controller.OpenVehicleTest);
             UnityEventTools.AddPersistentListener(CreateButton(panel.transform, "Quitter", font).onClick, controller.Quit);
 
-            var credit = CreateText(canvasGo.transform, "Attribution", "Données cartographiques © contributeurs OpenStreetMap (ODbL) · Relief : Copernicus DEM GLO-30", font, 20, new Color(0.7f, 0.7f, 0.7f));
+            var credit = CreateText(canvasGo.transform, "Attribution", Credits, font, 20, new Color(0.7f, 0.7f, 0.7f));
             SetRect(credit.rectTransform, new Vector2(0.5f, 0.04f), new Vector2(1800, 40));
             Save(s, SceneNames.MainMenu);
         }

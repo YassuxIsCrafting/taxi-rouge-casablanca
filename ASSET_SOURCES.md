@@ -87,7 +87,7 @@ emblème de marque n'apparaît sur le modèle du jeu. Le taxi n'a ni logo ni ins
 | `Docs/Reference/protagonist_reference.webp` | planche fournie par le propriétaire du projet (référence visuelle uniquement, non incluse dans le jeu) | voir note ci-dessous |
 | `Tools/Blender/output/Protagonist.blend` | source Blender du personnage | propriété du projet |
 | `Animations/Protagonist.controller`, `Prefabs/Characters/Player.prefab` | générés par `PlayerSetup` | propriété du projet |
-| Scènes, scripts, réglages | projet GTA CASABLANCA | propriété du projet |
+| Scènes, scripts, réglages | projet Taxi Rouge : Casablanca | propriété du projet |
 | Police `LegacyRuntime.ttf` (menu) | ressource intégrée à Unity | licence de l'éditeur Unity |
 
 ## 4. Marques

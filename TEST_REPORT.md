@@ -179,3 +179,13 @@ changement de voie ni de dépassement, une épave reste où elle s'arrête, pas 
 
 Limites : pas de ragdoll (le corps bascule d'un bloc), uniquement des jeunes hommes en hoodie, pas de piétons dans
 la médina ni sur la Corniche, chevauchements possibles quand deux passants se croisent de près.
+
+---
+
+# Ajout : titre public (2026-12-18)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 62 | Renommage | ✅ productName « Taxi Rouge : Casablanca », identifiant com.taxirouge.casablanca, titre et crédits du menu (Meshy CC BY 4.0, ambientCG CC0) | capture `Docs/Screenshots/menu_title.png` |
+
+Note : le changement de productName déplace le dossier persistentDataPath (et TestResults.xml) vers LocalLow/Taxi Rouge/Taxi Rouge _ Casablanca.

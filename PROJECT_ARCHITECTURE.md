@@ -1,4 +1,4 @@
-# Architecture technique — GTA CASABLANCA
+# Architecture technique — Taxi Rouge : Casablanca (nom de code GTA Casablanca)
 
 ## Principes
 
