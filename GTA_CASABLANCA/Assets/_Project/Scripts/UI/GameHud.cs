@@ -1,4 +1,5 @@
 using GTA.City;
+using GTA.Core;
 using GTA.Economy;
 using GTA.Missions;
 using GTA.Player;
@@ -37,9 +38,38 @@ namespace GTA.UI
             Build();
             if (job != null) job.Message += Toast;
             PlayerMoney.Wallet.Changed += OnMoney;
+            gameObject.AddComponent<PauseMenu>();
+            _amb = gameObject.AddComponent<AudioSource>(); _amb.clip = ProceduralAudio.Ambience; _amb.loop = true; _amb.volume = 0.35f; _amb.spatialBlend = 0f; _amb.Play();
+            _sfx = gameObject.AddComponent<AudioSource>(); _sfx.spatialBlend = 0f;
+            Toast("Monte dans un taxi rouge (E) · Échap : pause et commandes");
+            if (GameBootstrap.IsSmokeTest) StartCoroutine(SmokeReport());
         }
 
-        void OnMoney(long o, long n) { if (n > o && _toast != null && job == null) Toast($"+{n - o} DH"); }
+        System.Collections.IEnumerator SmokeReport()
+        {
+            for (int i = 1; i <= 3; i++)
+            {
+                float t0 = Time.realtimeSinceStartup; int f0 = Time.frameCount;
+                yield return new WaitForSecondsRealtime(10f);
+                float fps = (Time.frameCount - f0) / (Time.realtimeSinceStartup - t0);
+                var p = GameObject.FindGameObjectWithTag("Player");
+                bool ground = p != null && Physics.Raycast(p.transform.position + Vector3.up, Vector3.down, 5f);
+                Debug.Log($"SMOKE {i}: fps={fps:F0} cars={FindObjectsByType<GTA.Vehicles.VehicleController>().Length} renderers={FindObjectsByType<Renderer>().Length} playerGround={ground} objective='{ObjectiveText}' money='{MoneyText}' district='{DistrictText}'");
+            }
+            ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(Application.persistentDataPath, "smoke.png"));
+            yield return new WaitForSecondsRealtime(2f);
+            Debug.Log("SMOKE DONE");
+            Application.Quit();
+        }
+
+        void OnMoney(long o, long n)
+        {
+            if (n <= o || _toast == null) return;
+            _sfx.PlayOneShot(ProceduralAudio.Chime, 0.8f);
+            if (job == null) Toast($"+{n - o} DH");
+        }
+
+        AudioSource _amb, _sfx;
 
         void OnDestroy() { if (job != null) job.Message -= Toast; PlayerMoney.Wallet.Changed -= OnMoney; }
 
@@ -152,7 +182,7 @@ namespace GTA.UI
             long money = PlayerMoney.Wallet.Balance;
             if (money != _shownMoney) { _shownMoney = money; _money.text = $"{money:N0} DH".Replace(',', ' '); }
 
-            if (_toast.enabled && (_toastTime -= Time.deltaTime) <= 0f) _toast.enabled = false;
+            if (_toast.enabled && ((_toastTime -= Time.deltaTime) <= 0f || GameState.Paused)) _toast.enabled = false;
 
             if (job != null)
             {

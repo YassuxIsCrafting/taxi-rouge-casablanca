@@ -112,6 +112,14 @@ namespace GTA.Editor
         }
 
         public const string GameTitle = "Taxi Rouge : Casablanca";
+        public const string CreditsLong =
+            "<b>Taxi Rouge : Casablanca</b> — démo 0.1.0\n\n" +
+            "Ville fictive inspirée de Casablanca, générée par code.\n\n" +
+            "Modèles 3D du protagoniste et du taxi : générés avec Meshy (meshy.ai), licence CC BY 4.0\n" +
+            "Textures des façades, sols et matériaux : ambientCG (ambientcg.com), licence CC0\n" +
+            "Passants, mobilier urbain et sons : créés par code pour le projet\n" +
+            "Moteur : Unity · Modélisation : Blender\n\n" +
+            "Ce jeu n'est affilié à aucun éditeur de jeux existant.\n\n(clique pour fermer)";
         public const string Credits = "Ville fictive · Modèles du protagoniste et du taxi : Meshy (CC BY 4.0) · Textures : ambientCG (CC0)";
 
         [MenuItem("GTA/Setup/Player Settings")]
@@ -221,7 +229,7 @@ namespace GTA.Editor
 
             var title = CreateText(canvasGo.transform, "Title", GameTitle, font, 96, new Color(0.96f, 0.78f, 0.36f));
             SetRect(title.rectTransform, new Vector2(0.5f, 0.72f), new Vector2(1400, 160));
-            var subtitle = CreateText(canvasGo.transform, "Subtitle", "Prototype de développement — build 0.1.0", font, 30, new Color(0.85f, 0.85f, 0.85f));
+            var subtitle = CreateText(canvasGo.transform, "Subtitle", "Démo · version 0.1.0", font, 30, new Color(0.85f, 0.85f, 0.85f));
             SetRect(subtitle.rectTransform, new Vector2(0.5f, 0.62f), new Vector2(1200, 60));
 
             var panel = new GameObject("Buttons", typeof(RectTransform), typeof(VerticalLayoutGroup));
@@ -229,10 +237,19 @@ namespace GTA.Editor
             SetRect((RectTransform)panel.transform, new Vector2(0.5f, 0.33f), new Vector2(520, 380));
             var vlg = panel.GetComponent<VerticalLayoutGroup>(); vlg.spacing = 18; vlg.childControlHeight = true; vlg.childControlWidth = true; vlg.childForceExpandHeight = false;
 
-            UnityEventTools.AddPersistentListener(CreateButton(panel.transform, "Jouer — Casablanca", font).onClick, controller.Play);
-            UnityEventTools.AddPersistentListener(CreateButton(panel.transform, "Test joueur", font).onClick, controller.OpenPlayerTest);
-            UnityEventTools.AddPersistentListener(CreateButton(panel.transform, "Test véhicules", font).onClick, controller.OpenVehicleTest);
+            UnityEventTools.AddPersistentListener(CreateButton(panel.transform, "Jouer", font).onClick, controller.Play);
+            UnityEventTools.AddPersistentListener(CreateButton(panel.transform, "Crédits", font).onClick, controller.ToggleCredits);
             UnityEventTools.AddPersistentListener(CreateButton(panel.transform, "Quitter", font).onClick, controller.Quit);
+
+            var creditsGo = new GameObject("CreditsPanel", typeof(RectTransform), typeof(Image), typeof(Button));
+            creditsGo.transform.SetParent(canvasGo.transform, false);
+            var crt = (RectTransform)creditsGo.transform; crt.anchorMin = Vector2.zero; crt.anchorMax = Vector2.one; crt.offsetMin = crt.offsetMax = Vector2.zero;
+            creditsGo.GetComponent<Image>().color = new Color(0.05f, 0.05f, 0.05f, 1f);
+            UnityEventTools.AddPersistentListener(creditsGo.GetComponent<Button>().onClick, controller.ToggleCredits);
+            var ctext = CreateText(creditsGo.transform, "CreditsText", CreditsLong, font, 30, Color.white);
+            SetRect(ctext.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(1500, 900));
+            ctext.horizontalOverflow = HorizontalWrapMode.Wrap;
+            controller.creditsPanel = creditsGo; creditsGo.SetActive(false);
 
             var credit = CreateText(canvasGo.transform, "Attribution", Credits, font, 20, new Color(0.7f, 0.7f, 0.7f));
             SetRect(credit.rectTransform, new Vector2(0.5f, 0.04f), new Vector2(1800, 40));

@@ -204,3 +204,16 @@ Note : le changement de productName déplace le dossier persistentDataPath (et T
 Correction : le test de renversement de piéton visait en ligne droite et pouvait manquer un passant en marche ;
 la voiture de test le suit désormais. Limites : pas de GPS sur la route (seulement un point sur la mini-carte),
 le client « monte » sans animation, repère en cylindre translucide (signal de jeu), tests qui remettent l'argent à 200 DH.
+
+---
+
+# Ajout : démo 0.1.0 (2026-12-18)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 67 | Tests PlayMode | ✅ **21/21** (dont pause, son du moteur et ambiance, menu Jouer/Crédits/Quitter) | journal éditeur |
+| 68 | Build Windows 64 bits | ✅ Addressables + joueur, 0 erreur, 835 Mo | BuildReport |
+| 69 | Exe lancé (`-autoplay`) | ✅ ville chargée, joueur au sol, 187 voitures (garées + trafic), HUD correct, 34-37 i/s sur le portable de dev, aucune exception | Player.log, capture |
+| 70 | Zip testé comme un joueur | ✅ TaxiRouge_0.1.0_Windows.zip (874 680 320 octets), décompressé dans un dossier neuf puis lancé : mêmes résultats | journal |
+
+Limites : 34-37 images/s sur le portable de développement (à vérifier sur d'autres machines) ; premier chargement de la ville de quelques secondes.

@@ -14,12 +14,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/City_Main.unity
     guid: 3ba7bf9714bc88b45bb71aa248371ec1
-  - enabled: 1
-    path: Assets/_Project/Scenes/Player_Test.unity
-    guid: 87c918981c9561243b9ff58ccb05a907
-  - enabled: 1
-    path: Assets/_Project/Scenes/Vehicle_Test.unity
-    guid: bfab47edd7bd2174c9c2c8d4364f4eb4
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 8f50bb05de870a446a7b8fabc0d0f711, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

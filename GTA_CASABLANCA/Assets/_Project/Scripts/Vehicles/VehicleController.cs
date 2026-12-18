@@ -74,6 +74,7 @@ namespace GTA.Vehicles
         void Awake()
         {
             _rb = GetComponent<Rigidbody>();
+            if (GetComponent<VehicleAudio>() == null) gameObject.AddComponent<VehicleAudio>();
             _rb.mass = Mathf.Max(_rb.mass, 1250f);
             _rb.centerOfMass = centerOfMass;
             _rb.interpolation = RigidbodyInterpolation.Interpolate;

@@ -1,0 +1,65 @@
+using System.Collections;
+using GTA.Core;
+using GTA.Player;
+using GTA.UI;
+using GTA.Vehicles;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace GTA.Tests
+{
+    /// <summary>Demo polish: pause menu freezes the game, cars make noise, the main menu offers Jouer/Crédits/Quitter.</summary>
+    public class DemoPlayTests
+    {
+        [UnityTest]
+        public IEnumerator Pause_FreezesTime_AndResumes()
+        {
+            yield return SceneManager.LoadSceneAsync(SceneNames.CityMain, LoadSceneMode.Single);
+            yield return new WaitForSeconds(2f);
+            var pause = Object.FindAnyObjectByType<PauseMenu>();
+            Assert.That(pause, Is.Not.Null, "pause menu built by the HUD");
+            pause.Open();
+            Assert.That(GameState.Paused && Time.timeScale == 0f && pause.IsOpen);
+            pause.Close();
+            Assert.That(!GameState.Paused && Time.timeScale == 1f && !pause.IsOpen);
+        }
+
+        [UnityTest]
+        public IEnumerator DrivenCar_HasEngineSound_AndCityHasAmbience()
+        {
+            yield return SceneManager.LoadSceneAsync(SceneNames.CityMain, LoadSceneMode.Single);
+            yield return new WaitForSeconds(2f);
+            var pvi = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerVehicleInteraction>();
+            VehicleController car = null;
+            foreach (var v in Object.FindObjectsByType<VehicleController>()) if (!v.HasDriver) { car = v; break; }
+            pvi.EnterVehicle(car);
+            pvi.DriveOverride = new Vector2(0f, 1f);
+            yield return new WaitForSeconds(1.5f);
+            var audio = car.GetComponent<VehicleAudio>();
+            Assert.That(audio, Is.Not.Null);
+            Assert.That(audio.EngineAudible, "engine plays while driving");
+            bool ambience = false;
+            foreach (var s in Object.FindAnyObjectByType<GameHud>().GetComponents<AudioSource>()) if (s.isPlaying && s.loop) ambience = true;
+            Assert.That(ambience, "street ambience loop");
+            Assert.That(ProceduralAudio.Engine.length, Is.EqualTo(1f).Within(0.01f));
+        }
+
+        [UnityTest]
+        public IEnumerator MainMenu_HasPlayCreditsQuit()
+        {
+            yield return SceneManager.LoadSceneAsync(SceneNames.MainMenu, LoadSceneMode.Single);
+            yield return null;
+            var labels = new System.Collections.Generic.List<string>();
+            foreach (var b in Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsInactive.Exclude))
+            { var t = b.GetComponentInChildren<UnityEngine.UI.Text>(); if (t != null) labels.Add(t.text); }
+            CollectionAssert.IsSupersetOf(labels, new[] { "Jouer", "Crédits", "Quitter" });
+            var menu = Object.FindAnyObjectByType<MainMenuController>();
+            Assert.That(menu.creditsPanel.activeSelf, Is.False);
+            menu.ToggleCredits();
+            Assert.That(menu.creditsPanel.activeSelf, Is.True);
+            Assert.That(menu.creditsPanel.GetComponentInChildren<UnityEngine.UI.Text>().text, Does.Contain("Meshy").And.Contain("CC BY 4.0").And.Contain("ambientCG"));
+        }
+    }
+}

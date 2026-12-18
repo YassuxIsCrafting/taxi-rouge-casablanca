@@ -116,6 +116,19 @@ Une trentaine de taxis IA circulent autour du joueur, **à droite** comme au Mar
 |---|---|
 | ![](Docs/Screenshots/traffic_street.png) | ![](Docs/Screenshots/traffic_aerial.png) |
 
+## Démo 0.1.0 (Windows)
+
+- Télécharger : release GitHub (voir [Docs/Launcher/FICHE.md](Docs/Launcher/FICHE.md)), décompresser, lancer `TaxiRouge.exe`.
+- Menu principal : Jouer, Crédits, Quitter. En jeu, **Échap** : pause, options (sensibilité, axe inversé, volume, qualité), commandes.
+- Son synthétisé par code (moteur selon la vitesse, klaxon **H**, chocs, ambiance de rue, caisse) : aucun fichier audio téléchargé.
+- Contrôle du build : `TaxiRouge.exe -autoplay` entre directement en ville, écrit trois mesures « SMOKE » dans le journal,
+  enregistre une capture, puis quitte.
+- Fiche du launcher, logo, jaquette et bannière : [Docs/Launcher](Docs/Launcher).
+
+| Pause | Crédits |
+|---|---|
+| ![](Docs/Screenshots/pause.png) | ![](Docs/Screenshots/menu_credits.png) |
+
 ## Courses de taxi et interface
 
 La première activité du jeu : monte dans un taxi rouge (E), un client appelle.

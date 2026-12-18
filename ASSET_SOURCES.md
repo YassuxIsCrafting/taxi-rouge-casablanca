@@ -99,3 +99,12 @@ dessin original généré par le script. Ne pas ajouter de logos de marques rée
 ## 5. Aucun autre asset externe
 
 Seuls tiers : les textures CC0 d'ambientCG et les deux modèles Meshy CC BY 4.0 ci-dessus. Aucun asset d'un jeu existant n'est utilisé.
+
+
+## Sons et images du launcher
+
+| Élément | Source | Licence |
+|---|---|---|
+| Sons (moteur, klaxon, chocs, ambiance, caisse) | synthétisés par code (`ProceduralAudio.cs`) | propriété du projet |
+| Logo | rendu Blender (`Tools/Blender/render_logo.py`), police par défaut de Blender (DejaVu/Bfont, libre) | propriété du projet |
+| Jaquette, bannière | captures du jeu + logo | propriété du projet |

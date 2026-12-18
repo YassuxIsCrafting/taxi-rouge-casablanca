@@ -16,12 +16,15 @@ namespace GTA.Core
 
         static GameObject _persistentRoot;
 
+        /// <summary>Launched with -autoplay (build check): straight into the city, report in the log, then quit.</summary>
+        public static bool IsSmokeTest => System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-autoplay") >= 0;
+
         void Awake()
         {
             EnsureServices();
             Application.targetFrameRate = targetFrameRate;
             if (SceneManager.GetActiveScene().name == SceneNames.Bootstrap)
-                ServiceLocator.Get<ISceneLoader>().LoadScene(firstScene);
+                ServiceLocator.Get<ISceneLoader>().LoadScene(IsSmokeTest ? SceneNames.CityMain : firstScene);
         }
 
         public static void EnsureServices()

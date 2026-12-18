@@ -46,19 +46,19 @@ namespace GTA.Player
         void Update()
         {
             var kb = Keyboard.current; var mouse = Mouse.current;
-            if (kb != null && kb.escapeKey.wasPressedThisFrame) Lock(false);
+            if (GTA.Core.GameState.Paused) return;
             if (mouse != null && mouse.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked) Lock(true);
             if (_look == null || orbital == null) return;
 
             Vector2 d = _look.ReadValue<Vector2>();
             bool fromMouse = _look.activeControl != null && _look.activeControl.device is Pointer;
-            Vector2 delta = fromMouse ? d * mouseSensitivity : d * (stickSensitivity * Time.deltaTime);
+            Vector2 delta = fromMouse ? d * (mouseSensitivity * GTA.Core.GameSettings.MouseSensitivity) : d * (stickSensitivity * Time.deltaTime);
             if (fromMouse && Cursor.lockState != CursorLockMode.Locked) delta = Vector2.zero;
 
             if (delta.sqrMagnitude > 0.0001f) _lastLookTime = Time.time;
             orbital.HorizontalAxis.Value = Mathf.Repeat(orbital.HorizontalAxis.Value + delta.x + 180f, 360f) - 180f;
             Recenter();
-            float v = orbital.VerticalAxis.Value + (invertY ? delta.y : -delta.y);
+            float v = orbital.VerticalAxis.Value + ((invertY ^ GTA.Core.GameSettings.InvertY) ? delta.y : -delta.y);
             orbital.VerticalAxis.Value = Mathf.Clamp(v, orbital.VerticalAxis.Range.x, orbital.VerticalAxis.Range.y);
         }
 

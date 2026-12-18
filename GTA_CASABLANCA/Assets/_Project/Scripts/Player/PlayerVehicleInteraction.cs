@@ -72,6 +72,8 @@ namespace GTA.Player
             Vector2 m = DriveOverride ?? (_move != null ? _move.ReadValue<Vector2>() : Vector2.zero);
             bool hb = HandbrakeOverride || (DriveOverride == null && _jump != null && _jump.IsPressed());
             _vehicle.SetInputs(m.y, m.x, 0f, hb);
+            var audio = _vehicle.GetComponent<VehicleAudio>();
+            if (audio != null) { audio.SetThrottle(m.y); audio.Horn(UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.hKey.isPressed); }
         }
 
         /// <summary>Nearest free vehicle whose colliders are within reach.</summary>
