@@ -303,6 +303,8 @@ namespace GTA.Editor.City
             so.FindProperty("unloadRadius").floatValue = 950f;
             so.ApplyModifiedPropertiesWithoutUndo();
             var sky = new GameObject("Skyline"); sky.AddComponent<CitySkyline>().config = cfg;
+            var traffic = new GameObject("Traffic").AddComponent<GTA.Traffic.TrafficManager>();
+            traffic.config = cfg;
 
             var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
             var cam = camGo.AddComponent<Camera>(); cam.nearClipPlane = 0.2f; cam.farClipPlane = 6000f;

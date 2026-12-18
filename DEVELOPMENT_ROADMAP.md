@@ -19,6 +19,10 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 ## Ville fictive v1 ✅ (2026-12-16)
 - Casablanca fictive 3 × 3 km générée par code, 9 quartiers, médina, Corniche, port, mosquée, ~9 800 bâtiments, streaming 36 secteurs.
 
+## Trafic v1 ✅ (2026-12-18)
+- Taxis IA sur un réseau de voies tiré du plan, carrefours réservés, distances, vol de voiture, épaves.
+- Suite : feux tricolores, rond-points, autres modèles et couleurs, klaxons, réactions au joueur (fuite, colère), piétons.
+
 ## Véhicules v1 ✅ (2026-12-18)
 - Taxis conduisibles : physique arcade, monter/descendre, caméra de conduite, voitures garées endormies, tests.
 - Suite : roues visuelles séparées (modèle à découper), sons moteur/crissement, dégâts et fumée, phares, sortie en marche (roulade), radio, autres modèles (petite citadine, utilitaire, bus, police), puis **trafic IA**.

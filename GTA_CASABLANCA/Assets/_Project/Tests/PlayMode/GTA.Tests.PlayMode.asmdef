@@ -1,7 +1,7 @@
 {
     "name": "GTA.Tests.PlayMode",
     "rootNamespace": "GTA.Tests",
-    "references": ["GTA.Core","GTA.Player","GTA.World","GTA.Vehicles","GTA.City","Unity.Cinemachine","UnityEngine.TestRunner","UnityEditor.TestRunner"],
+    "references": ["GTA.Core","GTA.Traffic","GTA.Player","GTA.World","GTA.Vehicles","GTA.City","Unity.Cinemachine","UnityEngine.TestRunner","UnityEditor.TestRunner"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

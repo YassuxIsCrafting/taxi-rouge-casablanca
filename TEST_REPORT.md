@@ -150,3 +150,18 @@ brillance des vêtements, taxis non conduisibles (décor), attribution CC BY à 
 
 Limites : roues non séparées (pas de rotation/braquage visuels), pas de son, pas de dégâts, pas de sortie en marche
 rapide, voitures garées immobiles quand on les percute (cinématiques), pas encore de trafic.
+
+---
+
+# Ajout : trafic IA (2026-12-18)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 53 | Réseau de voies (EditMode) | ✅ 3/3 : lanes et nœuds, voies à l'écart du terre-plein et du stationnement, **aucune trajectoire de carrefour dans un bâtiment** | `TrafficNetworkTests` |
+| 54 | Lenteur d'un test | ⚠️→✅ 9 825 bâtiments × chaque point = test de plus de 10 min qui bloquait l'éditeur → filtrage par carrefour (0,4 s) | journal |
+| 55 | Référence de config | ⚠️→✅ champ vide dans la scène (affectation par SerializedObject non enregistrée) → champ public affecté directement | scène City_Main |
+| 56 | Observation en jeu (1 min) | ✅ 31-32 voitures, ~8 m/s de moyenne, quelques-unes en attente aux carrefours, aucune dans un bâtiment, aucune erreur | `script eval` |
+| 57 | Tests PlayMode | ✅ **14/14** dont trafic (densité, mouvement, bâtiments) et vol de voiture | journal éditeur |
+
+Limites : toutes les voitures IA sont des taxis rouges, pas de feux ni de priorité à droite (réservation simple), pas de
+changement de voie ni de dépassement, une épave reste où elle s'arrête, pas encore de piétons.

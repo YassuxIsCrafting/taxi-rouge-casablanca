@@ -26,8 +26,8 @@
 | `GTA.Missions` | Scripts/Missions | Core | `IMission`, `MissionState` |
 | `GTA.UI` | Scripts/UI | Core, SaveSystem, Input System | `MainMenuController` |
 | `GTA.Editor` | Scripts/Editor | (Éditeur uniquement) | `ProjectSetup`, `MapSectorImporter`, `CasablancaMapEditorLoader`, `CharacterImportPostprocessor`, `PlayerSetup` |
-| `GTA.Tests.EditMode` | Tests/EditMode | Core, World, SaveSystem, Economy | 12 tests NUnit |
-| `GTA.Tests.PlayMode` | Tests/PlayMode | Core, Player, World, Vehicles, City, Cinemachine | 12 tests (7 joueur, 5 véhicule) (avatar, doigts, marche/course, saut, caméra, recentrage, IK pieds) |
+| `GTA.Tests.EditMode` | Tests/EditMode | Core, World, City, Traffic, SaveSystem, Economy | 21 tests NUnit |
+| `GTA.Tests.PlayMode` | Tests/PlayMode | Core, Player, World, Vehicles, City, Cinemachine | 14 tests (7 joueur, 5 véhicule, 2 trafic) (avatar, doigts, marche/course, saut, caméra, recentrage, IK pieds) |
 
 Les systèmes futurs n'ont volontairement **que des contrats** (interfaces/modèles) : leur implémentation suivra la
 validation de l'architecture (règle « pas de développement prématuré »).
@@ -162,6 +162,22 @@ Player ─ PlayerVehicleInteraction : E → monte dans le véhicule le plus proc
   `CityRuntime.TakeSpot` empêche qu'un secteur rechargé la fasse réapparaître à son emplacement.
 - **Ville** : `CityConfig.taxiPrefab` remplace le taxi statique ; ~490 places, ~150 voitures dans les secteurs chargés.
 - L'action Interagir est un appui simple (l'interaction « Hold » du modèle Unity a été retirée).
+
+## Trafic IA
+
+```
+TrafficNetwork (données pures, une fois par graine)   ← CityLayout.roads
+  Lane  : une par route ; décalage = 42 % de la demi-largeur (+ terre-plein) ; vitesse rue 11 / boulevard 14 / autoroute 22 m/s
+  Node  : croisement route horizontale × verticale ; Options() = tout droit + virages vers les branches qui continuent
+  Turn(): courbe de Bézier quadratique de la ligne d'arrêt à la sortie (point de contrôle = croisement des voies)
+TrafficManager (City_Main) ─ instancie CityConfig.taxiPrefab + TrafficDriver
+TrafficDriver ─ Rigidbody cinématique (MovePosition) ; BoxCast avant (Vehicle, Player) → distance de freinage ;
+                réservation exclusive du carrefour ; anti-blocage 20 s ; collision > 3 m/s → épave physique ;
+                VehicleController.HasDriver (vol) → abandon
+```
+
+- Conduite à droite : voie = (horizontale ? −sens : +sens) × décalage.
+- La circulation n'existe que dans les secteurs chargés (contrôle par rayon sur le layer Road avant l'apparition).
 
 ## Layers et tags
 

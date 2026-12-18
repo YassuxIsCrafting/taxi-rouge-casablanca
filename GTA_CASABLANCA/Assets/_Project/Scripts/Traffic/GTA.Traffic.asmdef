@@ -1,7 +1,7 @@
 {
     "name": "GTA.Traffic",
     "rootNamespace": "GTA.Traffic",
-    "references": ["GTA.Core","GTA.Vehicles"],
+    "references": ["GTA.Core","GTA.Vehicles","GTA.City","GTA.World"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

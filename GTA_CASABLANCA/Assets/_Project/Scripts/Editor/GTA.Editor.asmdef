@@ -1,7 +1,7 @@
 {
     "name": "GTA.Editor",
     "rootNamespace": "GTA.Editor",
-    "references": ["GTA.Core","GTA.World","GTA.City","GTA.Vehicles","GTA.UI","GTA.Player","GTA.Interaction","UnityEngine.UI","Unity.RenderPipelines.Universal.Runtime","Unity.RenderPipelines.Core.Runtime","Unity.Addressables","Unity.Addressables.Editor","Unity.ResourceManager","Unity.Cinemachine","Unity.InputSystem"],
+    "references": ["GTA.Core","GTA.Traffic","GTA.World","GTA.City","GTA.Vehicles","GTA.UI","GTA.Player","GTA.Interaction","UnityEngine.UI","Unity.RenderPipelines.Universal.Runtime","Unity.RenderPipelines.Core.Runtime","Unity.Addressables","Unity.Addressables.Editor","Unity.ResourceManager","Unity.Cinemachine","Unity.InputSystem"],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

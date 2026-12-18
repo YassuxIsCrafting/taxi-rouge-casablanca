@@ -9,7 +9,7 @@ Projet original : aucun asset, nom de personnage ou contenu d'un jeu existant n'
 | Rendu | Universal Render Pipeline 17.6 (profil PC) |
 | Plateforme | PC Windows (consoles prévues plus tard) |
 | Monde | **Casablanca fictive** 3 × 3 km générée par code (quartiers, médina, Corniche, port, mosquée), streamée par secteurs de 500 m |
-| État | Fondations + personnage jouable + ville v1 + **voitures conduisibles** (taxis) |
+| État | Fondations + personnage + ville v1 + voitures conduisibles + **trafic IA** |
 
 ![La Casablanca fictive vue du ciel](Docs/Screenshots/city_aerial.png)
 
@@ -94,6 +94,22 @@ descendre (à l'arrêt ou presque, par la portière gauche ou la première sorti
 - Scène de test `Vehicle_Test` : taxi, bordure, rampe, murs ; menu **GTA ▸ Vehicles ▸ Build Vehicles**.
 
 ![Au volant d'un taxi dans le centre](Docs/Screenshots/drive_city.png)
+
+## Trafic
+
+Une trentaine de taxis IA circulent autour du joueur, **à droite** comme au Maroc, et tournent aux carrefours.
+
+- Réseau de voies tiré du plan de la ville (`TrafficNetwork`) : une voie par sens, décalée pour éviter le
+  terre-plein central et les voitures garées ; un nœud par carrefour ; tout droit (2 chances sur 4) ou à gauche/droite.
+- Conducteurs IA (`TrafficDriver`) : voitures cinématiques (peu coûteuses) qui suivent leur voie, ralentissent dans
+  les virages, gardent leurs distances, s'arrêtent devant le joueur et attendent que le carrefour soit libre
+  (une voiture à la fois). Percutée fort, une voiture IA devient une épave physique.
+- **Vol de voiture** : E près d'une voiture IA, le conducteur IA cède le volant.
+- `TrafficManager` : apparition entre 70 et 220 m (sol déjà chargé uniquement), recyclage au-delà de 280 m.
+
+| Dans la rue | Vue aérienne |
+|---|---|
+| ![](Docs/Screenshots/traffic_street.png) | ![](Docs/Screenshots/traffic_aerial.png) |
 
 ## Le protagoniste
 

@@ -1,7 +1,7 @@
 {
     "name": "GTA.Tests.EditMode",
     "rootNamespace": "GTA.Tests",
-    "references": ["GTA.Core","GTA.World","GTA.City","GTA.SaveSystem","GTA.Economy","UnityEngine.TestRunner","UnityEditor.TestRunner"],
+    "references": ["GTA.Core","GTA.Traffic","GTA.World","GTA.City","GTA.SaveSystem","GTA.Economy","UnityEngine.TestRunner","UnityEditor.TestRunner"],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
