@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7972235030910812627}
   - component: {fileID: 918039101507968971}
   - component: {fileID: 1230632370289675702}
+  - component: {fileID: 5929451925045913743}
   - component: {fileID: 60242332547211907}
   m_Layer: 9
   m_Name: Player
@@ -87,6 +88,23 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 8641
+--- !u!114 &5929451925045913743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2658920554149245692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d9623250f250d546b1f86652596d71b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GTA.Player::GTA.Player.PlayerVehicleInteraction
+  actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  enterRadius: 3.2
+  maxExitSpeed: 8
+  drivingCameraRadius: 7.5
+  drivingCameraPitch: 12
 --- !u!114 &60242332547211907
 MonoBehaviour:
   m_ObjectHideFlags: 0

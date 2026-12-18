@@ -27,7 +27,7 @@
 | `GTA.UI` | Scripts/UI | Core, SaveSystem, Input System | `MainMenuController` |
 | `GTA.Editor` | Scripts/Editor | (Éditeur uniquement) | `ProjectSetup`, `MapSectorImporter`, `CasablancaMapEditorLoader`, `CharacterImportPostprocessor`, `PlayerSetup` |
 | `GTA.Tests.EditMode` | Tests/EditMode | Core, World, SaveSystem, Economy | 12 tests NUnit |
-| `GTA.Tests.PlayMode` | Tests/PlayMode | Core, Player, World, Cinemachine | 7 tests (avatar, doigts, marche/course, saut, caméra, recentrage, IK pieds) |
+| `GTA.Tests.PlayMode` | Tests/PlayMode | Core, Player, World, Vehicles, City, Cinemachine | 12 tests (7 joueur, 5 véhicule) (avatar, doigts, marche/course, saut, caméra, recentrage, IK pieds) |
 
 Les systèmes futurs n'ont volontairement **que des contrats** (interfaces/modèles) : leur implémentation suivra la
 validation de l'architecture (règle « pas de développement prématuré »).
@@ -143,6 +143,25 @@ Main Camera   : CinemachineBrain + DevFlyCamera (désactivée) + DevCameraToggle
   mapping mémorisé n'en a pas, le mapping est réinitialisé pour que Unity refasse l'auto-mapping complet (51 os).
 - Personnage (Blender) : maillage en « lofts » continus, poids = inverse de la distance aux segments d'os (puissance 5-8),
   filtrés par zone pour le torse (les cuisses n'agissent que sous la taille, les clavicules que sur le haut du buste).
+
+## Véhicules
+
+```
+Taxi (prefab, layer Vehicle, tag Vehicle)
+├ Rigidbody 1 250 kg, centre de masse bas, interpolation, collisions continues
+├ BoxCollider caisse + toit (garde au sol ~0,5 m : les roues sont des rayons)
+├ VehicleController (IVehicle) ─ 4 rayons de suspension, adhérence, moteur, freins, frein à main, auto-redressement
+├ Model (Taxi.fbx Meshy, tourné de 180° : l'export des props regarde vers -Z)
+└ DriverSeat · CameraTarget · ExitLeft / ExitRight / ExitRear
+Player ─ PlayerVehicleInteraction : E → monte dans le véhicule le plus proche (OverlapSphere, layer Vehicle) ;
+          Move → accélérateur/direction, Jump → frein à main ; caméra : Follow = CameraTarget, rayon 7,5 m, amortissement réduit
+```
+
+- **Repos** : sans conducteur et immobile 1,5 s, la voiture redevient cinématique (aucun rayon, aucun coût).
+- **Streaming** : à la montée, la voiture est détachée de son secteur et déplacée dans la scène du joueur ;
+  `CityRuntime.TakeSpot` empêche qu'un secteur rechargé la fasse réapparaître à son emplacement.
+- **Ville** : `CityConfig.taxiPrefab` remplace le taxi statique ; ~490 places, ~150 voitures dans les secteurs chargés.
+- L'action Interagir est un appui simple (l'interaction « Hold » du modèle Unity a été retirée).
 
 ## Layers et tags
 

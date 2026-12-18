@@ -1,7 +1,7 @@
 {
     "name": "GTA.Player",
     "rootNamespace": "GTA.Player",
-    "references": ["GTA.Core","GTA.Interaction","Unity.InputSystem","Unity.Cinemachine"],
+    "references": ["GTA.Core","GTA.Interaction","GTA.Vehicles","Unity.InputSystem","Unity.Cinemachine"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

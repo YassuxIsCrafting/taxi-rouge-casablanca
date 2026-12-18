@@ -140,6 +140,9 @@ namespace GTA.Editor.City
             }
 
             cfg.props = new CityConfig.PropAsset[8];
+            AssetDatabase.SaveAssets();
+            GTA.Editor.VehicleSetup.BuildTaxiPrefab();
+            cfg.taxiPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(GTA.Editor.VehicleSetup.PrefabPath);
             foreach (PropKind k in System.Enum.GetValues(typeof(PropKind))) cfg.props[(int)k] = LoadProp(k);
             EditorUtility.SetDirty(cfg);
             AssetDatabase.SaveAssets();
@@ -173,7 +176,7 @@ namespace GTA.Editor.City
         public const string TaxiPath = TaxiDir + "/Taxi.fbx";
 
         /// <summary>URP Lit material of the Meshy taxi (textures exported by Tools/Blender/import_meshy_taxi.py).</summary>
-        static Material TaxiMaterial()
+        public static Material TaxiMaterial()
         {
             string tex = TaxiDir + "/Textures/";
             void Import(string file, bool normal, bool srgb)

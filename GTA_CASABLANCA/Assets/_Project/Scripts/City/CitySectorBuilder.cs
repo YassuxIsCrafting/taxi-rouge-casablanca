@@ -420,6 +420,18 @@ namespace GTA.City
             int count = 0;
             foreach (var p in d.props)
             {
+                if (p.kind == PropKind.Taxi && cfg.taxiPrefab != null)
+                {   // a real, drivable car (sleeps as a kinematic body until someone gets in)
+                    if (CityRuntime.IsSpotTaken(p.pos)) continue;
+                    var car = Object.Instantiate(cfg.taxiPrefab, p.pos, Quaternion.Euler(0, p.yaw, 0), host.transform);
+                    if (preview) foreach (var t in car.GetComponentsInChildren<Transform>(true)) t.gameObject.hideFlags = HideFlags.DontSave;
+                    var spot = p.pos;
+                    var vc = car.GetComponent<GTA.Vehicles.VehicleController>();
+                    if (vc != null) vc.FirstDriven += _ => CityRuntime.TakeSpot(spot);
+                    count++;
+                    if (count % batch == 0) yield return true;
+                    continue;
+                }
                 var asset = cfg.props[(int)p.kind];
                 if (asset == null || asset.mesh == null || asset.materials == null) continue;
                 var go = new GameObject(p.kind.ToString()) { layer = LayerMask.NameToLayer(GameLayers.Prop) };

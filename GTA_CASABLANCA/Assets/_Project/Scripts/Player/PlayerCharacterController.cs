@@ -43,7 +43,7 @@ namespace GTA.Player
         static readonly int VerticalSpeedId = Animator.StringToHash("VerticalSpeed");
 
         public Transform Transform => transform;
-        public bool IsInVehicle => false;
+        public bool IsInVehicle { get; private set; }
         public bool IsGrounded => _cc != null && _cc.isGrounded;
         public float HorizontalSpeed => new Vector3(_cc.velocity.x, 0, _cc.velocity.z).magnitude;
         public bool GroundReady => _groundReady;
@@ -77,6 +77,26 @@ namespace GTA.Player
 
         public void SetInputEnabled(bool enabled) => _inputEnabled = enabled;
 
+        /// <summary>Sits the character in a vehicle seat: no collision, hidden model, follows the seat.</summary>
+        public void EnterVehicle(Transform seat)
+        {
+            IsInVehicle = true;
+            _cc.enabled = false;
+            _horizontalVelocity = Vector3.zero; _verticalVelocity = 0f;
+            transform.SetParent(seat, false);
+            transform.localPosition = Vector3.zero; transform.localRotation = Quaternion.identity;
+            if (animator != null) animator.gameObject.SetActive(false);
+        }
+
+        /// <summary>Leaves the vehicle at a world position (on foot again, snapped to the ground below).</summary>
+        public void ExitVehicle(Vector3 position, Quaternion rotation)
+        {
+            transform.SetParent(null, true);
+            if (animator != null) animator.gameObject.SetActive(true);
+            IsInVehicle = false;
+            Teleport(position, Quaternion.Euler(0f, rotation.eulerAngles.y, 0f));
+        }
+
         public void Teleport(Vector3 position, Quaternion rotation)
         {
             _cc.enabled = false;
@@ -89,6 +109,7 @@ namespace GTA.Player
 
         void Update()
         {
+            if (IsInVehicle) return;
             if (!_groundReady)
             {
                 // Sector scenes stream asynchronously: hold the player until the ground below has colliders.

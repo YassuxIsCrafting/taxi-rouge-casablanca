@@ -24,6 +24,12 @@ namespace GTA.City
             new(layout.bounds.x0 + col * sectorSize, layout.bounds.z0 + row * sectorSize,
                 layout.bounds.x0 + (col + 1) * sectorSize, layout.bounds.z0 + (row + 1) * sectorSize);
 
-        public static void Clear() => Cache.Clear();
+        public static void Clear() { Cache.Clear(); TakenSpots.Clear(); }
+
+        /// <summary>Parked-car spots whose car the player took: a sector streamed in again does not respawn them.</summary>
+        static readonly HashSet<Vector3Int> TakenSpots = new();
+        static Vector3Int Key(Vector3 p) => new(Mathf.RoundToInt(p.x * 10f), 0, Mathf.RoundToInt(p.z * 10f));
+        public static bool IsSpotTaken(Vector3 p) => TakenSpots.Contains(Key(p));
+        public static void TakeSpot(Vector3 p) => TakenSpots.Add(Key(p));
     }
 }

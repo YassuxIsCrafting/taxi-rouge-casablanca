@@ -9,7 +9,7 @@ Projet original : aucun asset, nom de personnage ou contenu d'un jeu existant n'
 | Rendu | Universal Render Pipeline 17.6 (profil PC) |
 | Plateforme | PC Windows (consoles prévues plus tard) |
 | Monde | **Casablanca fictive** 3 × 3 km générée par code (quartiers, médina, Corniche, port, mosquée), streamée par secteurs de 500 m |
-| État | Fondations + personnage jouable + **ville v1** (routes, ~9 800 bâtiments, props, collisions) |
+| État | Fondations + personnage jouable + ville v1 + **voitures conduisibles** (taxis) |
 
 ![La Casablanca fictive vue du ciel](Docs/Screenshots/city_aerial.png)
 
@@ -44,6 +44,9 @@ GTA Casablanca/                 ← racine du dépôt Git
 | Sauter | Espace | A / Croix |
 | Caméra | souris | stick droit |
 | Libérer / reprendre la souris | Échap / clic | — |
+| Monter / descendre d'une voiture | E | Y / Triangle |
+| Conduire : accélérer / freiner-reculer / tourner | ZQSD / WASD | stick gauche |
+| Frein à main | Espace | A / Croix |
 | Caméra libre de développement | F1 (puis clic droit + WASD, Q/E, Maj, molette) | — |
 
 ![Le protagoniste dans le centre-ville](Docs/Screenshots/player_v2_downtown_portrait.png)
@@ -75,6 +78,22 @@ Reconstruire après modification : **GTA ▸ City ▸ Build City** (atlas de fa�
 | ![](Docs/Screenshots/city_place2.png) | ![](Docs/Screenshots/city_medina.png) | ![](Docs/Screenshots/city_corniche.png) | ![](Docs/Screenshots/city_populaire2.png) |
 
 L'ancienne carte OSM (`Casablanca_Map`, tuiles gen-map) reste dans le projet comme référence mais n'est plus jouée.
+
+## Voitures
+
+Les taxis garés dans la ville sont de **vraies voitures** : approche-toi, **E** pour monter, conduis, **E** pour
+descendre (à l'arrêt ou presque, par la portière gauche ou la première sortie libre).
+
+- Physique arcade maison sur Rigidbody (`VehicleController`) : 4 roues à suspension par rayons, adhérence
+  latérale limitée par la friction, moteur / frein / marche arrière, braquage qui diminue avec la vitesse, frein à main
+  qui fait glisser l'arrière, appui aérodynamique, remise sur roues automatique après un tonneau.
+- ~0 à 80 km/h en 6 s, ~110 km/h en pointe ; franchit les bordures de trottoir ; s'arrête contre les murs.
+- Voitures garées « endormies » (cinématiques, aucun coût) jusqu'à ce qu'on y monte ; une voiture prise est rattachée à
+  la scène principale (le streaming ne la détruit pas) et ne réapparaît pas à sa place d'origine.
+- Caméra de conduite plus reculée, qui suit la voiture et se replace derrière elle.
+- Scène de test `Vehicle_Test` : taxi, bordure, rampe, murs ; menu **GTA ▸ Vehicles ▸ Build Vehicles**.
+
+![Au volant d'un taxi dans le centre](Docs/Screenshots/drive_city.png)
 
 ## Le protagoniste
 

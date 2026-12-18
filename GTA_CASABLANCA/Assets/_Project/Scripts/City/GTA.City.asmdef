@@ -1,7 +1,7 @@
 {
     "name": "GTA.City",
     "rootNamespace": "GTA.City",
-    "references": ["GTA.Core","GTA.World"],
+    "references": ["GTA.Core","GTA.World","GTA.Vehicles"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

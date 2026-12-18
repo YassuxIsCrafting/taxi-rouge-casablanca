@@ -59,6 +59,7 @@ MonoBehaviour:
     - {fileID: 2100000, guid: cd37b76305322fa4493e027194e0fffc, type: 2}
     - {fileID: 2100000, guid: 0de26375233f50648bac69fc229be8b9, type: 2}
     - {fileID: 2100000, guid: 32e6d06700b87fa47af454a7a8944e51, type: 2}
+  taxiPrefab: {fileID: 3376737296141275319, guid: 84438e1106a41a9418111d287b1fb40e, type: 3}
   props:
   - kind: 0
     mesh: {fileID: -7393208624950175828, guid: cbc2b20afdab893419e92d7ab1f127a8, type: 3}

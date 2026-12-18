@@ -118,6 +118,9 @@ namespace GTA.Editor
             iso.FindProperty("groundMask").intValue = LayerMask.GetMask("Default", GameLayers.Terrain, GameLayers.Road, GameLayers.Building, GameLayers.Prop);
             iso.ApplyModifiedPropertiesWithoutUndo();
 
+            var pvi = root.AddComponent<PlayerVehicleInteraction>();
+            var pso = new SerializedObject(pvi); pso.FindProperty("actions").objectReferenceValue = input; pso.ApplyModifiedPropertiesWithoutUndo();
+
             var st = root.AddComponent<StreamingTarget>();
             var sso = new SerializedObject(st); sso.FindProperty("priority").intValue = 10; sso.ApplyModifiedPropertiesWithoutUndo();
 

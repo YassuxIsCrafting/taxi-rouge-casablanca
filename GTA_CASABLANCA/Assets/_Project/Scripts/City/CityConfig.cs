@@ -16,6 +16,10 @@ namespace GTA.City
         [Header("Facades (one material per tint, per style)")]
         public StyleMaterials[] facades = new StyleMaterials[4];
 
+        [Header("Vehicles")]
+        [Tooltip("Drivable taxi spawned for every parked-taxi spot (falls back to the static prop when empty).")]
+        public GameObject taxiPrefab;
+
         [Header("Props (index = PropKind)")]
         public PropAsset[] props = new PropAsset[8];
 

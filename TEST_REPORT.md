@@ -133,3 +133,20 @@ mosquée et props simples ; performances non mesurées en build autonome ; quelq
 
 Limites : mains sans doigts animés (doigts soudés par Meshy), dos du hoodie sans palmier (texture Meshy), légère
 brillance des vêtements, taxis non conduisibles (décor), attribution CC BY à afficher dans les crédits du jeu.
+
+---
+
+# Ajout : voitures conduisibles (2026-12-18)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 46 | Compilation | ✅ 0 erreur | `console status` |
+| 47 | Essai scripté Vehicle_Test | ✅ montée, 5 s d'accélération, freinage, marche arrière, virage 93°, descente au sol à côté | `script eval` |
+| 48 | Réglage | ⚠️→✅ vitesse plafonnée à 14 m/s (résistance au roulement trop forte) → 27 m/s en 6 s ; le prefab gardait les anciennes valeurs sérialisées (reconstruit) | tests |
+| 49 | Caméra | ⚠️→✅ retard de 12 m à haute vitesse → amortissement de suivi réduit en conduite | test `Camera_FollowsTheCar` |
+| 50 | Orientation du modèle | ⚠️→✅ taxi monté à l'envers (la voiture « reculait » visuellement) → modèle tourné de 180° dans le prefab | capture `drive_city.png` |
+| 51 | Tests | ✅ EditMode **18/18**, PlayMode **12/12** (montée/accélération/freinage/descente/remise au repos, virage + marche arrière, frein à main, caméra, mur sans traversée) | journal éditeur |
+| 52 | Ville | ✅ 155 voitures dans les secteurs chargés au spawn ; un taxi garé pris en main, 0→27 m/s en 6 s dans les rues, rattaché à City_Main | `script eval` |
+
+Limites : roues non séparées (pas de rotation/braquage visuels), pas de son, pas de dégâts, pas de sortie en marche
+rapide, voitures garées immobiles quand on les percute (cinématiques), pas encore de trafic.
