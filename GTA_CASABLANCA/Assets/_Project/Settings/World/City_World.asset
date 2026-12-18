@@ -31,7 +31,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X0_Y0.unity
     buildings: 299
     roads: 10
-    trees: 450
+    trees: 470
     sceneName: City_X0_Y0
   - col: 0
     row: 1
@@ -42,7 +42,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X0_Y1.unity
     buildings: 337
     roads: 10
-    trees: 495
+    trees: 520
     sceneName: City_X0_Y1
   - col: 0
     row: 2
@@ -53,7 +53,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X0_Y2.unity
     buildings: 109
     roads: 12
-    trees: 373
+    trees: 378
     sceneName: City_X0_Y2
   - col: 0
     row: 3
@@ -97,7 +97,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X1_Y0.unity
     buildings: 284
     roads: 10
-    trees: 460
+    trees: 475
     sceneName: City_X1_Y0
   - col: 1
     row: 1
@@ -108,7 +108,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X1_Y1.unity
     buildings: 310
     roads: 10
-    trees: 514
+    trees: 541
     sceneName: City_X1_Y1
   - col: 1
     row: 2
@@ -119,7 +119,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X1_Y2.unity
     buildings: 107
     roads: 14
-    trees: 376
+    trees: 377
     sceneName: City_X1_Y2
   - col: 1
     row: 3
@@ -163,7 +163,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X2_Y0.unity
     buildings: 398
     roads: 14
-    trees: 375
+    trees: 406
     sceneName: City_X2_Y0
   - col: 2
     row: 1
@@ -174,7 +174,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X2_Y1.unity
     buildings: 489
     roads: 16
-    trees: 423
+    trees: 448
     sceneName: City_X2_Y1
   - col: 2
     row: 2
@@ -185,7 +185,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X2_Y2.unity
     buildings: 358
     roads: 14
-    trees: 486
+    trees: 510
     sceneName: City_X2_Y2
   - col: 2
     row: 3
@@ -196,7 +196,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X2_Y3.unity
     buildings: 309
     roads: 9
-    trees: 515
+    trees: 543
     sceneName: City_X2_Y3
   - col: 2
     row: 4
@@ -207,7 +207,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X2_Y4.unity
     buildings: 1024
     roads: 5
-    trees: 53
+    trees: 55
     sceneName: City_X2_Y4
   - col: 2
     row: 5
@@ -229,7 +229,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X3_Y0.unity
     buildings: 588
     roads: 12
-    trees: 309
+    trees: 340
     sceneName: City_X3_Y0
   - col: 3
     row: 1
@@ -240,7 +240,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X3_Y1.unity
     buildings: 700
     roads: 13
-    trees: 378
+    trees: 413
     sceneName: City_X3_Y1
   - col: 3
     row: 2
@@ -251,7 +251,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X3_Y2.unity
     buildings: 412
     roads: 16
-    trees: 494
+    trees: 522
     sceneName: City_X3_Y2
   - col: 3
     row: 3
@@ -262,7 +262,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X3_Y3.unity
     buildings: 297
     roads: 10
-    trees: 593
+    trees: 619
     sceneName: City_X3_Y3
   - col: 3
     row: 4
@@ -273,7 +273,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X3_Y4.unity
     buildings: 399
     roads: 15
-    trees: 483
+    trees: 500
     sceneName: City_X3_Y4
   - col: 3
     row: 5
@@ -284,7 +284,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X3_Y5.unity
     buildings: 18
     roads: 6
-    trees: 103
+    trees: 104
     sceneName: City_X3_Y5
   - col: 4
     row: 0
@@ -295,7 +295,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X4_Y0.unity
     buildings: 610
     roads: 12
-    trees: 298
+    trees: 335
     sceneName: City_X4_Y0
   - col: 4
     row: 1
@@ -306,7 +306,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X4_Y1.unity
     buildings: 714
     roads: 13
-    trees: 373
+    trees: 406
     sceneName: City_X4_Y1
   - col: 4
     row: 2
@@ -317,7 +317,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X4_Y2.unity
     buildings: 297
     roads: 16
-    trees: 327
+    trees: 340
     sceneName: City_X4_Y2
   - col: 4
     row: 3
@@ -328,7 +328,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X4_Y3.unity
     buildings: 124
     roads: 11
-    trees: 307
+    trees: 315
     sceneName: City_X4_Y3
   - col: 4
     row: 4
@@ -339,7 +339,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X4_Y4.unity
     buildings: 133
     roads: 9
-    trees: 318
+    trees: 326
     sceneName: City_X4_Y4
   - col: 4
     row: 5
@@ -350,7 +350,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X4_Y5.unity
     buildings: 10
     roads: 3
-    trees: 46
+    trees: 48
     sceneName: City_X4_Y5
   - col: 5
     row: 0
@@ -361,7 +361,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X5_Y0.unity
     buildings: 518
     roads: 12
-    trees: 253
+    trees: 275
     sceneName: City_X5_Y0
   - col: 5
     row: 1
@@ -372,7 +372,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X5_Y1.unity
     buildings: 620
     roads: 13
-    trees: 308
+    trees: 329
     sceneName: City_X5_Y1
   - col: 5
     row: 2
@@ -383,7 +383,7 @@ MonoBehaviour:
     scenePath: Assets/_Project/Scenes/CitySectors/City_X5_Y2.unity
     buildings: 181
     roads: 12
-    trees: 209
+    trees: 215
     sceneName: City_X5_Y2
   - col: 5
     row: 3

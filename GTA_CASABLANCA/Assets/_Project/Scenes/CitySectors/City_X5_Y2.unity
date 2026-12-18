@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &1863041279
+--- !u!1 &1855256452
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,9 +127,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1863041282}
-  - component: {fileID: 1863041281}
-  - component: {fileID: 1863041280}
+  - component: {fileID: 1855256455}
+  - component: {fileID: 1855256454}
+  - component: {fileID: 1855256453}
   m_Layer: 0
   m_Name: City_X5_Y2
   m_TagString: Sector
@@ -137,13 +137,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1863041280
+--- !u!114 &1855256453
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863041279}
+  m_GameObject: {fileID: 1855256452}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9bb67d7dda3146743a0316ede75e6cdd, type: 3}
@@ -153,13 +153,13 @@ MonoBehaviour:
   col: 5
   row: 2
   lastStats: 
---- !u!114 &1863041281
+--- !u!114 &1855256454
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863041279}
+  m_GameObject: {fileID: 1855256452}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 32bd192714c6c154fa583fc0fab0bcb0, type: 3}
@@ -168,13 +168,13 @@ MonoBehaviour:
   col: 5
   row: 2
   sourceFile: generated (CityLayoutGenerator)
---- !u!4 &1863041282
+--- !u!4 &1855256455
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863041279}
+  m_GameObject: {fileID: 1855256452}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -187,4 +187,4 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1863041282}
+  - {fileID: 1855256455}

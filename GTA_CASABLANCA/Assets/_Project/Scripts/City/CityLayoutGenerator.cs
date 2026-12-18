@@ -529,6 +529,21 @@ namespace GTA.City
                     }
                 }
                 float y = 0.15f;
+                // parked taxis along the kerb, on the road side of the sidewalk (centre, Maarif, populaire)
+                if (b.zone == Zone.Centre || b.zone == Zone.Maarif || b.zone == Zone.Populaire)
+                {
+                    void Park(Vector3 from, Vector3 to, float yaw)
+                    {
+                        float len = Vector3.Distance(from, to);
+                        for (float t = 14; t < len - 14; t += 9)
+                            if (rng.NextDouble() < 0.04) { L.props.Add(new PropSpot(PropKind.Taxi, Vector3.Lerp(from, to, t / len), yaw)); t += 6; }
+                    }
+                    const float lane = 1.3f, yr = 0.02f;
+                    Park(new Vector3(r.x0, yr, r.z0 - lane), new Vector3(r.x1, yr, r.z0 - lane), 90);
+                    Park(new Vector3(r.x0, yr, r.z1 + lane), new Vector3(r.x1, yr, r.z1 + lane), -90);
+                    Park(new Vector3(r.x0 - lane, yr, r.z0), new Vector3(r.x0 - lane, yr, r.z1), 0);
+                    Park(new Vector3(r.x1 + lane, yr, r.z0), new Vector3(r.x1 + lane, yr, r.z1), 180);
+                }
                 Side(new Vector3(r.x0, y, r.z0 + off), new Vector3(r.x1, y, r.z0 + off), 0);
                 Side(new Vector3(r.x0, y, r.z1 - off), new Vector3(r.x1, y, r.z1 - off), 180);
                 Side(new Vector3(r.x0 + off, y, r.z0), new Vector3(r.x0 + off, y, r.z1), 90);

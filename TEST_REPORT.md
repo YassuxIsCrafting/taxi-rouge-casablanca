@@ -116,3 +116,20 @@ cheveux photoréalistes, visage stylisé. 81k triangles : à réduire avec un LO
 
 Limites : façades répétitives (4 tuiles par style), routes uniquement droites, pas de feux/panneaux, eau sans vagues,
 mosquée et props simples ; performances non mesurées en build autonome ; quelques saccades de 50 à 300 ms au chargement d'un secteur.
+
+---
+
+# Ajout : protagoniste et taxi Meshy (2026-12-17/18)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 39 | Pistes de génération IA | Unity AI Generators : plugin installé (CLI 1.3.0) mais `NO_SUBSCRIPTION` + conditions non acceptées ; Meshy API : refusée sur l'offre gratuite (402, aucun crédit débité) ; **Meshy site web** (navigateur intégré) : OK | sorties `unity ai doctor`, `meshy` |
+| 40 | Coût Meshy | taxi 23 crédits, personnage 26 crédits (deux images de 3, modèle 10, texture 10) ; solde 101 | compteur du site |
+| 41 | Logos | 1re et 2e image avec logos de baskets → texture repeinte par prompt texte : baskets neutres | captures |
+| 42 | Rig (4 itérations) | corrigés : mains détectées sur les poches, inversion du skinning explosive, mains collées aux cuisses (masque peau/tissu), facettes de jonction (257 coupées) | `Docs/Screenshots/meshy_protagonist_rig_poses.png` |
+| 43 | Avatar Unity | valide, 51 os mappés, pose de référence T | `ProtagonistAssetSetup.Configure` |
+| 44 | Tests | EditMode **18/18**, PlayMode **7/7** | journal éditeur |
+| 45 | Ville | 6k triangles par taxi, ~490 garés ; secteur centre 0,67 M triangles (contre 1,37 M à 12k et 3× plus de taxis) | `CitySetup.BuildAll` |
+
+Limites : mains sans doigts animés (doigts soudés par Meshy), dos du hoodie sans palmier (texture Meshy), légère
+brillance des vêtements, taxis non conduisibles (décor), attribution CC BY à afficher dans les crédits du jeu.

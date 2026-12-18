@@ -45,6 +45,21 @@ résolution 1K JPG ; seules les cartes Color, NormalGL, Roughness et AmbientOccl
 | Grass004 | parcs, jardins, terre-pleins | `…/Grass004` |
 | RoofingTiles006 | (réserve : toits de tuiles) | `…/RoofingTiles006` |
 
+## 1 ter. Modèles générés par IA — Meshy (CC BY 4.0)
+
+Générés le 2026-12-17 sur meshy.ai (compte du propriétaire du projet, offre gratuite). Licence **CC BY 4.0** :
+usage commercial autorisé **avec attribution** (« Generated with Meshy — https://www.meshy.ai »), à reprendre dans les
+crédits du jeu.
+
+| Fichier source | Contenu | Chaîne | Utilisé par |
+|---|---|---|---|
+| `Tools/Meshy/protagonist.glb` | protagoniste (88k triangles, texture 2K PBR) | image Nano Banana (planche en référence) → Meshy 6 Lite → texture par prompt texte | `Art/Characters/Protagonist/` via `rig_meshy_protagonist.py` |
+| `Tools/Meshy/taxi.glb` | petit taxi rouge (110k → 6k triangles) | image Nano Banana → Meshy 6 Lite → texture par image | `Art/Vehicles/Taxi/` via `import_meshy_taxi.py` |
+
+Marques : la planche de référence montre des baskets d'une marque existante ; les images générées les recopiaient.
+Le modèle 3D n'a donc repris que la **forme**, et sa texture a été peinte **à partir d'un texte seul** : aucun logo ou
+emblème de marque n'apparaît sur le modèle du jeu. Le taxi n'a ni logo ni inscription.
+
 ## 2. Packages Unity (Unity Package Manager, registre officiel Unity)
 
 | Package | Version | Licence |
@@ -63,7 +78,8 @@ résolution 1K JPG ; seules les cartes Color, NormalGL, Roughness et AmbientOccl
 | Asset | Auteur | Licence |
 |---|---|---|
 | `Art/Materials/MapOverrides/OSM_Water.mat` | créé par script (`MapSectorImporter`) | propriété du projet |
-| `Art/Characters/Protagonist/Protagonist.fbx` (v3 : ~81k triangles, rig 51 os avec doigts, 5 animations, 20 matériaux) | généré par `Tools/Blender/build_protagonist.py` (Blender 5.2), aucun asset tiers | propriété du projet |
+| `Art/Characters/Protagonist/Protagonist.fbx` + `Textures/` (v4) | maillage et texture **Meshy (CC BY 4.0)**, rig et animations du projet (`rig_meshy_protagonist.py`, `build_protagonist.py`) | CC BY 4.0 — attribution Meshy |
+| `Art/Vehicles/Taxi/Taxi.fbx` + `Textures/` | **Meshy (CC BY 4.0)**, décimé par `import_meshy_taxi.py` | CC BY 4.0 — attribution Meshy |
 | `Art/City/Props/*.fbx` (palmier, lampadaire, ficus, fontaine, conteneur, banc, **mosquée**) | générés par `Tools/Blender/build_city_props.py` | propriété du projet (mosquée : création originale, non copie d'un édifice existant) |
 | `Art/City/Textures/Facades/*.png` (atlas de façades, silhouette) | générés par `FacadeTextureGenerator` sur les photos CC0 ci-dessus | propriété du projet |
 | Ville (plan, bâtiments, routes) | générée par `CityLayoutGenerator` | propriété du projet — ville fictive, aucune enseigne ni marque réelle |
@@ -81,4 +97,4 @@ dessin original généré par le script. Ne pas ajouter de logos de marques rée
 
 ## 5. Aucun autre asset externe
 
-Aucun modèle, texture, son ou animation tiers n'a été téléchargé à ce stade (le personnage est entièrement créé pour le projet). Aucun asset d'un jeu existant n'est utilisé.
+Seuls tiers : les textures CC0 d'ambientCG et les deux modèles Meshy CC BY 4.0 ci-dessus. Aucun asset d'un jeu existant n'est utilisé.

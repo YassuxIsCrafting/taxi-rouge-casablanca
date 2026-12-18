@@ -19,6 +19,9 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 ## Ville fictive v1 ✅ (2026-12-16)
 - Casablanca fictive 3 × 3 km générée par code, 9 quartiers, médina, Corniche, port, mosquée, ~9 800 bâtiments, streaming 36 secteurs.
 
+## Assets IA ✅ (2026-12-17)
+- Protagoniste v4 et taxi générés avec Meshy (CC BY 4.0), riggé/intégrés par script. À faire : écran de crédits avec l'attribution Meshy.
+
 ## Ville v2 (prochaine)
 - Variété : plus de tuiles de façade par style, bâtiments d'angle à pans coupés, rez-de-chaussée à arcades, enseignes sans marques.
 - Médina : terrasses, linge, petites mosquées de quartier, souks couverts ; portes d'entrée praticables.

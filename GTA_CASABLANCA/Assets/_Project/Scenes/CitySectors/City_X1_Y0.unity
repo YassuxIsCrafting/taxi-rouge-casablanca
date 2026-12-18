@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &1871592423
+--- !u!1 &775335806
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,9 +127,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1871592426}
-  - component: {fileID: 1871592425}
-  - component: {fileID: 1871592424}
+  - component: {fileID: 775335809}
+  - component: {fileID: 775335808}
+  - component: {fileID: 775335807}
   m_Layer: 0
   m_Name: City_X1_Y0
   m_TagString: Sector
@@ -137,13 +137,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1871592424
+--- !u!114 &775335807
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1871592423}
+  m_GameObject: {fileID: 775335806}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9bb67d7dda3146743a0316ede75e6cdd, type: 3}
@@ -153,13 +153,13 @@ MonoBehaviour:
   col: 1
   row: 0
   lastStats: 
---- !u!114 &1871592425
+--- !u!114 &775335808
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1871592423}
+  m_GameObject: {fileID: 775335806}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 32bd192714c6c154fa583fc0fab0bcb0, type: 3}
@@ -168,13 +168,13 @@ MonoBehaviour:
   col: 1
   row: 0
   sourceFile: generated (CityLayoutGenerator)
---- !u!4 &1871592426
+--- !u!4 &775335809
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1871592423}
+  m_GameObject: {fileID: 775335806}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -187,4 +187,4 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1871592426}
+  - {fileID: 775335809}

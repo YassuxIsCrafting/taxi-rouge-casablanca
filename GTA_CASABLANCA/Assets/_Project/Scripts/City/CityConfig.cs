@@ -17,7 +17,7 @@ namespace GTA.City
         public StyleMaterials[] facades = new StyleMaterials[4];
 
         [Header("Props (index = PropKind)")]
-        public PropAsset[] props = new PropAsset[7];
+        public PropAsset[] props = new PropAsset[8];
 
         [Serializable] public sealed class StyleMaterials { public FacadeStyle style; public Material[] tints; }
 

@@ -78,23 +78,27 @@ L'ancienne carte OSM (`Casablanca_Map`, tuiles gen-map) reste dans le projet com
 
 ## Le protagoniste
 
-Personnage original modélisé, riggé et animé **par script dans Blender 5.2** ([Tools/Blender/build_protagonist.py](Tools/Blender/build_protagonist.py)),
-version 3, d'après la planche de référence du projet ([Docs/Reference/protagonist_reference.webp](Docs/Reference/protagonist_reference.webp)) :
+Version 4 : modèle **généré par IA avec Meshy** (meshy.ai, offre gratuite, licence **CC BY 4.0**) d'après la planche de
+référence ([Docs/Reference/protagonist_reference.webp](Docs/Reference/protagonist_reference.webp)), puis riggé et animé
+par script dans Blender ([Tools/Blender/rig_meshy_protagonist.py](Tools/Blender/rig_meshy_protagonist.py)).
 
-- jeune homme, cheveux bouclés en volume (~370 boucles) avec dégradé sur les côtés, sourcils épais, bouc et barbe légère ;
-- hoodie noir oversize (capuche baissée, cordons, poche kangourou, bord-côtes), **palmiers brodés** sur la poitrine et
-  dans le dos, t-shirt blanc qui dépasse, cargo noir à poches latérales, high-tops noir et blanc **sans logo de marque** ;
-- corps continu, skinning lissé, 51 os (doigts compris), ~81 000 triangles, 20 matériaux URP ;
-- animations Idle, Walk, Run, Jump, Fall ; en jeu : IK des pieds et caméra qui se recentre.
+- Chaîne Meshy : image de référence (Nano Banana, planche en référence) → modèle 3D (Meshy 6 Lite) → texture PBR
+  **par prompt texte uniquement**, pour ne pas recopier les logos de marque de la planche (baskets sans logo).
+- Rig : squelette et animations du générateur ([build_protagonist.py](Tools/Blender/build_protagonist.py)) posés sur
+  le maillage bras le long du corps ; poids par capsules + masque peau/tissu tiré de la texture pour séparer les mains
+  des cuisses ; facettes soudant main et cuisse coupées ; clips conjugués pour un repos bras baissés.
+- Unity : avatar Humanoid à mapping explicite (51 os) et pose de référence en T ([ProtagonistAssetSetup](GTA_CASABLANCA/Assets/_Project/Scripts/Editor/ProtagonistAssetSetup.cs)),
+  matériau URP Lit (couleur, normales, métal/lissé).
+- ~88 000 triangles, une texture 2K ; animations Idle, Walk, Run, Jump, Fall ; IK des pieds ; caméra recentrée.
 
-Style stylisé (formes lisses, couleurs unies, pas de textures) : inspiré de la planche, ce n'est **pas** un rendu photoréaliste.
+| En jeu | Dos | Poses (Blender) |
+|---|---|---|
+| ![](Docs/Screenshots/meshy_front.png) | ![](Docs/Screenshots/meshy_back.png) | ![](Docs/Screenshots/meshy_protagonist_rig_poses.png) |
 
-| Face | Dos | Visage | En jeu |
-|---|---|---|---|
-| ![](Docs/Screenshots/protagonist_v3_front_blender.png) | ![](Docs/Screenshots/protagonist_v3_back_blender.png) | ![](Docs/Screenshots/protagonist_v3_face_blender.png) | ![](Docs/Screenshots/player_v3_back.png) |
+Taxis : même chaîne Meshy, allégés à 6 000 triangles ([import_meshy_taxi.py](Tools/Blender/import_meshy_taxi.py)) et
+garés le long des trottoirs du centre, de Maârif et du quartier populaire.
 
-Régénérer : `blender --background --factory-startup --python Tools/Blender/build_protagonist.py -- <fbx> <blend> [dossier_aperçus]`,
-puis dans Unity **GTA ▸ Player ▸ Build Player** (Animator, prefab, caméra, placement dans les scènes).
+Crédit (CC BY 4.0) : protagoniste et taxi générés avec Meshy — https://www.meshy.ai.
 
 ## Version de Unity
 

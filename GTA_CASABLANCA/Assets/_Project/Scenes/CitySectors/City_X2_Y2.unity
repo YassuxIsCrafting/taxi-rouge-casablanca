@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &963903424
+--- !u!1 &471898388
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,9 +127,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 963903427}
-  - component: {fileID: 963903426}
-  - component: {fileID: 963903425}
+  - component: {fileID: 471898391}
+  - component: {fileID: 471898390}
+  - component: {fileID: 471898389}
   m_Layer: 0
   m_Name: City_X2_Y2
   m_TagString: Sector
@@ -137,13 +137,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &963903425
+--- !u!114 &471898389
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 963903424}
+  m_GameObject: {fileID: 471898388}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9bb67d7dda3146743a0316ede75e6cdd, type: 3}
@@ -153,13 +153,13 @@ MonoBehaviour:
   col: 2
   row: 2
   lastStats: 
---- !u!114 &963903426
+--- !u!114 &471898390
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 963903424}
+  m_GameObject: {fileID: 471898388}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 32bd192714c6c154fa583fc0fab0bcb0, type: 3}
@@ -168,13 +168,13 @@ MonoBehaviour:
   col: 2
   row: 2
   sourceFile: generated (CityLayoutGenerator)
---- !u!4 &963903427
+--- !u!4 &471898391
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 963903424}
+  m_GameObject: {fileID: 471898388}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -187,4 +187,4 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 963903427}
+  - {fileID: 471898391}

@@ -9,7 +9,7 @@ namespace GTA.City
     public enum Zone { Centre, Medina, Business, Villas, Maarif, Populaire, Industrial, Port, Park, Place, Waterfront }
     public enum GroundKind { Concrete, Sidewalk, Grass, Cobbles, Sand, Plaza, Docks }
     public enum BuildingKind { Block, Tower, Villa, Warehouse, MedinaHouse }
-    public enum PropKind { Palm = 0, Lamp = 1, Ficus = 2, Fountain = 3, Container = 4, Bench = 5, Mosque = 6 }
+    public enum PropKind { Palm = 0, Lamp = 1, Ficus = 2, Fountain = 3, Container = 4, Bench = 5, Mosque = 6, Taxi = 7 }
 
     /// <summary>Axis-aligned rectangle on the ground plane (x = east, z = north), metres.</summary>
     [Serializable]

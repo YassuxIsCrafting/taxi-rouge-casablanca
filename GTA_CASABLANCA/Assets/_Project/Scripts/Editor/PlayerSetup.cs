@@ -30,7 +30,7 @@ namespace GTA.Editor
         [MenuItem("GTA/Player/Build Player (controller, prefab, scenes)")]
         public static string BuildAll()
         {
-            var log = new List<string> { BuildAnimatorController(), BuildPrefab() };
+            var log = new List<string> { ProtagonistAssetSetup.Configure(), BuildAnimatorController(), BuildPrefab() };
             log.Add(PlaceInScene(SceneNames.PlayerTest, false));
             if (File.Exists($"{ProjectSetup.ScenesDir}/{SceneNames.CityMain}.unity")) log.Add(PlaceInScene(SceneNames.CityMain, false));
             AssetDatabase.SaveAssets();

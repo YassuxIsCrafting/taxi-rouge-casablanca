@@ -139,7 +139,7 @@ namespace GTA.Editor.City
                 cfg.facades[(int)s] = new CityConfig.StyleMaterials { style = s, tints = mats };
             }
 
-            cfg.props = new CityConfig.PropAsset[7];
+            cfg.props = new CityConfig.PropAsset[8];
             foreach (PropKind k in System.Enum.GetValues(typeof(PropKind))) cfg.props[(int)k] = LoadProp(k);
             EditorUtility.SetDirty(cfg);
             AssetDatabase.SaveAssets();
@@ -150,7 +150,7 @@ namespace GTA.Editor.City
         static string ImportProps()
         {
             int n = 0;
-            foreach (var path in Directory.GetFiles(PropDir, "*.fbx"))
+            foreach (var path in Directory.GetFiles(PropDir, "*.fbx").Append(TaxiPath))
             {
                 var p = path.Replace('\\', '/');
                 if (AssetImporter.GetAtPath(p) is not ModelImporter mi) continue;
@@ -169,15 +169,37 @@ namespace GTA.Editor.City
         // Blender (x, y, z) -> Unity (-x, z, -y) for props exported facing -Y (see build_city_props.py).
         static Bounds B(float bx, float by, float bz, float sx, float sy, float sz) => new(new Vector3(-bx, bz, -by), new Vector3(sx, sz, sy));
 
+        public const string TaxiDir = Root + "/Art/Vehicles/Taxi";
+        public const string TaxiPath = TaxiDir + "/Taxi.fbx";
+
+        /// <summary>URP Lit material of the Meshy taxi (textures exported by Tools/Blender/import_meshy_taxi.py).</summary>
+        static Material TaxiMaterial()
+        {
+            string tex = TaxiDir + "/Textures/";
+            void Import(string file, bool normal, bool srgb)
+            {
+                if (AssetImporter.GetAtPath(tex + file) is not TextureImporter ti) return;
+                ti.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+                ti.sRGBTexture = srgb; ti.maxTextureSize = 1024; ti.mipmapEnabled = true; ti.SaveAndReimport();
+            }
+            Import("Taxi_BaseColor.png", false, true); Import("Taxi_Normal.png", true, false); Import("Taxi_MetallicSmoothness.png", false, false);
+            var m = Mat("Vehicle_Taxi", Color.white, Tex(tex + "Taxi_BaseColor.png"), Tex(tex + "Taxi_Normal.png"), null, 1f);
+            m.SetTexture("_MetallicGlossMap", Tex(tex + "Taxi_MetallicSmoothness.png"));
+            m.EnableKeyword("_METALLICSPECGLOSSMAP"); m.SetFloat("_SmoothnessTextureChannel", 0f); m.SetFloat("_Metallic", 1f);
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
         static CityConfig.PropAsset LoadProp(PropKind k)
         {
-            var path = $"{PropDir}/{k}.fbx";
+            var path = k == PropKind.Taxi ? TaxiPath : $"{PropDir}/{k}.fbx";
             var go = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             var a = new CityConfig.PropAsset { kind = k };
             if (go == null) { Debug.LogWarning($"[City] Missing prop {path}"); return a; }
             var mf = go.GetComponentInChildren<MeshFilter>(); var mr = go.GetComponentInChildren<MeshRenderer>();
             a.mesh = mf != null ? mf.sharedMesh : null;
             a.materials = mr != null ? mr.sharedMaterials : new Material[0];
+            if (k == PropKind.Taxi) a.materials = new[] { TaxiMaterial() };
             a.colliders = k switch
             {
                 PropKind.Palm => new[] { new Bounds(new Vector3(0, 4, 0), new Vector3(0.6f, 8, 0.6f)) },
@@ -185,6 +207,7 @@ namespace GTA.Editor.City
                 PropKind.Ficus => new[] { new Bounds(new Vector3(0, 1.5f, 0), new Vector3(0.5f, 3, 0.5f)) },
                 PropKind.Fountain => new[] { new Bounds(new Vector3(0, 0.35f, 0), new Vector3(7.6f, 0.7f, 7.6f)), new Bounds(new Vector3(0, 1.8f, 0), new Vector3(1f, 2.4f, 1f)) },
                 PropKind.Container => new[] { B(0, 0, 1.3f, 2.44f, 12f, 2.6f) },
+                PropKind.Taxi => new[] { new Bounds(new Vector3(0, 0.8f, 0), new Vector3(1.85f, 1.5f, 3.85f)) },
                 PropKind.Bench => new[] { new Bounds(new Vector3(0, 0.4f, 0), new Vector3(1.9f, 0.8f, 0.6f)) },
                 PropKind.Mosque => new[]
                 {
