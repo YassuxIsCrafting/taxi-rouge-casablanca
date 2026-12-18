@@ -9,7 +9,7 @@ Projet original : aucun asset, nom de personnage ou contenu d'un jeu existant n'
 | Rendu | Universal Render Pipeline 17.6 (profil PC) |
 | Plateforme | PC Windows (consoles prévues plus tard) |
 | Monde | **Casablanca fictive** 3 × 3 km générée par code (quartiers, médina, Corniche, port, mosquée), streamée par secteurs de 500 m |
-| État | Fondations + personnage + ville v1 + voitures conduisibles + **trafic IA** |
+| État | Fondations + personnage + ville v1 + voitures + trafic IA + **piétons** |
 
 ![La Casablanca fictive vue du ciel](Docs/Screenshots/city_aerial.png)
 
@@ -110,6 +110,23 @@ Une trentaine de taxis IA circulent autour du joueur, **à droite** comme au Mar
 | Dans la rue | Vue aérienne |
 |---|---|
 | ![](Docs/Screenshots/traffic_street.png) | ![](Docs/Screenshots/traffic_aerial.png) |
+
+## Piétons
+
+Une quarantaine de passants marchent autour du joueur sur les trottoirs.
+
+- 6 tenues générées par le même script Blender que le personnage d'origine ([build_pedestrians.js](Tools/Blender/build_pedestrians.js)) :
+  couleurs, teintes de peau, cheveux courts ou bouclés, ~18-22k triangles ; même squelette, donc mêmes animations.
+- Réseau de trottoirs tiré du plan (`SidewalkNetwork`) : boucle au milieu du trottoir de chaque îlot, traversées
+  aux coins vers l'îlot d'en face.
+- Comportement (`PedestrianAgent`) : marche à vitesse variable, pauses, contournement des gens, traversée seulement
+  quand aucune voiture n'arrive ; **fuite** quand une voiture rapide fonce sur eux ; **renversés** si une voiture les
+  percute. Les voitures IA s'arrêtent devant les piétons.
+- `PedestrianManager` : apparition entre 25 et 110 m, recyclage au-delà de 150 m.
+
+| Sur le trottoir | Les 6 tenues |
+|---|---|
+| ![](Docs/Screenshots/peds_street.png) | ![](Docs/Screenshots/pedestrian_variants.png) |
 
 ## Le protagoniste
 

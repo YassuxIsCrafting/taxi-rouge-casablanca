@@ -42,7 +42,7 @@ namespace GTA.Traffic
         {
             _net = net; _rng = new System.Random(seed);
             _car = GetComponent<VehicleController>(); _rb = GetComponent<Rigidbody>();
-            _mask = LayerMask.GetMask(GameLayers.Vehicle, GameLayers.Player);
+            _mask = LayerMask.GetMask(GameLayers.Vehicle, GameLayers.Player, GameLayers.NPC);
             _lane = lane; _dir = dir;
             StartLeg(along);
             var p = Eval(0f, out var tan);

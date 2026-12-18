@@ -305,6 +305,9 @@ namespace GTA.Editor.City
             var sky = new GameObject("Skyline"); sky.AddComponent<CitySkyline>().config = cfg;
             var traffic = new GameObject("Traffic").AddComponent<GTA.Traffic.TrafficManager>();
             traffic.config = cfg;
+            NpcSetup.BuildPrefabs();
+            var peds = new GameObject("Pedestrians").AddComponent<GTA.NPC.PedestrianManager>();
+            peds.config = cfg; peds.prefabs = NpcSetup.LoadPrefabs();
 
             var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
             var cam = camGo.AddComponent<Camera>(); cam.nearClipPlane = 0.2f; cam.farClipPlane = 6000f;

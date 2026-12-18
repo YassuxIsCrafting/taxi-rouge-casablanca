@@ -79,6 +79,7 @@ emblème de marque n'apparaît sur le modèle du jeu. Le taxi n'a ni logo ni ins
 |---|---|---|
 | `Art/Materials/MapOverrides/OSM_Water.mat` | créé par script (`MapSectorImporter`) | propriété du projet |
 | `Art/Characters/Protagonist/Protagonist.fbx` + `Textures/` (v4) | maillage et texture **Meshy (CC BY 4.0)**, rig et animations du projet (`rig_meshy_protagonist.py`, `build_protagonist.py`) | CC BY 4.0 — attribution Meshy |
+| `Art/Characters/Pedestrians/Ped_0..5.fbx` | générés par `build_protagonist.py` (variantes `build_pedestrians.js`) | propriété du projet |
 | `Art/Vehicles/Taxi/Taxi.fbx` + `Textures/` | **Meshy (CC BY 4.0)**, décimé par `import_meshy_taxi.py` | CC BY 4.0 — attribution Meshy |
 | `Art/City/Props/*.fbx` (palmier, lampadaire, ficus, fontaine, conteneur, banc, **mosquée**) | générés par `Tools/Blender/build_city_props.py` | propriété du projet (mosquée : création originale, non copie d'un édifice existant) |
 | `Art/City/Textures/Facades/*.png` (atlas de façades, silhouette) | générés par `FacadeTextureGenerator` sur les photos CC0 ci-dessus | propriété du projet |

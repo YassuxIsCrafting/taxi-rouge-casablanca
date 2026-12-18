@@ -26,8 +26,8 @@
 | `GTA.Missions` | Scripts/Missions | Core | `IMission`, `MissionState` |
 | `GTA.UI` | Scripts/UI | Core, SaveSystem, Input System | `MainMenuController` |
 | `GTA.Editor` | Scripts/Editor | (Éditeur uniquement) | `ProjectSetup`, `MapSectorImporter`, `CasablancaMapEditorLoader`, `CharacterImportPostprocessor`, `PlayerSetup` |
-| `GTA.Tests.EditMode` | Tests/EditMode | Core, World, City, Traffic, SaveSystem, Economy | 21 tests NUnit |
-| `GTA.Tests.PlayMode` | Tests/PlayMode | Core, Player, World, Vehicles, City, Cinemachine | 14 tests (7 joueur, 5 véhicule, 2 trafic) (avatar, doigts, marche/course, saut, caméra, recentrage, IK pieds) |
+| `GTA.Tests.EditMode` | Tests/EditMode | Core, World, City, Traffic, SaveSystem, Economy | 23 tests NUnit |
+| `GTA.Tests.PlayMode` | Tests/PlayMode | Core, Player, World, Vehicles, City, Cinemachine | 16 tests (7 joueur, 5 véhicule, 2 trafic, 2 piétons) (avatar, doigts, marche/course, saut, caméra, recentrage, IK pieds) |
 
 Les systèmes futurs n'ont volontairement **que des contrats** (interfaces/modèles) : leur implémentation suivra la
 validation de l'architecture (règle « pas de développement prématuré »).
@@ -178,6 +178,22 @@ TrafficDriver ─ Rigidbody cinématique (MovePosition) ; BoxCast avant (Vehicle
 
 - Conduite à droite : voie = (horizontale ? −sens : +sens) × décalage.
 - La circulation n'existe que dans les secteurs chargés (contrôle par rayon sur le layer Road avant l'apparition).
+
+## Piétons
+
+```
+SidewalkNetwork (données pures)  ← CityLayout.blocks
+  Loop : rectangle au milieu du trottoir (place/parc : 3 m du bord) ; PointOn(s), coins, SOf(point)
+  CrossingFrom(coin, cap) : îlot en face, de l'autre côté de la rue, point d'arrivée sur sa boucle
+PedestrianManager (City_Main) ─ 40 passants, prefabs Ped_0..5 (échelle 0,94-1,06)
+PedestrianAgent ─ Rigidbody cinématique + capsule (layer NPC) ; états Walk / Pause / WaitToCross / Cross ;
+                  SphereCast avant (NPC, Player) → arrêt puis pas de côté ; scan 0,2 s des voitures dynamiques > 6 m/s
+                  qui arrivent → fuite latérale ; collision > 4 m/s → renversé (corps physique), recyclé après 8 s
+Animator : Protagonist.controller (clips Humanoid du protagoniste), culling complet hors écran, skinning 2 os
+```
+
+- Le trafic détecte aussi le layer NPC : les voitures IA s'arrêtent pour les piétons qui traversent.
+- Variantes générées par `build_protagonist.py` avec `GTA_VARIANT` (couleurs, palmier, boucles, décimation).
 
 ## Layers et tags
 

@@ -58,6 +58,14 @@ MATS = {
 }
 MAT_ORDER = list(MATS.keys())
 
+# Variants (pedestrians): GTA_VARIANT='{"colors": {"Hoodie": [r,g,b], ...}, "palm": false, "curls": 0, "decimate": 0.3}'
+import json
+VARIANT = json.loads(os.environ.get("GTA_VARIANT", "{}"))
+for _k, _rgb in VARIANT.get("colors", {}).items():
+    _m = MATS[_k]; _b = _m.node_tree.nodes.get("Principled BSDF")
+    _b.inputs["Base Color"].default_value = (*_rgb, 1); _m.diffuse_color = (*_rgb, 1)
+CURLS = int(VARIANT.get("curls", 340))
+
 
 # ------------------------------------------------------------------ skeleton (T-pose)
 BONES = [  # name, head, tail, parent
@@ -315,8 +323,9 @@ def palm_tree(name, cx, cz, h, face):
         blobs = [(2 * cx - x, z, L, W, -a) for (x, z, L, W, a) in blobs]
     return decal_blobs(name, blobs, "Embroidery", face)
 
-palm_tree("PalmChest", 0.098, 1.355, 0.085, -1)   # wearer's left chest
-palm_tree("PalmBack", 0.0, 1.215, 0.29, +1)       # large back print
+if VARIANT.get("palm", True):
+    palm_tree("PalmChest", 0.098, 1.355, 0.085, -1)   # wearer's left chest
+    palm_tree("PalmBack", 0.0, 1.215, 0.29, +1)       # large back print
 
 # kangaroo pocket + side openings, drawstrings, rolled hood
 box("KangarooPocket", (0, torso_surface_y(0, 1.095, -1) - 0.0015, 1.095), (0.25, 0.007, 0.125), "HoodieDk", TORSO_BONES,
@@ -407,11 +416,11 @@ def add_curl(u, r, mat):
     for f in bm.faces:
         if f not in before: f.material_index = mi(mat)
 n = 0
-while n < 340:
+while n < CURLS:
     u = V((random.uniform(-1, 1), random.uniform(-1, 1), random.uniform(0.05, 1))).normalized()
     if u.z < 0.22 or (u.y < -0.55 and u.z < 0.45): continue
     add_curl(u, random.uniform(0.0105, 0.0165), "HairCurl" if random.random() < 0.35 else "Hair"); n += 1
-for i in range(26):  # a few curls falling on the forehead
+for i in range(26 if CURLS > 0 else 0):  # a few curls falling on the forehead
     u = V((random.uniform(-0.45, 0.45), -0.92, random.uniform(0.28, 0.48))).normalized()
     add_curl(u, random.uniform(0.010, 0.014), "Hair" if i % 3 else "HairCurl")
 finalize(new_obj("Curls", bm), ["Head"])
@@ -495,6 +504,9 @@ for p in parts: p.select_set(True)
 bpy.context.view_layer.objects.active = parts[0]
 bpy.ops.object.join()
 body = bpy.context.active_object
+if VARIANT.get("decimate", 1.0) < 1.0:
+    _dec = body.modifiers.new("dec", "DECIMATE"); _dec.ratio = VARIANT["decimate"]
+    bpy.ops.object.modifier_apply(modifier=_dec.name)
 body.name = "Protagonist_Body"
 # drop unused material slots
 used = {p.material_index for p in body.data.polygons}

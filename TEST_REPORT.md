@@ -165,3 +165,17 @@ rapide, voitures garées immobiles quand on les percute (cinématiques), pas enc
 
 Limites : toutes les voitures IA sont des taxis rouges, pas de feux ni de priorité à droite (réservation simple), pas de
 changement de voie ni de dépassement, une épave reste où elle s'arrête, pas encore de piétons.
+
+---
+
+# Ajout : piétons (2026-12-18)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 58 | Variantes Blender | ✅ 6 passants, 17,9k à 22,3k triangles, 51 os, avatars Humanoid valides | sortie `build_pedestrians.js`, import |
+| 59 | Réseau de trottoirs (EditMode) | ✅ 2/2 : >400 boucles, aucun point dans un bâtiment ni sur la chaussée ; >500 traversées, toutes vers un autre îlot sans traverser de bâtiment | `SidewalkNetworkTests` |
+| 60 | Observation en jeu (1 min) | ✅ 40 passants, 32-37 en marche, jusqu'à 4 en traversée, aucun dans un bâtiment, aucune erreur | `script eval` |
+| 61 | Tests PlayMode | ✅ **16/16** dont piétons : foule, marche, hors bâtiments ; fuite devant une voiture à 15 m/s ; renversé par une voiture à 12 m/s | journal éditeur |
+
+Limites : pas de ragdoll (le corps bascule d'un bloc), uniquement des jeunes hommes en hoodie, pas de piétons dans
+la médina ni sur la Corniche, chevauchements possibles quand deux passants se croisent de près.

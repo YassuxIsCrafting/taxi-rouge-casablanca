@@ -1,7 +1,7 @@
 {
     "name": "GTA.NPC",
     "rootNamespace": "GTA.NPC",
-    "references": ["GTA.Core","Unity.AI.Navigation"],
+    "references": ["GTA.Core","GTA.City","GTA.Vehicles","GTA.Traffic","Unity.AI.Navigation"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

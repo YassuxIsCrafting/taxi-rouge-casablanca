@@ -2,9 +2,9 @@ using UnityEngine;
 
 namespace GTA.NPC
 {
-    public enum NpcMood { Calm, Alert, Fleeing, Aggressive }
+    public enum NpcMood { Calm, Alert, Fleeing, Aggressive, Down }
 
-    /// <summary>Contract for pedestrians. Driven by NavMesh (AI Navigation) on sidewalks, pooled by the population manager.</summary>
+    /// <summary>Contract for pedestrians (PedestrianAgent walks the sidewalk loops of SidewalkNetwork).</summary>
     public interface INpcAgent
     {
         NpcMood Mood { get; }
