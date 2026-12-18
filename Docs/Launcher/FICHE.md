@@ -51,7 +51,7 @@ Champs du formulaire « Nouveau jeu », à copier tels quels.
 
 | Champ | Valeur |
 |---|---|
-| URL du build | *(lien de la release GitHub, rempli après publication)* |
+| URL du build | https://github.com/YassuxIsCrafting/taxi-rouge-casablanca/releases/download/v0.1.0/TaxiRouge_0.1.0_Windows.zip |
 | Type d'installation | Auto (le fichier est un .zip) |
 | Exécutable du jeu | `TaxiRouge.exe` |
 | Version | 0.1.0 |
