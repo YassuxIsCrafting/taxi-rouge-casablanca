@@ -9,7 +9,8 @@
         "GTA.Economy",
         "GTA.City",
         "GTA.Player",
-        "GTA.Vehicles"
+        "GTA.Vehicles",
+        "GTA.Traffic"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

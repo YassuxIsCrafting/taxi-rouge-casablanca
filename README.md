@@ -138,6 +138,11 @@ La première activité du jeu : monte dans un taxi rouge (E), un client appelle.
 3. **Dépose-le à temps** : 15 DH + 6 DH par 100 m, +25 % de pourboire si tu arrives vite. Trop lent : il part sans payer.
    Quitter le taxi plus de 15 s annule la course.
 
+**GPS** : une ligne bleue suit les rues jusqu'au client puis jusqu'à l'adresse, et la distance restante s'affiche.
+Le tarif et le chrono se calculent sur ce trajet réel.
+
+![GPS sur la mini-carte](Docs/Screenshots/gps_route.png)
+
 Interface (`GameHud`) : argent en dirhams (sauvegardé), objectif et chrono, messages, mini-carte qui tourne avec la
 caméra (dessinée depuis le plan de la ville), nom du quartier, vitesse en km/h.
 

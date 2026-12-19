@@ -19,6 +19,9 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 ## Ville fictive v1 ✅ (2026-12-16)
 - Casablanca fictive 3 × 3 km générée par code, 9 quartiers, médina, Corniche, port, mosquée, ~9 800 bâtiments, streaming 36 secteurs.
 
+## GPS ✅ (2026-12-19)
+- Itinéraire par les rues sur la mini-carte, distance restante, tarif et chrono sur le trajet réel. Sera dans la prochaine version (la release 0.1.0 ne l'a pas).
+
 ## Interface + courses de taxi ✅ (2026-12-18)
 - HUD (argent, objectif, chrono, mini-carte, quartier, vitesse), courses de taxi rémunérées.
 - Suite pour la démo : son, menu pause/options, build .exe testé, variété des voitures et passants, écran de crédits, 2e type de mission.

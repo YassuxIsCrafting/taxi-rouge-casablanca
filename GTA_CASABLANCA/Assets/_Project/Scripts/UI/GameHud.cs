@@ -3,6 +3,7 @@ using GTA.Core;
 using GTA.Economy;
 using GTA.Missions;
 using GTA.Player;
+using GTA.Traffic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,6 +22,9 @@ namespace GTA.UI
         const float MapSize = 300f, MetresShown = 420f, MapPxPerMetre = 0.2f;   // texture: 5 m per pixel
         Text _money, _objective, _timer, _toast, _district, _speed;
         RectTransform _mapImage, _arrow, _blip;
+        readonly System.Collections.Generic.List<RectTransform> _routeLines = new();
+        readonly System.Collections.Generic.List<Vector2> _routePoints = new();
+        RouteMap _shownRoute; float _routeCheck;
         CityLayout _layout;
         PlayerVehicleInteraction _player;
         Transform _cam;
@@ -30,6 +34,9 @@ namespace GTA.UI
         public string MoneyText => _money != null ? _money.text : "";
         public string ObjectiveText => _objective != null ? _objective.text : "";
         public string DistrictText => _district != null ? _district.text : "";
+        /// <summary>Road distance left to the objective, in metres (0 without one).</summary>
+        public float RouteMetres { get; private set; }
+        public int RouteLineCount { get { int n = 0; foreach (var l in _routeLines) if (l.gameObject.activeSelf) n++; return n; } }
         public string ToastText => _toast != null && _toast.enabled ? _toast.text : "";
 
         void Start()
@@ -172,6 +179,41 @@ namespace GTA.UI
             return tex;
         }
 
+        /// <summary>Redraws the GPS line on the map four times a second (at once for a new destination).</summary>
+        void UpdateRoute(Vector3 me)
+        {
+            var route = job != null ? job.Route : null;
+            _routeCheck -= Time.deltaTime;
+            if (route == _shownRoute && (_routeCheck > 0f || route == null)) return;
+            _shownRoute = route; _routeCheck = 0.25f;
+            float metres = route != null ? route.Trace(me, _routePoints) : 0f;
+            if (route == null || float.IsInfinity(metres)) { metres = 0f; _routePoints.Clear(); }
+            RouteMetres = metres;
+
+            const float width = 7f;
+            float scale = MapSize / MetresShown;
+            var b = _layout.bounds;
+            int used = 0;
+            for (int i = 1; i < _routePoints.Count; i++)
+            {
+                Vector2 p = (_routePoints[i - 1] - new Vector2(b.x0, b.z0)) * scale, q = (_routePoints[i] - new Vector2(b.x0, b.z0)) * scale;
+                if ((q - p).sqrMagnitude < 0.01f) continue;
+                if (used == _routeLines.Count)
+                {
+                    var line = Dot(_mapImage, "Route", new Color(0.2f, 0.75f, 1f), width);
+                    line.anchorMin = line.anchorMax = Vector2.zero;               // map corner = city corner
+                    line.GetComponent<Image>().raycastTarget = false;
+                    _routeLines.Add(line);
+                }
+                var rt = _routeLines[used++];
+                rt.gameObject.SetActive(true);
+                rt.anchoredPosition = (p + q) * 0.5f;
+                rt.sizeDelta = new Vector2((q - p).magnitude + width, width);     // + width: the corners join up
+                rt.localEulerAngles = new Vector3(0f, 0f, Mathf.Atan2(q.y - p.y, q.x - p.x) * Mathf.Rad2Deg);
+            }
+            for (int i = used; i < _routeLines.Count; i++) _routeLines[i].gameObject.SetActive(false);
+        }
+
         // ---- per frame ------------------------------------------------------------------------------------
 
         void LateUpdate()
@@ -187,8 +229,10 @@ namespace GTA.UI
             if (job != null)
             {
                 _objective.text = job.Objective;
-                _timer.text = job.Current == TaxiJob.Phase.ToDestination ? $"{Mathf.FloorToInt(job.TimeLeft / 60f)}:{Mathf.FloorToInt(job.TimeLeft % 60f):00}" : "";
-                _timer.color = job.TimeLeft < 15f ? new Color(1f, 0.35f, 0.3f) : new Color(1f, 0.85f, 0.3f);
+                string clock = job.Current == TaxiJob.Phase.ToDestination ? $"{Mathf.FloorToInt(job.TimeLeft / 60f)}:{Mathf.FloorToInt(job.TimeLeft % 60f):00}" : "";
+                string metres = RouteMetres <= 0f ? "" : RouteMetres >= 1000f ? $"{RouteMetres / 1000f:0.0} km" : $"{Mathf.RoundToInt(RouteMetres / 10f) * 10} m";
+                _timer.text = clock != "" && metres != "" ? $"{clock} · {metres}" : clock + metres;
+                _timer.color = job.Current == TaxiJob.Phase.ToDestination && job.TimeLeft < 15f ? new Color(1f, 0.35f, 0.3f) : new Color(1f, 0.85f, 0.3f);
             }
 
             if (_player == null) return;
@@ -211,6 +255,7 @@ namespace GTA.UI
                 _mapImage.anchoredPosition = Vector2.zero;
                 _mapImage.localEulerAngles = new Vector3(0, 0, yaw);
             }
+            UpdateRoute(me);
             float heading = car != null ? car.transform.eulerAngles.y : _player.transform.eulerAngles.y;
             _arrow.localEulerAngles = new Vector3(0, 0, yaw - heading);
 

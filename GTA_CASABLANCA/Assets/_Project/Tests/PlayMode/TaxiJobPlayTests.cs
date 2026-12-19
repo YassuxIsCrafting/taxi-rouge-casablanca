@@ -57,11 +57,17 @@ namespace GTA.Tests
             Assert.That(_hud.ObjectiveText, Does.Contain("client"));
             float d0 = Vector3.Distance(taxi.transform.position, _job.Pickup);
             Assert.That(d0, Is.InRange(100f, 380f));
+            yield return new WaitForSeconds(0.5f);
+            Assert.That(_hud.RouteLineCount, Is.GreaterThan(0), "GPS line on the minimap");
+            Assert.That(_hud.RouteMetres, Is.GreaterThanOrEqualTo(d0 - 30f), "road distance is not shorter than the straight line");
 
             Put(taxi, _job.Pickup);
             for (float t = 0; t < 6f && _job.Current != TaxiJob.Phase.ToDestination; t += 0.1f) yield return new WaitForSeconds(0.1f);
             Assert.That(_job.Current, Is.EqualTo(TaxiJob.Phase.ToDestination), "client picked up");
             Assert.That(_job.TimeLeft, Is.GreaterThan(30f));
+            yield return new WaitForSeconds(0.5f);
+            float routeStart = _hud.RouteMetres;
+            Assert.That(routeStart, Is.GreaterThan(190f), "GPS switched to the drop-off");
             Assert.That(Vector3.Distance(_job.Pickup, _job.Dropoff), Is.GreaterThan(190f));
 
             Put(taxi, _job.Dropoff);
@@ -88,6 +94,9 @@ namespace GTA.Tests
             yield return new WaitForSeconds(14.5f);
             Assert.That(_job.Current, Is.EqualTo(TaxiJob.Phase.OffDuty), "ride cancelled after 15 s out of the taxi");
             Assert.That(_hud.ObjectiveText, Does.Contain("taxi"));
+            yield return null;
+            Assert.That(_hud.RouteLineCount, Is.Zero, "GPS line removed with the ride");
+            Assert.That(_hud.RouteMetres, Is.Zero);
         }
     }
 }

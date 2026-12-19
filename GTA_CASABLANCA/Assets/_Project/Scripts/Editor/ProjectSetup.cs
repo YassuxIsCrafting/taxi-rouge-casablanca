@@ -176,10 +176,10 @@ namespace GTA.Editor
         public static string ConfigureBuildScenes()
         {
             var list = new List<EditorBuildSettingsScene>();
-            foreach (var n in new[] { SceneNames.Bootstrap, SceneNames.MainMenu, SceneNames.CasablancaMap, SceneNames.PlayerTest, SceneNames.VehicleTest })
+            foreach (var n in new[] { SceneNames.Bootstrap, SceneNames.MainMenu, SceneNames.CityMain, SceneNames.PlayerTest, SceneNames.VehicleTest })
                 list.Add(new EditorBuildSettingsScene($"{ScenesDir}/{n}.unity", true));
             EditorBuildSettings.scenes = list.ToArray();
-            return "Build scenes: Bootstrap(0), MainMenu, Casablanca_Map, Player_Test, Vehicle_Test (sector scenes stream via Addressables)";
+            return "Build scenes: Bootstrap(0), MainMenu, City_Main, Player_Test, Vehicle_Test (sector scenes stream via Addressables)";
         }
 
         // ---------------------------------------------------------------- scenes

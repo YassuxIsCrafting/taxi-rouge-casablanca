@@ -32,8 +32,18 @@ namespace GTA.Tests
             yield return SceneManager.LoadSceneAsync(SceneNames.CityMain, LoadSceneMode.Single);
             yield return new WaitForSeconds(2f);
             var pvi = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerVehicleInteraction>();
-            VehicleController car = null;
-            foreach (var v in Object.FindObjectsByType<VehicleController>()) if (!v.HasDriver) { car = v; break; }
+            VehicleController car = null; float best = float.MaxValue;      // the nearest: a far one is out of earshot until the camera arrives
+            for (float t = 0f; t < 30f && car == null; t += 0.25f)          // parked cars come with the streamed sectors
+            {
+            yield return new WaitForSeconds(0.25f);
+            foreach (var v in Object.FindObjectsByType<VehicleController>())
+            {
+                var ai = v.GetComponent<GTA.Traffic.TrafficDriver>();
+                float d = (v.transform.position - pvi.transform.position).sqrMagnitude;
+                if (!v.HasDriver && (ai == null || !ai.Active) && d < best) { best = d; car = v; }
+            }
+            }
+            Assert.That(car, Is.Not.Null, "a parked car");
             pvi.EnterVehicle(car);
             pvi.DriveOverride = new Vector2(0f, 1f);
             yield return new WaitForSeconds(1.5f);

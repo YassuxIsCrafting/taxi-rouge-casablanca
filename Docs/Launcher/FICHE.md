@@ -55,7 +55,7 @@ Champs du formulaire « Nouveau jeu », à copier tels quels.
 | Type d'installation | Auto (le fichier est un .zip) |
 | Exécutable du jeu | `TaxiRouge.exe` |
 | Version | 0.1.0 |
-| Taille (octets) | 874680320 |
+| Taille (octets) | 671338550 |
 
 ## Boutique
 

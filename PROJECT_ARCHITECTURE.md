@@ -26,8 +26,8 @@
 | `GTA.Missions` | Scripts/Missions | Core | `IMission`, `MissionState` |
 | `GTA.UI` | Scripts/UI | Core, SaveSystem, Input System | `MainMenuController` |
 | `GTA.Editor` | Scripts/Editor | (Éditeur uniquement) | `ProjectSetup`, `MapSectorImporter`, `CasablancaMapEditorLoader`, `CharacterImportPostprocessor`, `PlayerSetup` |
-| `GTA.Tests.EditMode` | Tests/EditMode | Core, World, City, Traffic, SaveSystem, Economy | 25 tests NUnit |
-| `GTA.Tests.PlayMode` | Tests/PlayMode | Core, Player, World, Vehicles, City, Cinemachine | 18 tests (7 joueur, 5 véhicule, 2 trafic, 2 piétons, 2 taxi) (avatar, doigts, marche/course, saut, caméra, recentrage, IK pieds) |
+| `GTA.Tests.EditMode` | Tests/EditMode | Core, World, City, Traffic, SaveSystem, Economy | 27 tests NUnit |
+| `GTA.Tests.PlayMode` | Tests/PlayMode | Core, Player, World, Vehicles, City, Cinemachine | 21 tests (7 joueur, 5 véhicule, 2 trafic, 2 piétons, 2 taxi, 3 démo) (avatar, doigts, marche/course, saut, caméra, recentrage, IK pieds) |
 
 Les systèmes futurs n'ont volontairement **que des contrats** (interfaces/modèles) : leur implémentation suivra la
 validation de l'architecture (règle « pas de développement prématuré »).
@@ -184,7 +184,9 @@ TrafficDriver ─ Rigidbody cinématique (MovePosition) ; BoxCast avant (Vehicle
 ```
 TaxiJob (GTA.Missions, City_Main)  OffDuty → ToClient → ToDestination → OffDuty
   arrêts : point de boucle de trottoir (hors médina/parc/place, loin des coins) + bord de chaussée vérifié sur le plan
-  prise en charge : taxi à < 9 m et < 2,5 m/s ; dépôt : < 10 m ; temps = trajet × 1,35 / 10 m/s + 25 s
+  prise en charge : taxi à < 9 m et < 2,5 m/s ; dépôt : < 10 m ; temps = trajet par la route / 10 m/s + 25 s
+  GPS : RouteMap (GTA.Traffic) = Dijkstra depuis la destination sur les carrefours, une fois par course ; Trace(position)
+        redonne le trajet restant ; GameHud le dessine 4 fois/s sur la mini-carte, avec la distance
   Fare() : 15 DH + 6 DH/100 m, +25 % si > 40 % du temps restant ; événement Message → HUD
 PlayerMoney (GTA.Economy)  Wallet persistant (PlayerPrefs), 200 DH au départ
 CityZones (GTA.City)  noms des quartiers, zone d'un point

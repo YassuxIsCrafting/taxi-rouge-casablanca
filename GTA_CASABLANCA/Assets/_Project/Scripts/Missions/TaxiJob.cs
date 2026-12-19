@@ -3,6 +3,7 @@ using GTA.City;
 using GTA.Economy;
 using GTA.NPC;
 using GTA.Player;
+using GTA.Traffic;
 using GTA.Vehicles;
 using UnityEngine;
 
@@ -32,6 +33,8 @@ namespace GTA.Missions
         public int RidesDone { get; private set; }
         public long LastFare { get; private set; }
         public Vector3? Target => Current == Phase.ToClient ? Pickup : Current == Phase.ToDestination ? Dropoff : null;
+        /// <summary>GPS to the current target (null off duty).</summary>
+        public RouteMap Route { get; private set; }
         public string Objective { get; private set; } = "";
         public event Action<string> Message;
 
@@ -40,6 +43,7 @@ namespace GTA.Missions
         public MissionState State => Current == Phase.OffDuty ? MissionState.Available : MissionState.Active;
 
         SidewalkNetwork _net;
+        TrafficNetwork _roads;
         CityLayout _layout;
         System.Random _rng;
         PlayerVehicleInteraction _player;
@@ -51,7 +55,7 @@ namespace GTA.Missions
         void Start()
         {
             _rng = new System.Random(seed);
-            if (config != null) { _layout = CityRuntime.GetLayout(config.seed); _net = SidewalkNetwork.For(_layout); }
+            if (config != null) { _layout = CityRuntime.GetLayout(config.seed); _net = SidewalkNetwork.For(_layout); _roads = TrafficNetwork.For(_layout); }
         }
 
         public void Begin() { if (Current == Phase.OffDuty) _cooldown = 0f; }
@@ -135,6 +139,9 @@ namespace GTA.Missions
         void NewClient(Vector3 from)
         {
             if (!PickStop(from, 120f, 350f, out var kerb, out var sw, out var district)) { _cooldown = 2f; return; }
+            var route = new RouteMap(_roads, kerb);
+            if (float.IsInfinity(route.Trace(from, null))) { _cooldown = 0.5f; return; }      // no road there: try another kerb
+            Route = route;
             Pickup = kerb; PickupDistrict = district; _clientSpot = sw; _clientFacing = _pickupFacing;
             Current = Phase.ToClient;
             ShowMarker(Pickup, new Color(1f, 0.82f, 0.2f, 0.35f));
@@ -168,7 +175,9 @@ namespace GTA.Missions
             if (!PickStop(Pickup, 350f, 1000f, out var kerb, out var sw, out var district))
                 PickStop(Pickup, 200f, 1400f, out kerb, out sw, out district);
             Dropoff = kerb; DropDistrict = district; _dropWalk = sw;
-            _routeLength = Vector3.Distance(Pickup, Dropoff) * 1.35f;
+            Route = new RouteMap(_roads, Dropoff);
+            _routeLength = Route.Trace(Pickup, null);
+            if (float.IsInfinity(_routeLength)) _routeLength = Vector3.Distance(Pickup, Dropoff) * 1.35f;
             TimeBudget = TimeLeft = _routeLength / 10f + 25f;
             Current = Phase.ToDestination;
             ShowMarker(Dropoff, new Color(0.25f, 1f, 0.45f, 0.35f));
@@ -203,6 +212,7 @@ namespace GTA.Missions
         {
             if (_client != null) Destroy(_client);
             if (_marker != null) _marker.SetActive(false);
+            Route = null;
             Current = Phase.OffDuty; _cooldown = cooldown; _offTaxi = 0f; TimeLeft = 0f;
         }
 

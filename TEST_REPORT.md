@@ -214,6 +214,22 @@ le client « monte » sans animation, repère en cylindre translucide (signal de
 | 67 | Tests PlayMode | ✅ **21/21** (dont pause, son du moteur et ambiance, menu Jouer/Crédits/Quitter) | journal éditeur |
 | 68 | Build Windows 64 bits | ✅ Addressables + joueur, 0 erreur, 835 Mo | BuildReport |
 | 69 | Exe lancé (`-autoplay`) | ✅ ville chargée, joueur au sol, 187 voitures (garées + trafic), HUD correct, 34-37 i/s sur le portable de dev, aucune exception | Player.log, capture |
-| 70 | Zip testé comme un joueur | ✅ TaxiRouge_0.1.0_Windows.zip (874 680 320 octets), décompressé dans un dossier neuf puis lancé : mêmes résultats | journal |
+| 70 | Zip testé comme un joueur | ❌ **contrôle erroné** : le fichier (874 680 320 octets) était un tar renommé en .zip, relu avec le même `tar` ; voir #71 | `file` |
 
 Limites : 34-37 images/s sur le portable de développement (à vérifier sur d'autres machines) ; premier chargement de la ville de quelques secondes.
+
+---
+
+# Correction du zip et GPS (2026-12-19)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 71 | Archive 0.1.0 | ✅ release remplacée par un vrai zip (671 338 550 octets) : 262 fichiers, 874 455 144 octets décompressés, comme le build ; `TaxiRouge.exe` à la racine | sommaire du zip lu à distance |
+| 72 | `Tools/Release/make_zip.ps1` | ✅ compression de l'Explorateur Windows ; contrôle indépendant .NET : signature PK, 262 fichiers, SHA-256 identiques | sortie du script |
+| 73 | GPS en jeu | ✅ client à 353 m par la route (230 m à vol d'oiseau), destination à 853 m (665 m) ; ligne visible, aucune erreur | `gps_route.png` |
+| 74 | Tests EditMode | ✅ 27/27 (60 trajets : toujours sur la chaussée, longueur exacte, distance qui diminue) | journal |
+| 75 | Tests PlayMode | ✅ 20/21 sur la série complète, puis les 3 tests de démo relancés après correction du test du son (il n'attendait pas le chargement des voitures) | journal |
+
+Correction : les scènes Player_Test et Vehicle_Test avaient été retirées de la liste du projet pour le build 0.1.0, ce qui
+cassait 12 tests PlayMode. Elles sont remises ; `GTA/Release/Build Windows Demo` choisit lui-même les scènes publiques
+(commande compilée, pas encore exécutée).
