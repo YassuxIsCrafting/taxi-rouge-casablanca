@@ -37,7 +37,7 @@ Champs du formulaire « Nouveau jeu », à copier tels quels.
 > animées arriveront dans les prochaines versions.
 >
 > Configuration conseillée : Windows 10/11 64 bits, carte graphique compatible DirectX 11 ou 12, 8 Go de RAM, clavier et souris.
-> Crédits : modèles du protagoniste et du taxi générés avec Meshy (CC BY 4.0) ; textures ambientCG (CC0).
+> Crédits : modèles du protagoniste, du taxi et (dès la 0.2.0) de certains passants générés avec Meshy (CC BY 4.0) ; textures ambientCG (CC0).
 
 ## Images (dossier `Docs/Launcher/`)
 

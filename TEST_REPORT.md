@@ -233,3 +233,20 @@ Limites : 34-37 images/s sur le portable de développement (à vérifier sur d'a
 Correction : les scènes Player_Test et Vehicle_Test avaient été retirées de la liste du projet pour le build 0.1.0, ce qui
 cassait 12 tests PlayMode. Elles sont remises ; `GTA/Release/Build Windows Demo` choisit lui-même les scènes publiques
 (commande compilée, pas encore exécutée).
+
+---
+
+# Variété des voitures et des passants (2026-12-24)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 76 | Héros v5 (Meshy) en jeu | ✅ avatar valide, 51 os ; ❌ puis corrigé : il était tout blanc (matériau non relié), vu à la capture alors que les tests passaient ; un test le contrôle maintenant | `meshy_people_street.png` |
+| 77 | Passants | ✅ 26 prefabs (14 Blender + 12 tenues Meshy), les 3 modèles Meshy vus en jeu | captures |
+| 78 | Conduite des 7 modèles de voitures | ✅ hauteur sur roues, accélération, virage. Premier échec dû au test : il mesurait depuis le point d'apparition, 0,1 m au-dessus de la route | `VarietyPlayTests` |
+| 79 | Son | ❌ puis corrigé : dans l'éditeur, tous les sons étaient muets à partir de la deuxième partie (clips détruits gardés en cache) | `ProceduralAudio.cs`, deux parties de suite |
+| 80 | Tests EditMode | ✅ 27/27 | journal |
+| 81 | Tests PlayMode | ✅ 22/23 sur la série complète ; le 23e (piétons) a dépassé son délai parce que l'ordinateur s'est mis en veille (journal Windows), relancé seul : réussi | journal |
+| 82 | Fluidité | ⚠️ 14 images/s dans l'éditeur, 400 à 600 Mo de mémoire libre ; pas comparable aux 34-37 de l'exe 0.1.0, à mesurer dans le build 0.2.0 | mesure sur 22 s |
+
+Limites : personnages stylisés, pas photoréalistes ; les passants Blender sont plus simples que les Meshy et cela se voit de près ;
+petites déchirures au bas des robes et manteaux en marche rapide ; pas de simulation de tissu.

@@ -115,12 +115,12 @@ namespace GTA.Editor
         public const string CreditsLong =
             "<b>Taxi Rouge : Casablanca</b> — démo 0.1.0\n\n" +
             "Ville fictive inspirée de Casablanca, générée par code.\n\n" +
-            "Modèles 3D du protagoniste et du taxi : générés avec Meshy (meshy.ai), licence CC BY 4.0\n" +
+            "Modèles 3D du protagoniste, du taxi et de certains passants : générés avec Meshy (meshy.ai), licence CC BY 4.0, modifiés\n" +
             "Textures des façades, sols et matériaux : ambientCG (ambientcg.com), licence CC0\n" +
-            "Passants, mobilier urbain et sons : créés par code pour le projet\n" +
+            "Autres passants et voitures, mobilier urbain et sons : créés par code pour le projet\n" +
             "Moteur : Unity · Modélisation : Blender\n\n" +
             "Ce jeu n'est affilié à aucun éditeur de jeux existant.\n\n(clique pour fermer)";
-        public const string Credits = "Ville fictive · Modèles du protagoniste et du taxi : Meshy (CC BY 4.0) · Textures : ambientCG (CC0)";
+        public const string Credits = "Ville fictive · Protagoniste, taxi et certains passants : Meshy (CC BY 4.0) · Textures : ambientCG (CC0)";
 
         [MenuItem("GTA/Setup/Player Settings")]
         public static string ConfigurePlayer()

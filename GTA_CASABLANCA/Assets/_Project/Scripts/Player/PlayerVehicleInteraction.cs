@@ -124,7 +124,7 @@ namespace GTA.Player
             if (driving)
             {
                 _footFollow = _vcam.Follow;
-                if (_orbit != null) { _footRadius = _orbit.Radius; _footPitchCenter = _orbit.VerticalAxis.Center; _orbit.Radius = drivingCameraRadius; _orbit.VerticalAxis.Center = drivingCameraPitch;
+                if (_orbit != null) { _footRadius = _orbit.Radius; _footPitchCenter = _orbit.VerticalAxis.Center; _orbit.Radius = drivingCameraRadius * _vehicle.CameraScale; _orbit.VerticalAxis.Center = drivingCameraPitch;
                     _footDamping = _orbit.TrackerSettings.PositionDamping; _orbit.TrackerSettings.PositionDamping = drivingCameraDamping; }
                 _vcam.Follow = _vcam.LookAt = _vehicle.CameraTarget;
                 if (_camInput != null) _camInput.RecenterTarget = _vehicle.transform;

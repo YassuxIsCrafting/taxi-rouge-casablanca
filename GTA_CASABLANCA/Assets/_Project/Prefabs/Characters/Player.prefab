@@ -105,6 +105,7 @@ MonoBehaviour:
   maxExitSpeed: 8
   drivingCameraRadius: 7.5
   drivingCameraPitch: 12
+  drivingCameraDamping: {x: 0.15, y: 0.3, z: 0.15}
 --- !u!114 &60242332547211907
 MonoBehaviour:
   m_ObjectHideFlags: 0

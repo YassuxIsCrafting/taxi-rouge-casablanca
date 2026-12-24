@@ -65,6 +65,7 @@ for _k, _rgb in VARIANT.get("colors", {}).items():
     _m = MATS[_k]; _b = _m.node_tree.nodes.get("Principled BSDF")
     _b.inputs["Base Color"].default_value = (*_rgb, 1); _m.diffuse_color = (*_rgb, 1)
 CURLS = int(VARIANT.get("curls", 340))
+FEMALE, SLEEVES, DRESS = bool(VARIANT.get("female")), VARIANT.get("sleeves", "long"), VARIANT.get("dress")  # dress: None | "djellaba" | "abaya"
 
 
 # ------------------------------------------------------------------ skeleton (T-pose)
@@ -258,6 +259,15 @@ TORSO = [  # z, half width, half depth, y offset, material of the segment BELOW 
     (1.530, 0.054, 0.054, 0.000, "Skin"),
     (1.600, 0.050, 0.052, 0.004, "Skin"),
 ]
+if FEMALE:   # narrower shoulders and waist, wider hips, a fuller chest
+    def _fem(z, hw, hd, yo):
+        pts = [(0.85, 1.0, 1.0, 0), (0.95, 1.02, 1.03, 0), (1.04, .93, .96, 0), (1.16, .78, .84, 0), (1.24, .82, .95, -.008), (1.32, .86, 1.08, -.020), (1.40, .84, .95, -.008), (1.45, .84, .92, 0), (1.49, .9, .9, 0), (1.62, .84, .84, 0)]
+        for a, b in zip(pts, pts[1:]):
+            if a[0] <= z <= b[0]:
+                t = (z - a[0]) / (b[0] - a[0]); k = [a[i] + (b[i] - a[i]) * t for i in (1, 2, 3)]
+                return hw * k[0], hd * k[1], yo + k[2]
+        return hw, hd, yo
+    TORSO = [(t[0], *_fem(*t[:4]), t[4]) for t in TORSO]
 TORSO_BONES = ["Hips", "Spine", "Chest", "Neck", "Head", "LeftShoulder", "RightShoulder", "LeftUpLeg", "RightUpLeg"]
 def torso_allow(b, p):
     if b.endswith("UpLeg"): return p.z < 0.975           # only the crotch/hip area follows the thighs
@@ -364,7 +374,7 @@ def head_shape(co, unit):
 
 HEAD_C = V((0, 0.006, 1.675)); HEAD_S = (0.088, 0.104, 0.117)
 ellipsoid("Head", HEAD_C, HEAD_S, "Skin", ["Head"], seg=36, rings=22, deform=head_shape, subdiv=1)
-ellipsoid("Jaw", (0, -0.034, 1.603), (0.064, 0.064, 0.044), "Skin", ["Head"], seg=24, rings=12)
+ellipsoid("Jaw", (0, -0.034, 1.603), (0.054, 0.060, 0.042) if FEMALE else (0.064, 0.064, 0.044), "Skin", ["Head"], seg=24, rings=12)
 ellipsoid("Chin", (0, -0.074, 1.584), (0.026, 0.021, 0.021), "Skin", ["Head"], seg=16, rings=10)
 # light stubble on the jaw line, short goatee and moustache
 ellipsoid("JawStubble", (0, -0.035, 1.602), (0.0650, 0.0652, 0.0450), "Stubble", ["Head"], seg=24, rings=12,
@@ -433,6 +443,11 @@ for side, s in (("Left", 1), ("Right", -1)):
         (0.54, 0.058, 0.056, "Hoodie"), (0.62, 0.055, 0.053, "Hoodie"), (0.655, 0.051, 0.049, "Hoodie"),
         (0.668, 0.041, 0.039, "Rib"), (0.703, 0.038, 0.036, "Rib"), (0.706, 0.032, 0.026, "Skin"), (0.730, 0.031, 0.023, "Skin"),
     ]
+    if FEMALE: ARM = [(a[0], a[1] * (.66 if a[0] < .2 else .74), a[2] * (.66 if a[0] < .2 else .74), a[3]) for a in ARM]
+    if SLEEVES == "short":
+        ARM = [(x, ry * (1 if x < .36 else .72), rz * (1 if x < .36 else .72), m if x < .36 else "Skin") for x, ry, rz, m in ARM]
+        ARM.insert(4, (0.352, 0.064 * .72, 0.065 * .72, "Skin"))
+    if DRESS: ARM = [(x, ry * (1.12 if x < .66 else 1.35), rz * (1.12 if x < .66 else 1.35), m) if m != "Skin" else (x, ry, rz, m) for x, ry, rz, m in ARM]
     loft(f"{side}ArmSkin", [((a[0] * s, 0.0, 1.45 - 0.003 * (a[0] > 0.6)), a[1], a[2]) for a in ARM], [a[3] for a in ARM[1:]],
          [f"{side}Shoulder", f"{side}Arm", f"{side}ForeArm", f"{side}Hand", "Chest"], ref_up=(0, 0, 1), segs=20)
     LEG = [  # z, radius x, radius y, y offset, material
@@ -443,6 +458,7 @@ for side, s in (("Left", 1), ("Right", -1)):
     ]
     loft(f"{side}LegSkin", [((0.095 * s, l[3], l[0]), l[1], l[2]) for l in LEG], [l[4] for l in LEG[1:]],
          ["Hips", f"{side}UpLeg", f"{side}Leg", f"{side}Foot"], ref_up=(0, 1, 0), segs=20, power=6.0)
+    if FEMALE: LEG = [(l[0], l[1] * .9, l[2] * .9, l[3], l[4]) for l in LEG]
     # cargo pocket with flap and snap on the outer thigh, back pocket
     def leg_rx(z):
         for i in range(len(LEG) - 1):
@@ -497,6 +513,71 @@ for side, s in (("Left", 1), ("Right", -1)):
          [f"{side}Hand"] + [f"{side}HandThumb{i + 1}" for i in range(3)], ref_up=(0, 0, 1), segs=10, cap0=True, cap1=False, subdiv=1, power=8.0)
     ellipsoid(f"{side}ThumbTip", tuple(pts[-1]), (0.0098, 0.0098, 0.009), "Skin", [f"{side}HandThumb3"], seg=10, rings=6)
 
+
+# ------------------------------------------------------------------ outfits of the pedestrian variants
+def remove_parts(prefixes):
+    for o in [o for o in parts if o.name.startswith(tuple(prefixes))]:
+        parts.remove(o); bpy.data.objects.remove(o)
+
+def cut_below(prefix, keep):
+    """Deletes the vertices of matching parts for which keep(co) is false (hidden under a robe)."""
+    for o in parts:
+        if not o.name.endswith(prefix): continue
+        bm = bmesh.new(); bm.from_mesh(o.data)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not keep(v.co)], context="VERTS"); bm.to_mesh(o.data); bm.free()
+
+LEG_NAMES = [f"{s}{n}" for s in ("Left", "Right") for n in ("CargoPocket", "CargoFlap", "Snap")]
+HAIR_PARTS = ["HairFade", "HairCap", "Curls"]
+if VARIANT.get("plain"): remove_parts(["KangarooPocket", "PocketEdge", "Drawstring", "Aglet", "Eyelet"] + LEG_NAMES)
+if not VARIANT.get("hood", True): remove_parts(["HoodRoll", "HoodDrape"])
+if not VARIANT.get("stubble", True): remove_parts(["JawStubble", "Goatee", "Moustache"])
+if FEMALE: remove_parts(["Chin"])
+if VARIANT.get("beard"):
+    ellipsoid("Beard", (0, -0.040, 1.590), (0.066, 0.070, 0.052), "Stubble", ["Head"], seg=24, rings=14, keep=lambda c: c.z < 0.05 and c.y < 0.45)
+    ellipsoid("BeardMoustache", (0, -0.098, 1.6265), (0.030, 0.010, 0.0065), "Stubble", ["Head"], seg=16, rings=8)
+if DRESS:
+    remove_parts(["LeftBackPocket", "RightBackPocket"])
+    cut_below("LegSkin", lambda c: c.z < 0.31)
+    cut_below("Torso", lambda c: c.z > 1.03)
+    k = 0.90 if FEMALE else 1.0
+    ROBE = [(1.16, .178 if FEMALE else .216, .138 if FEMALE else .150, .006), (1.06, .205 * k + .008, .152, .006), (0.95, .222 * k + .014, .164, .005), (0.80, .232 * k + .012, .172, .004),
+            (0.62, .240 * k + .012, .180, .006), (0.45, .248 * k + .012, .188, .010), (0.30, .256 * k + .012, .196, .014), (0.17, .264 * k + .012, .204, .016), (0.145, .262 * k + .012, .202, .016)]
+    def robe_allow(b, p):
+        if b in ("Spine", "Hips"): return p.z > 0.80
+        if b.endswith("UpLeg"): return p.z < 1.0
+        return p.z < 0.60
+    loft("Robe", [((0, r[3], r[0]), r[1], r[2]) for r in ROBE], ["Hoodie"] * 7 + ["Rib"], ["Spine", "Hips", "LeftUpLeg", "RightUpLeg", "LeftLeg", "RightLeg"],
+         ref_up=(0, 1, 0), segs=32, cap0=False, cap1=False, power=4.5, allow=robe_allow)
+    if DRESS == "djellaba":     # braided trim down the front
+        for i in range(9):
+            z0 = 1.45 - i * .062
+            box(f"Trim{i}", (0, torso_surface_y(0, z0, -1) - .003 if z0 > 1.15 else -.150, z0), (.016, .008, .060), "Drawstring", TORSO_BONES, bevel=.003, allow=torso_allow, power=5.0)
+def face_rim(name, c0, sc, ax, az, cz, mat, zmin=-9):
+    """Rolled edge along an elliptic face opening on an ellipsoid (hides the cut)."""
+    pts = []
+    for i in range(41):
+        a = math.radians(-90 + i * 9); x, z = ax * math.cos(a), cz + az * math.sin(a)
+        if z < zmin: continue
+        y = -math.sqrt(max(0.02, 1 - x * x - z * z)); pts.append(((x * sc[0], c0[1] + y * sc[1], c0[2] + z * sc[2]), .0085, .0085))
+    loft(name, pts, [mat] * (len(pts) - 1), ["Head"], ref_up=(0, 1, 0.01), segs=8, subdiv=0)
+if VARIANT.get("scarf"):        # hijab: hood around the face + drape over neck and shoulders
+    remove_parts(HAIR_PARTS + ["Ear", "EarInner"])
+    def face_open(c): return not (c.y < -0.28 and (c.x / .74) ** 2 + ((c.z + .10) / .78) ** 2 < 1.0)
+    ellipsoid("ScarfHead", (0, 0.010, 1.672), (0.100, 0.117, 0.133), "HairFade", ["Head"], seg=64, rings=44, keep=face_open)
+    face_rim("ScarfRim", (0, 0.010, 1.672), (0.100, 0.117, 0.133), .74, .78, -.10, "HairFade")
+    loft("ScarfNeck", [((0, 0.000, 1.612), .082, .088), ((0, 0.002, 1.565), .080, .084), ((0, 0.004, 1.520), .098, .094), ((0, 0.004, 1.475), .140, .118), ((0, 0.002, 1.425), .170, .140), ((0, 0.000, 1.385), .168, .143)],
+         ["HairFade"] * 5, ["Head", "Neck", "Chest", "LeftShoulder", "RightShoulder"], ref_up=(0, 1, 0), segs=28, cap0=False, cap1=False, power=4.0)
+if VARIANT.get("long_hair"):
+    remove_parts(["HairFade", "Curls", "Ear", "EarInner"])
+    def hair_open(c): return not (c.y < -0.10 and (c.x / .80) ** 2 + ((c.z + .16) / .74) ** 2 < 1.0) and c.z > -.86
+    ellipsoid("LongHairTop", (0, 0.012, 1.676), (0.097, 0.114, 0.130), "Hair", ["Head"], seg=64, rings=44, keep=hair_open)
+    face_rim("HairRim", (0, 0.012, 1.676), (0.097, 0.114, 0.130), .80, .74, -.16, "Hair", -.70)
+    loft("LongHairBack", [((0, 0.050, 1.690), .090, .064), ((0, 0.062, 1.600), .094, .052), ((0, 0.082, 1.510), .098, .040), ((0, 0.098, 1.430), .092, .030), ((0, 0.102, 1.350), .062, .018)],
+         ["Hair"] * 4, ["Head", "Neck", "Chest"], ref_up=(0, 1, 0), segs=20, power=4.0)
+if VARIANT.get("cap"):          # knitted taqiyah
+    remove_parts(["Curls"])
+    loft("Taqiyah", [((0, 0.010, 1.722), .0955, .112), ((0, 0.010, 1.765), .094, .110), ((0, 0.010, 1.797), .084, .098), ((0, 0.010, 1.812), .050, .060)],
+         ["TShirt"] * 3, ["Head"], ref_up=(0, 1, 0), segs=28, cap0=False)
 
 # ------------------------------------------------------------------ join + armature
 bpy.ops.object.select_all(action="DESELECT")

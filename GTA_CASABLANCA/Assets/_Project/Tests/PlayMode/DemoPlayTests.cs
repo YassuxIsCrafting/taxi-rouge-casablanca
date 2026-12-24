@@ -49,6 +49,12 @@ namespace GTA.Tests
             yield return new WaitForSeconds(1.5f);
             var audio = car.GetComponent<VehicleAudio>();
             Assert.That(audio, Is.Not.Null);
+            // the test jumps into a car that may be far away: the engine is heard once the camera has caught up
+            float Ear() => Vector3.Distance(Object.FindAnyObjectByType<AudioListener>().transform.position, car.transform.position);
+            float first = Ear();
+            for (float t = 0f; t < 6f && !audio.EngineAudible; t += 0.25f) yield return new WaitForSeconds(0.25f);
+            Debug.Log($"[EngineTest] car {car.name}, camera at {first:F0} m after 1.5 s, {Ear():F0} m at the end, audible={audio.EngineAudible}");
+            Assert.That(Ear(), Is.LessThan(20f), "the camera follows the car");
             Assert.That(audio.EngineAudible, "engine plays while driving");
             bool ambience = false;
             foreach (var s in Object.FindAnyObjectByType<GameHud>().GetComponents<AudioSource>()) if (s.isPlaying && s.loop) ambience = true;

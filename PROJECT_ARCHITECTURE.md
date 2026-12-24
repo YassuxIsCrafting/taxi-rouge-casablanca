@@ -160,6 +160,9 @@ Player ─ PlayerVehicleInteraction : E → monte dans le véhicule le plus proc
 - **Repos** : sans conducteur et immobile 1,5 s, la voiture redevient cinématique (aucun rayon, aucun coût).
 - **Streaming** : à la montée, la voiture est détachée de son secteur et déplacée dans la scène du joueur ;
   `CityRuntime.TakeSpot` empêche qu'un secteur rechargé la fasse réapparaître à son emplacement.
+- **Modèles** : `CityConfig.cars` liste prefab, peintures et poids d'apparition (Taxi, Hatch, Sedan, GrandTaxi, Suv, Van, Bus) ;
+  `SpawnCar` choisit la peinture. `CivilianVehicleSetup` construit les prefabs ; `HalfLength`, `HalfWidth` et `CameraScale`
+  adaptent distances de sécurité et caméra au gabarit. Les bus ne se garent pas.
 - **Ville** : `CityConfig.taxiPrefab` remplace le taxi statique ; ~490 places, ~150 voitures dans les secteurs chargés.
 - L'action Interagir est un appui simple (l'interaction « Hold » du modèle Unity a été retirée).
 
@@ -170,7 +173,7 @@ TrafficNetwork (données pures, une fois par graine)   ← CityLayout.roads
   Lane  : une par route ; décalage = 42 % de la demi-largeur (+ terre-plein) ; vitesse rue 11 / boulevard 14 / autoroute 22 m/s
   Node  : croisement route horizontale × verticale ; Options() = tout droit + virages vers les branches qui continuent
   Turn(): courbe de Bézier quadratique de la ligne d'arrêt à la sortie (point de contrôle = croisement des voies)
-TrafficManager (City_Main) ─ instancie CityConfig.taxiPrefab + TrafficDriver
+TrafficManager (City_Main) ─ instancie un modèle de CityConfig.cars + TrafficDriver
 TrafficDriver ─ Rigidbody cinématique (MovePosition) ; BoxCast avant (Vehicle, Player) → distance de freinage ;
                 réservation exclusive du carrefour ; anti-blocage 20 s ; collision > 3 m/s → épave physique ;
                 VehicleController.HasDriver (vol) → abandon
@@ -199,7 +202,7 @@ GameHud (GTA.UI)  canvas construit en code ; mini-carte = texture 5 m/px du City
 SidewalkNetwork (données pures)  ← CityLayout.blocks
   Loop : rectangle au milieu du trottoir (place/parc : 3 m du bord) ; PointOn(s), coins, SOf(point)
   CrossingFrom(coin, cap) : îlot en face, de l'autre côté de la rue, point d'arrivée sur sa boucle
-PedestrianManager (City_Main) ─ 40 passants, prefabs Ped_0..5 (échelle 0,94-1,06)
+PedestrianManager (City_Main) ─ 40 passants, 26 prefabs : Ped_0..13 (Blender) + Ped_M1..M3 × 4 tenues (Meshy)
 PedestrianAgent ─ Rigidbody cinématique + capsule (layer NPC) ; états Walk / Pause / WaitToCross / Cross ;
                   SphereCast avant (NPC, Player) → arrêt puis pas de côté ; scan 0,2 s des voitures dynamiques > 6 m/s
                   qui arrivent → fuite latérale ; collision > 4 m/s → renversé (corps physique), recyclé après 8 s
@@ -207,6 +210,8 @@ Animator : Protagonist.controller (clips Humanoid du protagoniste), culling comp
 ```
 
 - Le trafic détecte aussi le layer NPC : les voitures IA s'arrêtent pour les piétons qui traversent.
+- Meshy : `NpcSetup` crée un matériau (double face) et un prefab par texture `Ped_M*_BaseColor*.png` ;
+  `ProtagonistAssetSetup.ConfigureModel` fait l'avatar Humanoid du héros et de ces passants (même squelette de 51 os).
 - Variantes générées par `build_protagonist.py` avec `GTA_VARIANT` (couleurs, palmier, boucles, décimation).
 
 ## Layers et tags

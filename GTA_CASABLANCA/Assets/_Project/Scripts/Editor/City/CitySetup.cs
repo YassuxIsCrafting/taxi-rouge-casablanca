@@ -143,6 +143,7 @@ namespace GTA.Editor.City
             AssetDatabase.SaveAssets();
             GTA.Editor.VehicleSetup.BuildTaxiPrefab();
             cfg.taxiPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(GTA.Editor.VehicleSetup.PrefabPath);
+            cfg.cars = GTA.Editor.CivilianVehicleSetup.BuildModels(cfg.taxiPrefab);
             foreach (PropKind k in System.Enum.GetValues(typeof(PropKind))) cfg.props[(int)k] = LoadProp(k);
             EditorUtility.SetDirty(cfg);
             AssetDatabase.SaveAssets();

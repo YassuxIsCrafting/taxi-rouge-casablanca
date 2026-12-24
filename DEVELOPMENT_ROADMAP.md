@@ -19,6 +19,10 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 ## Ville fictive v1 ✅ (2026-12-16)
 - Casablanca fictive 3 × 3 km générée par code, 9 quartiers, médina, Corniche, port, mosquée, ~9 800 bâtiments, streaming 36 secteurs.
 
+## Variété des rues ✅ (2026-12-24)
+- 6 nouveaux modèles de voitures conduisibles, héros v5 et 3 passants Meshy (12 tenues), 8 passants Blender de plus. Sera dans la 0.2.0.
+- Suite : remplacer les passants Blender par des modèles du niveau des Meshy, simulation de tissu ou os de robe, enfants et métiers.
+
 ## GPS ✅ (2026-12-19)
 - Itinéraire par les rues sur la mini-carte, distance restante, tarif et chrono sur le trajet réel. Sera dans la prochaine version (la release 0.1.0 ne l'a pas).
 

@@ -20,6 +20,8 @@ namespace GTA.Vehicles
         [SerializeField] Transform driverSeat;
         [SerializeField] Transform cameraTarget;
         [SerializeField] Transform[] exitPoints;
+        [SerializeField] float halfLength = 1.93f, halfWidth = 0.93f;
+        [SerializeField] float cameraScale = 1f;        // chase camera distance, relative to the taxi's
 
         [Header("Wheels (local, at axle height; FL, FR, RL, RR)")]
         [SerializeField] Vector3[] wheels =
@@ -57,6 +59,9 @@ namespace GTA.Vehicles
         readonly float[] _compression = new float[4];
 
         public VehicleCategory Category => category;
+        public float HalfLength => halfLength;
+        public float HalfWidth => halfWidth;
+        public float CameraScale => cameraScale;
         public Transform DriverSeat => driverSeat != null ? driverSeat : transform;
         public Transform CameraTarget => cameraTarget != null ? cameraTarget : transform;
         public bool HasDriver => _hasDriver;
@@ -75,7 +80,7 @@ namespace GTA.Vehicles
         {
             _rb = GetComponent<Rigidbody>();
             if (GetComponent<VehicleAudio>() == null) gameObject.AddComponent<VehicleAudio>();
-            _rb.mass = Mathf.Max(_rb.mass, 1250f);
+            _rb.mass = Mathf.Max(_rb.mass, 800f);
             _rb.centerOfMass = centerOfMass;
             _rb.interpolation = RigidbodyInterpolation.Interpolate;
             _rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;

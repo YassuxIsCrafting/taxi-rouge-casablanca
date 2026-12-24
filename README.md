@@ -102,7 +102,9 @@ descendre (à l'arrêt ou presque, par la portière gauche ou la première sorti
 
 ## Trafic
 
-Une trentaine de taxis IA circulent autour du joueur, **à droite** comme au Maroc, et tournent aux carrefours.
+Une trentaine de voitures IA circulent autour du joueur : petits taxis rouges, citadines, berlines, grands taxis, SUV,
+fourgons et bus, en plusieurs couleurs. Tous se conduisent, avec leur propre masse et leur gabarit. Les six modèles
+ajoutés aux taxis sont générés par [build_vehicles.py](Tools/Blender/build_vehicles.py), sans marque. Les voitures roulent **à droite** comme au Maroc, et tournent aux carrefours.
 
 - Réseau de voies tiré du plan de la ville (`TrafficNetwork`) : une voie par sens, décalée pour éviter le
   terre-plein central et les voitures garées ; un nœud par carrefour ; tout droit (2 chances sur 4) ou à gauche/droite.
@@ -112,7 +114,9 @@ Une trentaine de taxis IA circulent autour du joueur, **à droite** comme au Mar
 - **Vol de voiture** : E près d'une voiture IA, le conducteur IA cède le volant.
 - `TrafficManager` : apparition entre 70 et 220 m (sol déjà chargé uniquement), recyclage au-delà de 280 m.
 
-| Dans la rue | Vue aérienne |
+![Voitures variées au carrefour](Docs/Screenshots/traffic_variety.png)
+
+| Dans la rue (0.1.0) | Vue aérienne (0.1.0) |
 |---|---|
 | ![](Docs/Screenshots/traffic_street.png) | ![](Docs/Screenshots/traffic_aerial.png) |
 
@@ -154,8 +158,11 @@ caméra (dessinée depuis le plan de la ville), nom du quartier, vitesse en km/h
 
 Une quarantaine de passants marchent autour du joueur sur les trottoirs.
 
-- 6 tenues générées par le même script Blender que le personnage d'origine ([build_pedestrians.js](Tools/Blender/build_pedestrians.js)) :
-  couleurs, teintes de peau, cheveux courts ou bouclés, ~18-22k triangles ; même squelette, donc mêmes animations.
+- **3 personnages Meshy** (IA, CC BY 4.0), 4 tenues chacun, 14 000 triangles : homme en djellaba, femme en hijab et long
+  manteau, jeune femme en veste en jean. Rig par [rig_meshy_character.py](Tools/Blender/rig_meshy_character.py) : le tissu long
+  suit les deux jambes, la doublure cachée est supprimée, les autres tenues sont des recolorations de la texture.
+- **14 passants générés par script Blender** ([build_pedestrians.js](Tools/Blender/build_pedestrians.js)), plus stylisés ; même
+  squelette, donc mêmes animations. Le mélange des deux styles se voit de près.
 - Réseau de trottoirs tiré du plan (`SidewalkNetwork`) : boucle au milieu du trottoir de chaque îlot, traversées
   aux coins vers l'îlot d'en face.
 - Comportement (`PedestrianAgent`) : marche à vitesse variable, pauses, contournement des gens, traversée seulement
@@ -163,24 +170,24 @@ Une quarantaine de passants marchent autour du joueur sur les trottoirs.
   percute. Les voitures IA s'arrêtent devant les piétons.
 - `PedestrianManager` : apparition entre 25 et 110 m, recyclage au-delà de 150 m.
 
-| Sur le trottoir | Les 6 tenues |
+![Le héros et les passants Meshy en jeu](Docs/Screenshots/meshy_people_street.png)
+
+| Sur le trottoir (0.1.0) | Premières tenues (0.1.0) |
 |---|---|
 | ![](Docs/Screenshots/peds_street.png) | ![](Docs/Screenshots/pedestrian_variants.png) |
 
 ## Le protagoniste
 
-Version 4 : modèle **généré par IA avec Meshy** (meshy.ai, offre gratuite, licence **CC BY 4.0**) d'après la planche de
-référence ([Docs/Reference/protagonist_reference.webp](Docs/Reference/protagonist_reference.webp)), puis riggé et animé
-par script dans Blender ([Tools/Blender/rig_meshy_protagonist.py](Tools/Blender/rig_meshy_protagonist.py)).
+Version 5 : modèle **généré par IA avec Meshy** (meshy.ai, offre gratuite, licence **CC BY 4.0**), ressemblant à la
+planche de référence ([Docs/Reference/protagonist_reference.webp](Docs/Reference/protagonist_reference.webp)) sans en être
+une copie, puis riggé et animé par script dans Blender ([rig_meshy_character.py](Tools/Blender/rig_meshy_character.py)).
 
-- Chaîne Meshy : image de référence (Nano Banana, planche en référence) → modèle 3D (Meshy 6 Lite) → texture PBR
-  **par prompt texte uniquement**, pour ne pas recopier les logos de marque de la planche (baskets sans logo).
-- Rig : squelette et animations du générateur ([build_protagonist.py](Tools/Blender/build_protagonist.py)) posés sur
-  le maillage bras le long du corps ; poids par capsules + masque peau/tissu tiré de la texture pour séparer les mains
-  des cuisses ; facettes soudant main et cuisse coupées ; clips conjugués pour un repos bras baissés.
+- Chaîne Meshy : image (Nano Banana, personnage bras écartés, sans logo) → modèle 3D (Meshy 6 Lite) → texture PBR.
+- Rig : squelette et animations du générateur ([build_protagonist.py](Tools/Blender/build_protagonist.py)) posés sur les
+  bras et jambes du maillage ; les bras écartés séparent nettement mains et cuisses, ce que la version 4 devait corriger.
 - Unity : avatar Humanoid à mapping explicite (51 os) et pose de référence en T ([ProtagonistAssetSetup](GTA_CASABLANCA/Assets/_Project/Scripts/Editor/ProtagonistAssetSetup.cs)),
   matériau URP Lit (couleur, normales, métal/lissé).
-- ~88 000 triangles, une texture 2K ; animations Idle, Walk, Run, Jump, Fall ; IK des pieds ; caméra recentrée.
+- 40 000 triangles (88 000 avant), une texture 2K ; animations Idle, Walk, Run, Jump, Fall ; IK des pieds ; caméra recentrée.
 
 | En jeu | Dos | Poses (Blender) |
 |---|---|---|

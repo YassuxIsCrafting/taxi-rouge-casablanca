@@ -423,7 +423,9 @@ namespace GTA.City
                 if (p.kind == PropKind.Taxi && cfg.taxiPrefab != null)
                 {   // a real, drivable car (sleeps as a kinematic body until someone gets in)
                     if (CityRuntime.IsSpotTaken(p.pos)) continue;
-                    var car = Object.Instantiate(cfg.taxiPrefab, p.pos, Quaternion.Euler(0, p.yaw, 0), host.transform);
+                    // the same spot always gets the same car, however often its sector streams in
+                    var rng = new System.Random(unchecked(Mathf.RoundToInt(p.pos.x * 10f) * 73856093 ^ Mathf.RoundToInt(p.pos.z * 10f) * 19349663 ^ cfg.seed));
+                    var car = cfg.SpawnCar(cfg.PickCar(rng, true), rng, p.pos, Quaternion.Euler(0, p.yaw, 0), host.transform);
                     if (preview) foreach (var t in car.GetComponentsInChildren<Transform>(true)) t.gameObject.hideFlags = HideFlags.DontSave;
                     var spot = p.pos;
                     var vc = car.GetComponent<GTA.Vehicles.VehicleController>();

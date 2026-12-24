@@ -81,10 +81,11 @@ namespace GTA.Traffic
             if (!Physics.Raycast(p + Vector3.up * 5f, Vector3.down, 10f, LayerMask.GetMask(GameLayers.Road), QueryTriggerInteraction.Ignore)) return false; // sector not loaded
             if (Physics.CheckSphere(p + Vector3.up, 6f, LayerMask.GetMask(GameLayers.Vehicle, GameLayers.Player), QueryTriggerInteraction.Ignore)) return false;
 
-            var go = Instantiate(config.taxiPrefab, p, Quaternion.identity, transform);
+            var model = config.PickCar(_rng, false, _net.lanes[lane].road.Half);
+            var go = config.SpawnCar(model, _rng, p, Quaternion.identity, transform);
             go.name = $"Traffic_{_spawned}";
             var driver = go.AddComponent<TrafficDriver>();
-            driver.Init(_net, lane, dir, along, seed * 7919 + _spawned++);
+            driver.Init(_net, lane, dir, along, seed * 7919 + _spawned++, model != null ? model.minRoadHalf : 0f);
             _cars.Add(driver);
             return true;
         }

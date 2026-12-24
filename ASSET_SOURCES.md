@@ -47,18 +47,22 @@ résolution 1K JPG ; seules les cartes Color, NormalGL, Roughness et AmbientOccl
 
 ## 1 ter. Modèles générés par IA — Meshy (CC BY 4.0)
 
-Générés le 2026-12-17 sur meshy.ai (compte du propriétaire du projet, offre gratuite). Licence **CC BY 4.0** :
+Générés le 2026-12-17 et le 2026-12-19 sur meshy.ai (compte du propriétaire du projet, offre gratuite). Licence **CC BY 4.0** :
 usage commercial autorisé **avec attribution** (« Generated with Meshy — https://www.meshy.ai »), à reprendre dans les
 crédits du jeu.
 
 | Fichier source | Contenu | Chaîne | Utilisé par |
 |---|---|---|---|
-| `Tools/Meshy/protagonist.glb` | protagoniste (88k triangles, texture 2K PBR) | image Nano Banana (planche en référence) → Meshy 6 Lite → texture par prompt texte | `Art/Characters/Protagonist/` via `rig_meshy_protagonist.py` |
+| `Tools/Meshy/hero.glb` | protagoniste v5, bras écartés (98k → 40k triangles, texture 2K PBR) | image Nano Banana → Meshy 6 Lite → texture par image | `Art/Characters/Protagonist/` via `rig_meshy_character.py` |
+| `Tools/Meshy/protagonist.glb` | protagoniste v4 (88k triangles), **remplacé**, gardé comme source | image Nano Banana (planche en référence) → Meshy 6 Lite → texture par prompt texte | (n'est plus dans le jeu ; `rig_meshy_protagonist.py`) |
+| `Tools/Meshy/ped_djellaba.glb` | homme en djellaba rayée (100k → 14k triangles) | image Nano Banana → Meshy 6 Lite → texture par image | `Pedestrians/Ped_M1` via `rig_meshy_character.py` |
+| `Tools/Meshy/ped_hijab.glb` | femme en hijab et long manteau (150k → 14k) | idem | `Pedestrians/Ped_M2`, idem |
+| `Tools/Meshy/ped_denim.glb` | jeune femme en veste en jean (130k → 14k) | idem | `Pedestrians/Ped_M3`, idem |
 | `Tools/Meshy/taxi.glb` | petit taxi rouge (110k → 6k triangles) | image Nano Banana → Meshy 6 Lite → texture par image | `Art/Vehicles/Taxi/` via `import_meshy_taxi.py` |
 
 Marques : la planche de référence montre des baskets d'une marque existante ; les images générées les recopiaient.
-Le modèle 3D n'a donc repris que la **forme**, et sa texture a été peinte **à partir d'un texte seul** : aucun logo ou
-emblème de marque n'apparaît sur le modèle du jeu. Le taxi n'a ni logo ni inscription.
+La v4 avait donc été peinte à partir d'un texte seul. La v5 est texturée d'après une image générée sans logo ; vérifiée en
+gros plan des deux côtés de la chaussure : le motif latéral est une forme abstraite, aucun logo de marque. Le taxi n'a ni logo ni inscription.
 
 ## 2. Packages Unity (Unity Package Manager, registre officiel Unity)
 
@@ -78,8 +82,10 @@ emblème de marque n'apparaît sur le modèle du jeu. Le taxi n'a ni logo ni ins
 | Asset | Auteur | Licence |
 |---|---|---|
 | `Art/Materials/MapOverrides/OSM_Water.mat` | créé par script (`MapSectorImporter`) | propriété du projet |
-| `Art/Characters/Protagonist/Protagonist.fbx` + `Textures/` (v4) | maillage et texture **Meshy (CC BY 4.0)**, rig et animations du projet (`rig_meshy_protagonist.py`, `build_protagonist.py`) | CC BY 4.0 — attribution Meshy |
-| `Art/Characters/Pedestrians/Ped_0..5.fbx` | générés par `build_protagonist.py` (variantes `build_pedestrians.js`) | propriété du projet |
+| `Art/Characters/Protagonist/Protagonist.fbx` + `Textures/` (v5) | maillage et texture **Meshy (CC BY 4.0)**, rig et animations du projet (`rig_meshy_character.py`, `build_protagonist.py`) | CC BY 4.0 — attribution Meshy |
+| `Art/Characters/Pedestrians/Ped_M1..M3.fbx` + `Textures/` | **Meshy (CC BY 4.0)** ; modifiés : décimation, rig, animations, tenues recolorées B, C, D (`rig_meshy_character.py`) | CC BY 4.0 — attribution Meshy |
+| `Art/Vehicles/Civilian/*.fbx` (citadine, berline, grand taxi, SUV, fourgon, bus) | générés par `Tools/Blender/build_vehicles.py`, formes génériques sans marque | propriété du projet |
+| `Art/Characters/Pedestrians/Ped_0..13.fbx` | générés par `build_protagonist.py` (variantes `build_pedestrians.js`) | propriété du projet |
 | `Art/Vehicles/Taxi/Taxi.fbx` + `Textures/` | **Meshy (CC BY 4.0)**, décimé par `import_meshy_taxi.py` | CC BY 4.0 — attribution Meshy |
 | `Art/City/Props/*.fbx` (palmier, lampadaire, ficus, fontaine, conteneur, banc, **mosquée**) | générés par `Tools/Blender/build_city_props.py` | propriété du projet (mosquée : création originale, non copie d'un édifice existant) |
 | `Art/City/Textures/Facades/*.png` (atlas de façades, silhouette) | générés par `FacadeTextureGenerator` sur les photos CC0 ci-dessus | propriété du projet |

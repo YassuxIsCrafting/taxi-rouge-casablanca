@@ -29,7 +29,7 @@ namespace GTA.Traffic
         TrafficNetwork.Node _nextNode;          // node at the end of the current leg (null: road end)
         int _toLane, _toDir; float _toAlong;    // chosen branch at that node
         int _heldNode = -1;
-        float _speed, _stuck;
+        float _speed, _stuck, _minRoadHalf;
         int _mask;
 
         public bool Active => enabled && !_finished;
@@ -38,9 +38,9 @@ namespace GTA.Traffic
         public bool WaitingAtNode { get; private set; }
         bool _finished;
 
-        public void Init(TrafficNetwork net, int lane, int dir, float along, int seed)
+        public void Init(TrafficNetwork net, int lane, int dir, float along, int seed, float minRoadHalf = 0f)
         {
-            _net = net; _rng = new System.Random(seed);
+            _net = net; _rng = new System.Random(seed); _minRoadHalf = minRoadHalf;
             _car = GetComponent<VehicleController>(); _rb = GetComponent<Rigidbody>();
             _mask = LayerMask.GetMask(GameLayers.Vehicle, GameLayers.Player, GameLayers.NPC);
             _lane = lane; _dir = dir;
@@ -66,6 +66,7 @@ namespace GTA.Traffic
         void ChooseBranch()
         {
             _net.Options(_nextNode, _lane, _dir, Opts);
+            if (_minRoadHalf > 0f) Opts.RemoveAll(o => _net.lanes[o.road].road.Half < _minRoadHalf);   // buses keep to the wide roads
             if (Opts.Count == 0) { _toLane = -1; return; }
             // straight twice as likely as a given turn
             int total = 0; foreach (var o in Opts) total += o.straight ? 2 : 1;
@@ -106,9 +107,9 @@ namespace GTA.Traffic
             // obstacle ahead: cars, the player
             float allowed = cruise;
             Vector3 fwd = transform.forward;
-            Vector3 front = transform.position + Vector3.up * 0.8f + fwd * 2.2f;
+            Vector3 front = transform.position + Vector3.up * 0.8f + fwd * (_car.HalfLength + 0.27f);
             float look = _speed * 1.5f + 10f;
-            if (Physics.BoxCast(front, new Vector3(0.8f, 0.4f, 0.1f), fwd, out var hit, transform.rotation, look, _mask, QueryTriggerInteraction.Ignore)
+            if (Physics.BoxCast(front, new Vector3(_car.HalfWidth - 0.13f, 0.4f, 0.1f), fwd, out var hit, transform.rotation, look, _mask, QueryTriggerInteraction.Ignore)
                 && hit.collider.attachedRigidbody != _rb)
                 allowed = Mathf.Min(allowed, Mathf.Sqrt(2f * Decel * Mathf.Max(0f, hit.distance - Gap)));
 
@@ -118,8 +119,9 @@ namespace GTA.Traffic
             {
                 if (!TryReserve(_nextNode.id))
                 {
-                    allowed = Mathf.Min(allowed, Mathf.Sqrt(2f * Decel * Mathf.Max(0f, remaining - 0.5f)));
-                    WaitingAtNode = remaining < 3f;
+                    float longer = Mathf.Max(0f, _car.HalfLength - 1.93f);          // the nose stops at the line, not the centre
+                    allowed = Mathf.Min(allowed, Mathf.Sqrt(2f * Decel * Mathf.Max(0f, remaining - 0.5f - longer)));
+                    WaitingAtNode = remaining < 3f + longer;
                 }
             }
             if (_inTurn) allowed = Mathf.Min(allowed, 7f);
