@@ -112,8 +112,9 @@ namespace GTA.Editor
         }
 
         public const string GameTitle = "Taxi Rouge : Casablanca";
+        public const string Version = "0.2.0";
         public const string CreditsLong =
-            "<b>Taxi Rouge : Casablanca</b> — démo 0.1.0\n\n" +
+            "<b>Taxi Rouge : Casablanca</b> — démo " + Version + "\n\n" +
             "Ville fictive inspirée de Casablanca, générée par code.\n\n" +
             "Modèles 3D du protagoniste, du taxi et de certains passants : générés avec Meshy (meshy.ai), licence CC BY 4.0, modifiés\n" +
             "Textures des façades, sols et matériaux : ambientCG (ambientcg.com), licence CC0\n" +
@@ -128,7 +129,7 @@ namespace GTA.Editor
             PlayerSettings.companyName = "Taxi Rouge";
             PlayerSettings.productName = GameTitle;
             PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone, "com.taxirouge.casablanca");
-            PlayerSettings.bundleVersion = "0.1.0";
+            PlayerSettings.bundleVersion = Version;
             PlayerSettings.defaultScreenWidth = 1920;
             PlayerSettings.defaultScreenHeight = 1080;
             PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
@@ -138,7 +139,7 @@ namespace GTA.Editor
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.bakeCollisionMeshes = true; // MeshColliders of the city are cooked at build time
             PlayerSettings.gpuSkinning = true;
-            return "Player: " + GameTitle + " 0.1.0, 1920x1080 fullscreen window, Linear, prebaked collision meshes";
+            return "Player: " + GameTitle + " " + Version + ", 1920x1080 fullscreen window, Linear, prebaked collision meshes";
         }
 
         [MenuItem("GTA/Setup/Quality and URP")]
@@ -229,7 +230,7 @@ namespace GTA.Editor
 
             var title = CreateText(canvasGo.transform, "Title", GameTitle, font, 96, new Color(0.96f, 0.78f, 0.36f));
             SetRect(title.rectTransform, new Vector2(0.5f, 0.72f), new Vector2(1400, 160));
-            var subtitle = CreateText(canvasGo.transform, "Subtitle", "Démo · version 0.1.0", font, 30, new Color(0.85f, 0.85f, 0.85f));
+            var subtitle = CreateText(canvasGo.transform, "Subtitle", "Démo · version " + Version, font, 30, new Color(0.85f, 0.85f, 0.85f));
             SetRect(subtitle.rectTransform, new Vector2(0.5f, 0.62f), new Vector2(1200, 60));
 
             var panel = new GameObject("Buttons", typeof(RectTransform), typeof(VerticalLayoutGroup));
