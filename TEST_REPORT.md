@@ -250,3 +250,16 @@ cassait 12 tests PlayMode. Elles sont remises ; `GTA/Release/Build Windows Demo`
 
 Limites : personnages stylisés, pas photoréalistes ; les passants Blender sont plus simples que les Meshy et cela se voit de près ;
 petites déchirures au bas des robes et manteaux en marche rapide ; pas de simulation de tissu.
+
+---
+
+# Version 0.2.0 (2026-12-28)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 83 | Build Windows 64 bits (`GTA/Release/Build Windows Demo`) | ✅ 0 erreur, 850 Mo | BuildReport |
+| 84 | Exe lancé (`-autoplay`) | ✅ ville chargée, joueur au sol, héros texturé, aucune exception | Player.log, capture |
+| 85 | Fluidité, même machine, l'un après l'autre | ✅ 0.2.0 : 40, 40, 40 images/s ; 0.1.0 : 44, 40, 40 (joueur immobile sur la grande place) | Player.log |
+| 86 | Zip (`make_zip.ps1`, compression Windows) | ✅ 672 181 255 octets, signature PK, 262 fichiers, SHA-256 identiques au build | sortie du script |
+
+Limites : mesure faite à l'arrêt, pas en conduisant ; une seule machine ; menu et courses non rejoués dans cet exe (testés dans l'éditeur).
