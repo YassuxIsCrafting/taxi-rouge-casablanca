@@ -72,7 +72,7 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 - Graphe de voies généré depuis les routes OSM (sens, nombre de voies, limites), feux, rond-points.
 
 ## Phase 5 — Gameplay
-- Police et niveau de recherche (`WantedLevel`), poursuites.
+- ✅ Police : délits, étoiles, voitures en poursuite, arrestation et amende. Suite : policiers à pied, barrages, piétons témoins.
 - Missions data-driven (ScriptableObjects), économie (dirhams), commerces, inventaire, intérieurs (scènes additives).
 - HUD (minimap à partir des données OSM), menus pause/options, sauvegarde complète.
 

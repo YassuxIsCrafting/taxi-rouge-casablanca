@@ -1,7 +1,7 @@
 {
     "name": "GTA.Police",
     "rootNamespace": "GTA.Police",
-    "references": ["GTA.Core"],
+    "references": ["GTA.Core","GTA.City","GTA.Traffic","GTA.Vehicles","GTA.Player","GTA.Economy"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

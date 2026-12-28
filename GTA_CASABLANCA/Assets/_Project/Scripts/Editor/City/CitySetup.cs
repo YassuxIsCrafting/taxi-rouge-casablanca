@@ -313,6 +313,7 @@ namespace GTA.Editor.City
             job.config = cfg; job.peds = peds; job.markerMaterial = MissionSetup.MarkerMaterial();
             var hud = new GameObject("HUD").AddComponent<GTA.UI.GameHud>();
             hud.config = cfg; hud.job = job;
+            CivilianVehicleSetup.WirePolice(new GameObject("Police").AddComponent<GTA.Police.PoliceManager>(), hud, cfg);
 
             var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
             var cam = camGo.AddComponent<Camera>(); cam.nearClipPlane = 0.2f; cam.farClipPlane = 6000f;

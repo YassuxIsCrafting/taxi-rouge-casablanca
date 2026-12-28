@@ -99,7 +99,12 @@ namespace GTA.Traffic
         void FixedUpdate()
         {
             if (_net == null || _finished) return;
-            if (_car.HasDriver) { Release(); _finished = true; enabled = false; return; }   // carjacked
+            if (_car.HasDriver)                                  // carjacked
+            {
+                Release(); _finished = true; enabled = false;
+                EventBus.Publish(new CrimeCommitted(CrimeKind.Carjacking, gameObject));
+                return;
+            }
             float dt = Time.fixedDeltaTime;
             float cruise = _net.lanes[_lane].speed;
             float remaining = _len - _s;
@@ -178,6 +183,7 @@ namespace GTA.Traffic
         void OnCollisionEnter(Collision c)
         {
             if (_finished || c.rigidbody == null || c.rigidbody.isKinematic || c.relativeVelocity.magnitude < 3f) return;
+            if (c.relativeVelocity.magnitude > 8f) EventBus.Publish(new CrimeCommitted(CrimeKind.CarRammed, c.rigidbody.gameObject));
             Vector3 v = transform.forward * _speed;
             Release(); _finished = true;
             _rb.isKinematic = false;

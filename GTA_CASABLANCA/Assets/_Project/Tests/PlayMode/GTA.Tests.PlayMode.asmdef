@@ -14,7 +14,9 @@
         "UnityEditor.TestRunner",
         "GTA.Missions",
         "GTA.UI",
-        "GTA.Economy"
+        "GTA.Economy",
+        "GTA.Police",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

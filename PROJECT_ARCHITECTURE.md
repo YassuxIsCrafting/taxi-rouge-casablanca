@@ -22,7 +22,7 @@
 | `GTA.Vehicles` | Scripts/Vehicles | Core, Interaction | `IVehicle`, `VehicleCategory` |
 | `GTA.NPC` | Scripts/NPC | Core, AI Navigation | `INpcAgent` |
 | `GTA.Traffic` | Scripts/Traffic | Core, Vehicles | `ITrafficLane` |
-| `GTA.Police` | Scripts/Police | Core | `WantedLevel` (0-5 étoiles) |
+| `GTA.Police` | Scripts/Police | Core, City, Traffic, Vehicles, Player, Economy | `WantedLevel` (règles pures), `PoliceManager` (délits, renforts, vue, fouille, arrestation), `PoliceCar` (conduite : `RouteMap` puis poursuite à vue). Les délits arrivent par `CrimeCommitted` sur l'EventBus |
 | `GTA.Missions` | Scripts/Missions | Core | `IMission`, `MissionState` |
 | `GTA.UI` | Scripts/UI | Core, SaveSystem, Input System | `MainMenuController` |
 | `GTA.Editor` | Scripts/Editor | (Éditeur uniquement) | `ProjectSetup`, `MapSectorImporter`, `CasablancaMapEditorLoader`, `CharacterImportPostprocessor`, `PlayerSetup` |

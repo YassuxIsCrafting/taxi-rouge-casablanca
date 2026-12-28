@@ -209,6 +209,7 @@ namespace GTA.NPC
         {
             if (IsDown || c.rigidbody == null || c.rigidbody.isKinematic || c.relativeVelocity.magnitude < 4f) return;
             Mood = NpcMood.Down;
+            EventBus.Publish(new CrimeCommitted(CrimeKind.PedestrianHit, c.rigidbody.gameObject));
             _rb.isKinematic = false;
             _rb.constraints = RigidbodyConstraints.None;
             _rb.linearVelocity = c.rigidbody.linearVelocity * 0.8f + Vector3.up * 2.5f;

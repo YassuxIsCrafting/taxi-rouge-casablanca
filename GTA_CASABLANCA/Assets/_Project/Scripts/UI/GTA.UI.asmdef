@@ -10,7 +10,8 @@
         "GTA.City",
         "GTA.Player",
         "GTA.Vehicles",
-        "GTA.Traffic"
+        "GTA.Traffic",
+        "GTA.Police"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

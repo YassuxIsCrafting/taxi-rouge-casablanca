@@ -14,7 +14,7 @@ Projet original : aucun asset, nom de personnage ou contenu d'un jeu existant n'
 | Rendu | Universal Render Pipeline 17.6 (profil PC) |
 | Plateforme | PC Windows (consoles prévues plus tard) |
 | Monde | **Casablanca fictive** 3 × 3 km générée par code (quartiers, médina, Corniche, port, mosquée), streamée par secteurs de 500 m |
-| État | Ville + voitures + trafic + piétons + **HUD et courses de taxi** (première activité) |
+| État | Ville + voitures + trafic + piétons + **HUD et courses de taxi** (première activité) + **police et étoiles de recherche** |
 
 ![La Casablanca fictive vue du ciel](Docs/Screenshots/city_aerial.png)
 
@@ -132,6 +132,21 @@ ajoutés aux taxis sont générés par [build_vehicles.py](Tools/Blender/build_v
 | Pause | Crédits |
 |---|---|
 | ![](Docs/Screenshots/pause.png) | ![](Docs/Screenshots/menu_credits.png) |
+
+## Police et étoiles de recherche
+
+Voler une voiture occupée ou renverser un passant : **une étoile** (cinq au maximum). Percuter la circulation compte moins : il faut
+trois chocs. Prendre un taxi garé n'est pas un délit.
+
+- Une voiture de police par étoile arrive par les rues, gyrophare et sirène, et suit la dernière position connue du joueur.
+- **Se faire arrêter** : rester à l'arrêt 3 s à côté d'une voiture de police. Amende de 60 DH par étoile, puis on repart à pied.
+- **Les semer** : rester hors de vue (16 s à une étoile, 32 s à cinq). Les étoiles clignotent tant que personne ne te voit ;
+  la police fouille les rues voisines. Ses voitures sont les points rouge et bleu de la mini-carte.
+
+![Une voiture de police en poursuite](Docs/Screenshots/police_chase.png)
+
+La voiture est générée par [build_vehicles.py](Tools/Blender/build_vehicles.py) (marquage générique, sans insigne officiel) et mise en place
+par **GTA ▸ Police ▸ Build Police**. Pas encore faits : policiers à pied, barrages, armes.
 
 ## Courses de taxi et interface
 

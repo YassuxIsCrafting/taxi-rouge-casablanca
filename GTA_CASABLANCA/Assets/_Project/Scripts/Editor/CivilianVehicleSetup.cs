@@ -39,6 +39,8 @@ namespace GTA.Editor
             new() { name = "Bus", weight = .04f, mass = 8000, top = 24, power = .6f, radius = .48f, track = 1.06f, front = 2.75f, rear = -2.55f, length = 9.85f, width = 2.5f, belt = 1.15f, height = 2.88f, seatZ = 3.9f, paints = "BusBlue BusGreen", parks = false, category = VehicleCategory.Bus, camera = 1.9f, minRoadHalf = 6.2f },
         };
 
+        static readonly Spec Police = new() { name = "Police", mass = 1350, top = 41, power = 1.15f, radius = .32f, track = .76f, front = 1.42f, rear = -1.38f, length = 4.60f, width = 1.74f, belt = .97f, height = 1.44f, seatZ = .05f, category = VehicleCategory.Police };
+
         static readonly Dictionary<string, Color> Paints = new()
         {
             ["White"] = new(.86f, .86f, .84f), ["Silver"] = new(.58f, .60f, .62f), ["Grey"] = new(.24f, .25f, .27f), ["Black"] = new(.035f, .035f, .04f),
@@ -77,6 +79,8 @@ namespace GTA.Editor
             "VEH_Amber" => Mat("Car_Amber", new Color(.85f, .35f, .04f), .85f, 0f),
             "VEH_Plate" => Mat("Car_Plate", new Color(.85f, .85f, .82f), .4f, 0f),
             "VEH_Paint" => Paint("Silver"),
+            "VEH_BlueL" or "VEH_BlueR" => Mat("Police_LightOff", new Color(.02f, .07f, .30f), .9f, 0f),
+            "VEH_Stripe" => Mat("Police_Stripe", new Color(.02f, .06f, .25f), .5f, 0f),
             _ => throw new Exception("Unknown material slot " + slot),
         };
 
@@ -147,6 +151,45 @@ namespace GTA.Editor
 
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{PrefabDir}/{s.name}.prefab");
             Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        /// <summary>The police car prefab, and a PoliceManager in City_Main wired to the HUD.</summary>
+        [MenuItem("GTA/Police/Build Police")]
+        public static string BuildPolice()
+        {
+            var scene = EditorSceneManager.OpenScene($"{ProjectSetup.ScenesDir}/{SceneNames.CityMain}.unity", OpenSceneMode.Single);
+            var hud = Object.FindAnyObjectByType<GTA.UI.GameHud>();
+            var police = Object.FindAnyObjectByType<GTA.Police.PoliceManager>();
+            if (police == null) police = new GameObject("Police").AddComponent<GTA.Police.PoliceManager>();
+            WirePolice(police, hud, hud.config);
+            EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
+            return $"{police.policePrefab.name}: wired in City_Main";
+        }
+
+        public static void WirePolice(GTA.Police.PoliceManager police, GTA.UI.GameHud hud, CityConfig cfg)
+        {
+            police.config = cfg; police.policePrefab = BuildPolicePrefab(); hud.police = police;
+            EditorUtility.SetDirty(police); EditorUtility.SetDirty(hud);
+        }
+
+        static GameObject BuildPolicePrefab()
+        {
+            var path = AssetDatabase.GetAssetPath(BuildPrefab(Police));
+            var on = Mat("Police_LightOn", new Color(.10f, .30f, 1f), .9f, 0f);
+            on.EnableKeyword("_EMISSION"); on.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None; on.SetColor("_EmissionColor", new Color(.15f, .45f, 1f) * 6f);
+            EditorUtility.SetDirty(on); AssetDatabase.SaveAssets();
+            var slots = Array.ConvertAll(AssetDatabase.LoadAssetAtPath<GameObject>($"{ModelDir}/Police.fbx").GetComponentInChildren<MeshRenderer>().sharedMaterials, m => m.name);
+            var root = PrefabUtility.LoadPrefabContents(path);
+            root.tag = GameTags.Police;
+            var mr = root.GetComponentInChildren<MeshRenderer>(); var mats = mr.sharedMaterials; mats[0] = Paint("White"); mr.sharedMaterials = mats;
+            var so = new SerializedObject(root.AddComponent<GTA.Police.PoliceCar>());
+            so.FindProperty("lightOn").objectReferenceValue = on; so.FindProperty("lightOff").objectReferenceValue = Part("VEH_BlueL");
+            so.FindProperty("leftSlot").intValue = Array.IndexOf(slots, "VEH_BlueL"); so.FindProperty("rightSlot").intValue = Array.IndexOf(slots, "VEH_BlueR");
+            if (so.FindProperty("leftSlot").intValue < 0 || so.FindProperty("rightSlot").intValue < 0) throw new Exception("Police.fbx has no light bar slots");
+            so.ApplyModifiedPropertiesWithoutUndo();
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
+            PrefabUtility.UnloadPrefabContents(root);
             return prefab;
         }
 

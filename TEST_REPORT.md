@@ -263,3 +263,17 @@ petites déchirures au bas des robes et manteaux en marche rapide ; pas de simul
 | 86 | Zip (`make_zip.ps1`, compression Windows) | ✅ 672 181 255 octets, signature PK, 262 fichiers, SHA-256 identiques au build | sortie du script |
 
 Limites : mesure faite à l'arrêt, pas en conduisant ; une seule machine ; menu et courses non rejoués dans cet exe (testés dans l'éditeur).
+
+## Police et étoiles de recherche — 28 décembre 2026 (éditeur, pas encore d'exe)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 87 | Tests EditMode (dont 4 sur les étoiles) | ✅ 31/31 | TestResults.xml |
+| 88 | Tests PlayMode, suite complète (dont 3 sur la police) | ✅ 26/26 | TestResults.xml |
+| 89 | Suspect garé, deux étoiles, deux endroits | ✅ arrêté en 10 à 20 s environ | mesures en jeu |
+| 90 | Suspect qui roule | ✅ rattrapé quand il s'arrête ; semé à 80 km/h | mesures en jeu |
+
+Deux suites précédentes ont échoué (3 tests, puis 1). Causes établies : la touche E tapée dans une autre fenêtre parvenait à Unity et sortait le
+joueur de la voiture (entrées réelles coupées pendant les tests, `NoRealInput.cs`) ; deux tests lançaient une voiture en ligne droite sans vérifier le
+passage (corrigés). L'échec isolé de `FootIK_OnRamp` n'est pas expliqué avec certitude ; il ne s'est pas reproduit.
+Limites : aucune mesure de fluidité avec la police ; la conduite des voitures de police reste simple (demi-tours lents, marche arrière quand elles sont bloquées).

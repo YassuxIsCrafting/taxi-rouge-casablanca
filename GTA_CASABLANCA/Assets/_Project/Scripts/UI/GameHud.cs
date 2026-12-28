@@ -3,6 +3,7 @@ using GTA.Core;
 using GTA.Economy;
 using GTA.Missions;
 using GTA.Player;
+using GTA.Police;
 using GTA.Traffic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,6 +19,7 @@ namespace GTA.UI
     {
         public CityConfig config;
         public TaxiJob job;
+        public PoliceManager police;
 
         const float MapSize = 300f, MetresShown = 420f, MapPxPerMetre = 0.2f;   // texture: 5 m per pixel
         Text _money, _objective, _timer, _toast, _district, _speed;
@@ -37,6 +39,8 @@ namespace GTA.UI
         /// <summary>Road distance left to the objective, in metres (0 without one).</summary>
         public float RouteMetres { get; private set; }
         public int RouteLineCount { get { int n = 0; foreach (var l in _routeLines) if (l.gameObject.activeSelf) n++; return n; } }
+        /// <summary>Stars lit on screen.</summary>
+        public int StarsShown { get; private set; }
         public string ToastText => _toast != null && _toast.enabled ? _toast.text : "";
 
         void Start()
@@ -44,6 +48,7 @@ namespace GTA.UI
             if (config != null) _layout = CityRuntime.GetLayout(config.seed);
             Build();
             if (job != null) job.Message += Toast;
+            if (police != null) police.Message += Toast;
             PlayerMoney.Wallet.Changed += OnMoney;
             gameObject.AddComponent<PauseMenu>();
             _amb = gameObject.AddComponent<AudioSource>(); _amb.clip = ProceduralAudio.Ambience; _amb.loop = true; _amb.volume = 0.35f; _amb.spatialBlend = 0f; _amb.Play();
@@ -78,7 +83,7 @@ namespace GTA.UI
 
         AudioSource _amb, _sfx;
 
-        void OnDestroy() { if (job != null) job.Message -= Toast; PlayerMoney.Wallet.Changed -= OnMoney; }
+        void OnDestroy() { if (job != null) job.Message -= Toast; if (police != null) police.Message -= Toast; PlayerMoney.Wallet.Changed -= OnMoney; }
 
         public void Toast(string msg) { _toast.text = msg; _toast.enabled = true; _toastTime = 4f; }
 
@@ -99,6 +104,15 @@ namespace GTA.UI
             _toast = Label(root, "Toast", new Vector2(0.5f, 0.72f), Vector2.zero, 40, TextAnchor.MiddleCenter, new Color(1f, 0.9f, 0.5f));
             _toast.enabled = false;
             _speed = Label(root, "Speed", new Vector2(1, 0), new Vector2(-40, 40), 54, TextAnchor.LowerRight, Color.white);
+
+            // wanted stars, under the money
+            var star = Star();
+            for (int i = 0; i < _stars.Length; i++)
+            {
+                var rt = Dot(root, "Star", Color.white, 44f);
+                rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1, 1); rt.anchoredPosition = new Vector2(-40 - i * 50, -104);
+                _stars[i] = rt.GetComponent<Image>(); _stars[i].sprite = star; _stars[i].raycastTarget = false; _stars[i].enabled = false;
+            }
 
             // minimap
             var frame = new GameObject("Minimap", typeof(RectTransform), typeof(Image), typeof(RectMask2D)).GetComponent<RectTransform>();
@@ -140,6 +154,53 @@ namespace GTA.UI
             rt.GetComponent<Image>().color = color;
             return rt;
         }
+
+        static Sprite Star()
+        {
+            const int n = 64;
+            var t = new Texture2D(n, n, TextureFormat.RGBA32, false);
+            for (int y = 0; y < n; y++) for (int x = 0; x < n; x++)
+            {
+                int inside = 0;                                     // 4 x 4 samples: smooth edges
+                for (int k = 0; k < 16; k++)
+                {
+                    float px = x + (k % 4 + 0.5f) / 4f - n * 0.5f, py = y + (k / 4 + 0.5f) / 4f - n * 0.5f;
+                    float a = Mathf.Repeat(Mathf.Atan2(px, py), Mathf.PI * 0.4f); a = Mathf.Min(a, Mathf.PI * 0.4f - a);   // 0 at a tip, 36 deg in a notch
+                    float edge = 31f * 0.309f / Mathf.Cos(Mathf.PI * 0.4f - a);      // straight edge from tip to notch (pentagram)
+                    if (px * px + py * py < edge * edge) inside++;
+                }
+                t.SetPixel(x, y, new Color(1f, 1f, 1f, inside / 16f));
+            }
+            t.Apply();
+            return Sprite.Create(t, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f));
+        }
+
+        /// <summary>Stars (blinking while the police has lost sight), arrest warning, police cars on the minimap.</summary>
+        void UpdatePolice(Vector3 me, float yaw)
+        {
+            int stars = police.Wanted.Stars; StarsShown = stars;
+            bool lit = police.SeenNow || police.Wanted.Escape <= 0.08f || Mathf.Repeat(Time.time * 2.5f, 1f) < 0.55f;
+            for (int i = 0; i < _stars.Length; i++)
+            {
+                _stars[i].enabled = stars > 0;
+                _stars[i].color = i < stars ? new Color(1f, 0.8f, 0.15f, lit ? 1f : 0.35f) : new Color(0f, 0f, 0f, 0.35f);
+            }
+            if (police.ArrestProgress > 0.05f) { _objective.text = "Arrestation en cours : fuis !"; }
+            int used = 0;
+            foreach (var c in police.Cars)
+            {
+                if (c == null || !c.Chasing) continue;
+                if (used == _policeBlips.Count) _policeBlips.Add(Dot(_blip.parent, "Police", Color.blue, 14f));
+                var b = _policeBlips[used++]; b.gameObject.SetActive(true);
+                var d = c.transform.position - me;
+                b.anchoredPosition = Vector2.ClampMagnitude(Quaternion.Euler(0, 0, yaw) * new Vector3(d.x, d.z, 0f) * (MapSize / MetresShown), MapSize * 0.47f);
+                b.GetComponent<Image>().color = (int)(Time.time * 4f) % 2 == 0 ? new Color(0.2f, 0.45f, 1f) : new Color(1f, 0.25f, 0.2f);
+            }
+            for (int i = used; i < _policeBlips.Count; i++) _policeBlips[i].gameObject.SetActive(false);
+        }
+
+        readonly Image[] _stars = new Image[WantedLevel.MaxStars];
+        readonly System.Collections.Generic.List<RectTransform> _policeBlips = new();
 
         static Sprite Triangle()
         {
@@ -259,6 +320,7 @@ namespace GTA.UI
             float heading = car != null ? car.transform.eulerAngles.y : _player.transform.eulerAngles.y;
             _arrow.localEulerAngles = new Vector3(0, 0, yaw - heading);
 
+            if (police != null) UpdatePolice(me, yaw);
             var target = job != null ? job.Target : null;
             _blip.gameObject.SetActive(target.HasValue);
             if (target.HasValue)

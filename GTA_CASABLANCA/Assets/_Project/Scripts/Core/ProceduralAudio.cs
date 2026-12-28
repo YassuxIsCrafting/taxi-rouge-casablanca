@@ -10,7 +10,7 @@ namespace GTA.Core
     {
         const int Rate = 44100;
         // compared with Unity's null, not ??=: a clip destroyed when play mode ends is not a C# null, and would stay silent
-        static AudioClip _engine, _horn, _ambience, _chime, _impact;
+        static AudioClip _engine, _horn, _ambience, _chime, _impact, _siren;
 
         public static AudioClip Engine => _engine != null ? _engine : _engine = Make("engine", 1f, true, (t, i, rng) =>
         {
@@ -38,6 +38,14 @@ namespace GTA.Core
 
         public static AudioClip Impact => _impact != null ? _impact : _impact = Make("impact", 0.5f, false, (t, i, rng) =>
             (float)((rng.NextDouble() * 2 - 1) * System.Math.Exp(-t * 14) * 0.8 + System.Math.Sin(2 * System.Math.PI * 70 * t) * System.Math.Exp(-t * 10) * 0.6));
+
+        /// <summary>Two-tone siren, 1.2 s loop (whole cycles in each half, so it loops without a click).</summary>
+        public static AudioClip Siren => _siren != null ? _siren : _siren = Make("siren", 1.2f, true, (t, i, rng) =>
+        {
+            double u = t % 0.6, f = t < 0.6 ? 435 : 580;
+            double edge = System.Math.Min(1, System.Math.Min(u, 0.6 - u) / 0.008);
+            return (float)((Soft(System.Math.Sin(2 * System.Math.PI * f * u)) * 0.3 + 0.12 * System.Math.Sin(2 * System.Math.PI * f * 2 * u)) * edge);
+        });
 
         static double Soft(double x) => System.Math.Tanh(x * 3) / System.Math.Tanh(3);
 

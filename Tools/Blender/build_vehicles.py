@@ -2,7 +2,7 @@
 GTA CASABLANCA - civilian vehicles, modelled from scratch (Blender 5.x, headless):
   blender --background --factory-startup --python build_vehicles.py -- <out_dir> [preview_dir] [Name ...]
 
-Original, unbranded designs: Hatch, Sedan, GrandTaxi (sedan + roof sign), Suv, Van, Bus. One mesh per vehicle, front towards -Y,
+Original, unbranded designs: Hatch, Sedan, GrandTaxi (sedan + roof sign), Suv, Van, Bus, Police (sedan + light bar). One mesh per vehicle, front towards -Y,
 origin on the ground. Slot 0 is always VEH_Paint: the game swaps it for the paint of its choice.
 A body is a lofted half section (8 points) along the length, mirrored; windows are inset panels, wheel arches are cut out.
 """
@@ -13,7 +13,8 @@ argv = sys.argv[sys.argv.index("--") + 1:]
 OUT, PREVIEW, ONLY = argv[0], (argv[1] if len(argv) > 1 else ""), argv[2:]
 MATS = [("Paint", (0.55, 0.57, 0.60), 0.3, 0.2), ("Glass", (0.025, 0.035, 0.045), 0.08, 0.0), ("Black", (0.025, 0.025, 0.027), 0.6, 0.0),
         ("Tyre", (0.018, 0.018, 0.018), 0.9, 0.0), ("Chrome", (0.62, 0.63, 0.65), 0.25, 0.9), ("Lamp", (0.90, 0.90, 0.85), 0.12, 0.0),
-        ("RedLamp", (0.50, 0.015, 0.015), 0.2, 0.0), ("Plate", (0.85, 0.85, 0.82), 0.5, 0.0), ("Amber", (0.85, 0.32, 0.03), 0.2, 0.0)]
+        ("RedLamp", (0.50, 0.015, 0.015), 0.2, 0.0), ("Plate", (0.85, 0.85, 0.82), 0.5, 0.0), ("Amber", (0.85, 0.32, 0.03), 0.2, 0.0),
+        ("BlueL", (0.02, 0.10, 0.75), 0.15, 0.0), ("BlueR", (0.02, 0.10, 0.75), 0.15, 0.0), ("Stripe", (0.03, 0.09, 0.30), 0.35, 0.0)]
 IDX = {m[0]: i for i, m in enumerate(MATS)}
 
 # station: y, sill z, belt z, roof z (None = bonnet/boot), half width, half roof width
@@ -46,6 +47,7 @@ CARS = {
         side="ppgpgpgpgpgpgppp", top="p" * 16, doors=()),
 }
 CARS["GrandTaxi"] = dict(CARS["Sedan"], sign=True)
+CARS["Police"] = dict(CARS["Sedan"], police=True)
 
 def section(s):
     y, zb, belt, roof, w, rw = s
@@ -195,6 +197,34 @@ def build(name, d):
         box((hw - .004, 0, 1.02), (.02, 8.7, .05), "Chrome", .004, mirror=True)
     if d.get("sign"):
         box((0, .22, 1.515), (.46, .17, .13), "Plate", .03); box((0, .22, 1.455), (.52, .22, .03), "Black", .008)
+
+    if d.get("police"):            # light bar, side stripe, generic lettering (no official crest)
+        box((0, .10, 1.475), (1.10, .24, .035), "Black", .01)
+        box((.33, .10, 1.535), (.44, .22, .10), "BlueL", .03); box((-.33, .10, 1.535), (.44, .22, .10), "BlueR", .03)
+        box((0, .10, 1.525), (.20, .18, .08), "Black", .02)
+        for s in (1, -1):
+            bm = bmesh.new(); prev = None
+            for k in range(19):    # a band wrapped on the doors and wings, between the wheel arches
+                q = at(-.98 + k * 1.92 / 18); lo, hi = q[3], q[3].lerp(q[4], .22)
+                cur = [bm.verts.new(((p.x + .004) * s, p.y, p.z)) for p in (lo, hi)]
+                if prev: bm.faces.new((prev[0], prev[1], cur[1], cur[0])).material_index = IDX["Stripe"]
+                prev = cur
+            bm.normal_update()
+            for f in bm.faces:
+                if f.normal.x * s < 0: f.normal_flip()
+            add(bm, "stripe")
+        def text(size, M):
+            cu = bpy.data.curves.new("t", "FONT"); cu.body = "POLICE"; cu.size = size; cu.align_x = "CENTER"; cu.align_y = "CENTER"; cu.extrude = .003; cu.space_character = 1.1
+            o = bpy.data.objects.new("t", cu); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update()
+            me = bpy.data.meshes.new_from_object(o); bm = bmesh.new(); bm.from_mesh(me); bpy.data.objects.remove(o)
+            bmesh.ops.transform(bm, matrix=M, verts=bm.verts)
+            for f in bm.faces: f.material_index = IDX["Stripe"]
+            add(bm, "text")
+        for s in (1, -1):          # on the front and rear doors, standing on the side below the stripe
+            p, q = at(0)[2], at(0)[3]; tilt = math.atan2(q.x - p.x, q.z - p.z); m = p.lerp(q, .60)
+            text(.23, Matrix.Translation(((m.x + .006) * s, -.02, m.z)) @ Matrix.Rotation(s * math.pi / 2, 4, "Z") @ Matrix.Rotation(math.pi / 2 + tilt, 4, "X"))
+        a, b = at(-1.75)[7], at(-1.15)[7]
+        text(.30, Matrix.Translation((0, -1.45, (a.z + b.z) / 2 + .012)) @ Matrix.Rotation(-math.atan2(b.z - a.z, .60) * -1, 4, "X"))
 
     bpy.ops.object.select_all(action="DESELECT")
     for o in objs: o.select_set(True)

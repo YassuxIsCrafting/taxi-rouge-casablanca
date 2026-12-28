@@ -20,7 +20,8 @@
         "Unity.Cinemachine",
         "Unity.InputSystem",
         "GTA.Missions",
-        "GTA.Economy"
+        "GTA.Economy",
+        "GTA.Police"
     ],
     "includePlatforms": [
         "Editor"

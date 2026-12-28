@@ -84,7 +84,7 @@ gros plan des deux côtés de la chaussure : le motif latéral est une forme abs
 | `Art/Materials/MapOverrides/OSM_Water.mat` | créé par script (`MapSectorImporter`) | propriété du projet |
 | `Art/Characters/Protagonist/Protagonist.fbx` + `Textures/` (v5) | maillage et texture **Meshy (CC BY 4.0)**, rig et animations du projet (`rig_meshy_character.py`, `build_protagonist.py`) | CC BY 4.0 — attribution Meshy |
 | `Art/Characters/Pedestrians/Ped_M1..M3.fbx` + `Textures/` | **Meshy (CC BY 4.0)** ; modifiés : décimation, rig, animations, tenues recolorées B, C, D (`rig_meshy_character.py`) | CC BY 4.0 — attribution Meshy |
-| `Art/Vehicles/Civilian/*.fbx` (citadine, berline, grand taxi, SUV, fourgon, bus) | générés par `Tools/Blender/build_vehicles.py`, formes génériques sans marque | propriété du projet |
+| `Art/Vehicles/Civilian/*.fbx` (citadine, berline, grand taxi, SUV, fourgon, bus, police sans insigne officiel) | générés par `Tools/Blender/build_vehicles.py`, formes génériques sans marque | propriété du projet |
 | `Art/Characters/Pedestrians/Ped_0..13.fbx` | générés par `build_protagonist.py` (variantes `build_pedestrians.js`) | propriété du projet |
 | `Art/Vehicles/Taxi/Taxi.fbx` + `Textures/` | **Meshy (CC BY 4.0)**, décimé par `import_meshy_taxi.py` | CC BY 4.0 — attribution Meshy |
 | `Art/City/Props/*.fbx` (palmier, lampadaire, ficus, fontaine, conteneur, banc, **mosquée**) | générés par `Tools/Blender/build_city_props.py` | propriété du projet (mosquée : création originale, non copie d'un édifice existant) |

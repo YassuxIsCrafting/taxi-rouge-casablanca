@@ -50,15 +50,22 @@ namespace GTA.Tests
         [UnityTest]
         public IEnumerator SpeedingCar_MakesPedestrianFlee_AndHitKnocksDown()
         {
-            PedestrianAgent ped = null;
-            foreach (var p in _peds.Pedestrians) if (p != null && !p.IsDown && !p.IsCrossing) { ped = p; break; }
-            Assert.That(ped, Is.Not.Null);
+            // someone with 25 m of open ground on one side, for the car's run-up
+            PedestrianAgent ped = null; Vector3 side = Vector3.zero;
+            int solid = LayerMask.GetMask(GameLayers.Building, GameLayers.Prop, GameLayers.Vehicle);
+            foreach (var p in _peds.Pedestrians)
+            {
+                if (ped != null || p == null || p.IsDown || p.IsCrossing) continue;
+                foreach (var d in new[] { p.transform.right, -p.transform.right, p.transform.forward, -p.transform.forward })
+                    if (!Physics.CheckCapsule(p.transform.position + d * 3f + Vector3.up * 1.4f, p.transform.position + d * 27f + Vector3.up * 1.4f, 1.1f, solid, QueryTriggerInteraction.Ignore)) { ped = p; side = d; break; }
+            }
+            Assert.That(ped, Is.Not.Null, "no pedestrian with open ground beside them");
             // a free car aimed at the pedestrian from 25 m, driving at ~15 m/s
             VehicleController template = null;
             foreach (var v in Object.FindObjectsByType<VehicleController>(FindObjectsSortMode.None)) if (!v.HasDriver) { template = v; break; }
             Assert.That(template, Is.Not.Null, "need a car in the city");
             Vector3 target = ped.transform.position;
-            Vector3 from = target - ped.transform.right * 25f; from.y = target.y + 0.3f;
+            Vector3 from = target + side * 25f; from.y = target.y + 0.3f;
             var car = Object.Instantiate(template.gameObject, from, Quaternion.LookRotation(target - from)).GetComponent<VehicleController>();
             var traffic = car.GetComponent<GTA.Traffic.TrafficDriver>(); if (traffic != null) Object.Destroy(traffic);
             yield return new WaitForFixedUpdate();
