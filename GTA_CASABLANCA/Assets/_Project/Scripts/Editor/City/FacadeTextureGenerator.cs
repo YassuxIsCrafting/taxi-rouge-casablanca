@@ -18,9 +18,18 @@ namespace GTA.Editor.City
         {
             public readonly int W, H;
             public readonly Color[] c;
-            public readonly float[] h;
+            public readonly float[] h, g;     // height, smoothness
             public int tx, ty; // current tile
-            public Canvas(int w, int hh) { W = w; H = hh; c = new Color[w * hh]; h = new float[w * hh]; }
+            public Canvas(int w, int hh) { W = w; H = hh; c = new Color[w * hh]; h = new float[w * hh]; g = new float[w * hh]; }
+
+            /// <summary>Smoothness of what was painted, told by its colour: iron and aluminium, steel shutters, painted joinery, varnished wood, stone.</summary>
+            static float GlossOf(Color k)
+            {
+                float hi = Mathf.Max(k.r, k.g, k.b), lo = Mathf.Min(k.r, k.g, k.b);
+                if (hi - lo < 0.06f) return hi < 0.30f ? 0.60f : hi < 0.66f ? 0.46f : 0.34f;
+                if (k.r > k.g && k.g > k.b) return hi < 0.40f ? 0.30f : 0.14f;
+                return 0.42f;
+            }
 
             int X(float u) => tx * FacadeAtlas.TilePx + Mathf.Clamp(Mathf.RoundToInt(u * FacadeAtlas.TilePx), 0, FacadeAtlas.TilePx);
             int Y(float v) => ty * FacadeAtlas.TilePx + Mathf.Clamp(Mathf.RoundToInt(v * FacadeAtlas.TilePx), 0, FacadeAtlas.TilePx);
@@ -32,7 +41,7 @@ namespace GTA.Editor.City
                 {
                     int i = y * W + x;
                     c[i] = Color.Lerp(c[i], new Color(col.r, col.g, col.b, 1), alpha);
-                    if (alpha >= 0.5f) h[i] = height;
+                    if (alpha >= 0.5f) { h[i] = height; g[i] = GlossOf(col); }
                 }
             }
 
@@ -45,7 +54,7 @@ namespace GTA.Editor.City
                 {
                     float u = (x - tx * FacadeAtlas.TilePx) / (float)FacadeAtlas.TilePx, v = (y - ty * FacadeAtlas.TilePx) / (float)FacadeAtlas.TilePx;
                     if (v > spring && (u - cu) * (u - cu) + (v - spring) * (v - spring) > r * r) continue;
-                    int i = y * W + x; c[i] = col; h[i] = height;
+                    int i = y * W + x; c[i] = col; h[i] = height; g[i] = GlossOf(col);
                 }
             }
 
@@ -71,14 +80,14 @@ namespace GTA.Editor.City
             {
                 for (int y = Y(v0); y < Y(v1); y++)
                     if (((y - Y(v0)) % Mathf.Max(2, Mathf.RoundToInt(spacingPx))) < 2)
-                        for (int x = X(u0); x < X(u1); x++) { int i = y * W + x; c[i] = col; h[i] = height; }
+                        for (int x = X(u0); x < X(u1); x++) { int i = y * W + x; c[i] = col; h[i] = height; g[i] = GlossOf(col); }
             }
 
             public void VLines(float u0, float v0, float u1, float v1, float spacingPx, float widthPx, Color col, float height)
             {
                 for (int x = X(u0); x < X(u1); x++)
                     if (((x - X(u0)) % Mathf.Max(2, Mathf.RoundToInt(spacingPx))) < widthPx)
-                        for (int y = Y(v0); y < Y(v1); y++) { int i = y * W + x; c[i] = col; h[i] = height; }
+                        for (int y = Y(v0); y < Y(v1); y++) { int i = y * W + x; c[i] = col; h[i] = height; g[i] = GlossOf(col); }
             }
 
             public void Lattice(float u0, float v0, float u1, float v1, float cellPx, Color wood, Color hole)
@@ -88,7 +97,7 @@ namespace GTA.Editor.City
                 {
                     float a = ((x + y) % cellPx) / cellPx, b = ((x - y + 4096) % cellPx) / cellPx;
                     bool bar = a < 0.28f || b < 0.28f;
-                    int i = y * W + x; c[i] = bar ? wood : hole; h[i] = bar ? 0.35f : -0.4f;
+                    int i = y * W + x; c[i] = bar ? wood : hole; h[i] = bar ? 0.35f : -0.4f; g[i] = bar ? 0.30f : 0f;
                 }
             }
 
@@ -100,7 +109,7 @@ namespace GTA.Editor.City
                     for (int y = cy - (int)rpx; y <= cy + rpx; y++)
                     for (int x = cx - (int)rpx; x <= cx + rpx; x++)
                         if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= rpx * rpx && x >= 0 && y >= 0 && x < W && y < H)
-                        { int i = y * W + x; c[i] = col; h[i] = height; }
+                        { int i = y * W + x; c[i] = col; h[i] = height; g[i] = GlossOf(col); }
                 }
             }
 
@@ -167,6 +176,7 @@ namespace GTA.Editor.City
                     else if (row == 0) cv.Grime(0.18f);
                 }
                 Save(cv, $"{OutDir}/{style}_Albedo.png", $"{OutDir}/{style}_Normal.png");
+                SaveMask(cv, style, $"{OutDir}/{style}_Mask.png");
             }
             SkylineTile(plaster, ps, ph, rnd);
             return $"Facade atlases: {System.Enum.GetValues(typeof(FacadeStyle)).Length} styles ({FacadeAtlas.Width}x{FacadeAtlas.Height}) + skyline tile";
@@ -321,12 +331,13 @@ namespace GTA.Editor.City
                     case 1:
                         cv.Glass(0, 0.25f, 1, 1, gTop, gBot);
                         cv.Rect(0, 0, 1, 0.25f, new Color(0.17f, 0.19f, 0.21f), 0.2f);
-                        cv.Rect(0.49f, 0.25f, 0.51f, 1, alu, 0.3f); cv.Rect(0, 0.24f, 1, 0.27f, alu, 0.3f);
+                        cv.Rect(0.49f, 0.25f, 0.51f, 1, alu, 0.3f); cv.Rect(0, 0.24f, 1, 0.27f, alu, 0.3f); cv.Rect(0, 0.97f, 1, 1, alu, 0.3f);
+                        cv.Rect(0, 0.25f, 0.02f, 1, alu, 0.3f); cv.Rect(0.98f, 0.25f, 1, 1, alu, 0.3f);
                         break;
                     case 2:
                         cv.Glass(0, 0.35f, 1, 0.75f, gTop, gBot);
                         cv.Rect(0, 0.34f, 1, 0.36f, alu, 0.3f); cv.Rect(0, 0.74f, 1, 0.76f, alu, 0.3f);
-                        cv.VLines(0, 0.36f, 1, 0.74f, 64, 3, alu, 0.3f);
+                        cv.VLines(0, 0.36f, 1, 0.74f, 64, 3, alu, 0.3f); cv.Rect(0, 0.36f, 0.02f, 0.74f, alu, 0.3f); cv.Rect(0.98f, 0.36f, 1, 0.74f, alu, 0.3f);
                         break;
                     default:
                         cv.VLines(0, 0, 1, 1, 10, 3, new Color(0.62f, 0.63f, 0.64f), 0.3f);
@@ -369,8 +380,8 @@ namespace GTA.Editor.City
                     case 1:
                         cv.Glass(0.30f, 0.05f, 0.70f, 0.82f, GlassTop, GlassBot);
                         cv.Frame(0.30f, 0.05f, 0.70f, 0.82f, 0.015f, new Color(0.7f, 0.7f, 0.7f), 0.3f);
-                        cv.Rect(0.26f, 0.05f, 0.74f, 0.08f, Iron, 0.5f); cv.Rect(0.26f, 0.33f, 0.74f, 0.36f, Iron, 0.5f);
-                        cv.VLines(0.26f, 0.05f, 0.74f, 0.36f, 9, 2, Iron, 0.5f);
+                        cv.Rect(0.30f, 0.05f, 0.70f, 0.08f, Iron, 0.5f); cv.Rect(0.30f, 0.33f, 0.70f, 0.36f, Iron, 0.5f);
+                        cv.VLines(0.30f, 0.05f, 0.70f, 0.36f, 9, 2, Iron, 0.5f);
                         cv.Rect(0.72f, 0.40f, 0.92f, 0.56f, new Color(0.88f, 0.88f, 0.86f), 0.6f);
                         cv.Dots(0.80f, 0.46f, 0.84f, 0.50f, 1, new Color(0.3f, 0.3f, 0.3f), 9, rnd, 0.4f);
                         break;
@@ -409,17 +420,34 @@ namespace GTA.Editor.City
         static void SkylineTile(Color[] plaster, int ps, int ph, System.Random rnd)
         {
             const int S = 128;
-            var c = new Color[S * S];
+            var c = new Color[S * S]; var gloss = new Color[S * S];
             for (int y = 0; y < S; y++)
             for (int x = 0; x < S; x++)
             {
                 var p = plaster[(y * 3 % ph) * ps + (x * 3 % ps)]; p.a = 1;
                 bool win = x > S * 0.32f && x < S * 0.68f && y > S * 0.22f && y < S * 0.80f;
                 c[y * S + x] = win ? Color.Lerp(GlassBot, GlassTop, (y - S * 0.22f) / (S * 0.58f)) : p;
+                gloss[y * S + x] = win ? new Color(0.55f, 0f, 0f, 0.90f) : new Color(0f, 0f, 0f, 0.07f);
             }
             var t = new Texture2D(S, S, TextureFormat.RGBA32, true); t.SetPixels(c); t.Apply();
             File.WriteAllBytes($"{OutDir}/Skyline_Albedo.png", t.EncodeToPNG());
+            t.SetPixels(gloss); File.WriteAllBytes($"{OutDir}/Skyline_Mask.png", t.EncodeToPNG());
             Object.DestroyImmediate(t);
+        }
+
+        /// <summary>Metallic (R), bare wall (G), awning canvas (B) and smoothness (A), read by GTA/Weathered: the panes, set back at -0.6 to -0.45, shine; the walls stay matt.</summary>
+        static void SaveMask(Canvas cv, FacadeStyle style, string path)
+        {
+            var px = new Color[cv.W * cv.H];
+            for (int i = 0; i < px.Length; i++)
+            {
+                bool stall = style == FacadeStyle.Medina && i / cv.W < FacadeAtlas.TilePx;      // open souk stalls: no pane
+                bool pane = !stall && cv.h[i] > -0.61f && cv.h[i] < -0.44f;
+                bool wall = cv.h[i] == 0f, canvas = i / cv.W < FacadeAtlas.TilePx && cv.h[i] == 0.6f;
+                px[i] = pane ? new Color(0.55f, 0f, 0f, 0.96f) : new Color(0f, wall ? 1f : 0f, canvas ? 1f : 0f, wall ? (style == FacadeStyle.Modern ? 0.12f : 0.07f) : cv.g[i]);
+            }
+            var t = new Texture2D(cv.W, cv.H, TextureFormat.RGBA32, false); t.SetPixels(px);
+            File.WriteAllBytes(path, t.EncodeToPNG()); Object.DestroyImmediate(t);
         }
 
         static void Save(Canvas cv, string albedoPath, string normalPath)
@@ -430,11 +458,21 @@ namespace GTA.Editor.City
             Object.DestroyImmediate(a);
             var n = new Color[cv.W * cv.H];
             const float strength = 3.5f;
+            // relief of the photo itself (trowel marks, pores): brightness against its surroundings, on every painted surface but glass
+            var h = (float[])cv.h.Clone(); const int R = 6;
             for (int y = 0; y < cv.H; y++)
             for (int x = 0; x < cv.W; x++)
             {
-                float l = cv.h[y * cv.W + Mathf.Max(0, x - 1)], r = cv.h[y * cv.W + Mathf.Min(cv.W - 1, x + 1)];
-                float d = cv.h[Mathf.Max(0, y - 1) * cv.W + x], u = cv.h[Mathf.Min(cv.H - 1, y + 1) * cv.W + x];
+                int i = y * cv.W + x; if (cv.h[i] < -0.3f) continue;
+                float around = 0f; int k = 0;
+                for (int d = -R; d <= R; d += 3) { around += cv.c[y * cv.W + Mathf.Clamp(x + d, 0, cv.W - 1)].grayscale + cv.c[Mathf.Clamp(y + d, 0, cv.H - 1) * cv.W + x].grayscale; k += 2; }
+                h[i] += Mathf.Clamp(cv.c[i].grayscale - around / k, -0.12f, 0.12f) * 0.9f;
+            }
+            for (int y = 0; y < cv.H; y++)
+            for (int x = 0; x < cv.W; x++)
+            {
+                float l = h[y * cv.W + Mathf.Max(0, x - 1)], r = h[y * cv.W + Mathf.Min(cv.W - 1, x + 1)];
+                float d = h[Mathf.Max(0, y - 1) * cv.W + x], u = h[Mathf.Min(cv.H - 1, y + 1) * cv.W + x];
                 var v = new Vector3((l - r) * strength, (d - u) * strength, 1f).normalized;
                 n[y * cv.W + x] = new Color(v.x * 0.5f + 0.5f, v.y * 0.5f + 0.5f, v.z * 0.5f + 0.5f, 1f);
             }

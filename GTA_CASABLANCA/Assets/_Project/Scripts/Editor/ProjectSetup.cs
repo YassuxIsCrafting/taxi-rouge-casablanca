@@ -119,7 +119,7 @@ namespace GTA.Editor
             "Modèles 3D du protagoniste, du taxi et de certains passants : générés avec Meshy (meshy.ai), licence CC BY 4.0, modifiés\n" +
             "Textures des façades, sols et matériaux : ambientCG (ambientcg.com), licence CC0\n" +
             "Autres passants et voitures, mobilier urbain et sons : créés par code pour le projet\n" +
-            "Moteur : Unity · Modélisation : Blender\n\n" +
+            "Moteur : Unity · Modélisation : Blender · Police de caractères : Inter (licence SIL OFL 1.1)\n\n" +
             "Ce jeu n'est affilié à aucun éditeur de jeux existant.\n\n(clique pour fermer)";
         public const string Credits = "Ville fictive · Protagoniste, taxi et certains passants : Meshy (CC BY 4.0) · Textures : ambientCG (CC0)";
 
@@ -147,7 +147,7 @@ namespace GTA.Editor
         {
             var notes = new List<string>();
             var names = QualitySettings.names;
-            int pc = System.Array.IndexOf(names, "PC");
+            int pc = System.Array.IndexOf(names, "Moyen");
             if (pc >= 0) QualitySettings.SetQualityLevel(pc, true);
             QualitySettings.lodBias = 1.5f;
             QualitySettings.maximumLODLevel = 0;
@@ -161,13 +161,13 @@ namespace GTA.Editor
             var urp = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(RenderingDir + "/PC_RPAsset.asset");
             if (urp != null)
             {
-                urp.shadowDistance = 350f;
-                urp.shadowCascadeCount = 4;
+                urp.shadowDistance = 220f;
+                urp.shadowCascadeCount = 3;
                 urp.supportsCameraDepthTexture = true;
                 urp.supportsHDR = true;
                 urp.useSRPBatcher = true;
                 EditorUtility.SetDirty(urp);
-                notes.Add("PC URP asset: shadows 350 m / 4 cascades, HDR, depth texture, SRP Batcher");
+                notes.Add("PC URP asset: shadows 220 m / 3 cascades, HDR, depth texture, SRP Batcher");
             }
             else notes.Add("PC URP asset not found (organize template first)");
             return string.Join(" | ", notes);
@@ -213,49 +213,54 @@ namespace GTA.Editor
             Save(s, SceneNames.Bootstrap);
         }
 
-        static void BuildMainMenu()
+        [MenuItem("GTA/Look/Rebuild Main Menu")]
+        public static void BuildMainMenu()
         {
             var s = NewScene();
             var cam = CreateCamera("Main Camera", Vector3.zero, Quaternion.identity, 10f);
-            var c = cam.GetComponent<Camera>(); c.clearFlags = CameraClearFlags.SolidColor; c.backgroundColor = new Color(0.08f, 0.07f, 0.06f);
-
-            var es = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            var c = cam.GetComponent<Camera>(); c.clearFlags = CameraClearFlags.SolidColor; c.backgroundColor = new Color(0.03f, 0.035f, 0.05f);
+            new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
             var controller = new GameObject("MainMenu").AddComponent<GTA.UI.MainMenuController>();
+            var root = GTA.UI.UiKit.Canvas(null, "Canvas", 0, true);
 
-            var canvasGo = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            canvasGo.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
-            var scaler = canvasGo.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1920, 1080); scaler.matchWidthOrHeight = 0.5f;
-            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            // the city itself, as rendered by the game
+            var photo = new GameObject("Photo", typeof(RectTransform), typeof(RawImage), typeof(GTA.UI.SlowZoom), typeof(AspectRatioFitter));
+            photo.transform.SetParent(root, false); GTA.UI.UiKit.Fill((RectTransform)photo.transform);
+            var raw = photo.GetComponent<RawImage>(); raw.texture = AssetDatabase.LoadAssetAtPath<Texture2D>(MenuPhoto); raw.raycastTarget = false;
+            var fit = photo.GetComponent<AspectRatioFitter>(); fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f;
+            var side = GTA.UI.UiKit.Picture(root, "Side", "Fade", new Color(0.02f, 0.025f, 0.04f, 0.96f), 0).rectTransform;
+            side.anchorMin = Vector2.zero; side.anchorMax = new Vector2(0.75f, 1f); side.offsetMin = side.offsetMax = Vector2.zero;
 
-            var title = CreateText(canvasGo.transform, "Title", GameTitle, font, 96, new Color(0.96f, 0.78f, 0.36f));
-            SetRect(title.rectTransform, new Vector2(0.5f, 0.72f), new Vector2(1400, 160));
-            var subtitle = CreateText(canvasGo.transform, "Subtitle", "Démo · version " + Version, font, 30, new Color(0.85f, 0.85f, 0.85f));
-            SetRect(subtitle.rectTransform, new Vector2(0.5f, 0.62f), new Vector2(1200, 60));
+            var cream = GTA.UI.UiKit.Cream; var topLeft = new Vector2(0, 1);
+            var bar = GTA.UI.UiKit.Picture(root, "Accent", "Round", GTA.UI.UiKit.Red, 0);
+            GTA.UI.UiKit.Place(bar.rectTransform, topLeft, new Vector2(120, -170), new Vector2(12, 212));
+            var title = GTA.UI.UiKit.Label(root, "Title", "Taxi Rouge", 132, cream, TextAnchor.MiddleLeft, true);
+            GTA.UI.UiKit.Place(title.rectTransform, topLeft, new Vector2(158, -160), new Vector2(1200, 150));
+            var subtitle = GTA.UI.UiKit.Label(root, "Subtitle", "Casablanca", 58, GTA.UI.UiKit.Gold, TextAnchor.MiddleLeft);
+            GTA.UI.UiKit.Place(subtitle.rectTransform, topLeft, new Vector2(164, -306), new Vector2(1200, 80));
 
-            var panel = new GameObject("Buttons", typeof(RectTransform), typeof(VerticalLayoutGroup));
-            panel.transform.SetParent(canvasGo.transform, false);
-            SetRect((RectTransform)panel.transform, new Vector2(0.5f, 0.33f), new Vector2(520, 380));
-            var vlg = panel.GetComponent<VerticalLayoutGroup>(); vlg.spacing = 18; vlg.childControlHeight = true; vlg.childControlWidth = true; vlg.childForceExpandHeight = false;
+            var column = GTA.UI.UiKit.Column(root, "Buttons", new Vector2(120, -470), 480, 380);
+            void Entry(string label, string icon, UnityEngine.Events.UnityAction action)
+            { GTA.UI.UiKit.Button(column, label, icon, out var b); UnityEventTools.AddPersistentListener(b.onClick, action); }
+            Entry("Jouer", "IconPlay", controller.Play);
+            Entry("Crédits", "IconInfo", controller.ToggleCredits);
+            Entry("Quitter", "IconExit", controller.Quit);
 
-            UnityEventTools.AddPersistentListener(CreateButton(panel.transform, "Jouer", font).onClick, controller.Play);
-            UnityEventTools.AddPersistentListener(CreateButton(panel.transform, "Crédits", font).onClick, controller.ToggleCredits);
-            UnityEventTools.AddPersistentListener(CreateButton(panel.transform, "Quitter", font).onClick, controller.Quit);
+            var credit = GTA.UI.UiKit.Label(root, "Attribution", "Démo " + Version + "  ·  " + Credits, 20, GTA.UI.UiKit.Dim, TextAnchor.LowerLeft);
+            GTA.UI.UiKit.Place(credit.rectTransform, Vector2.zero, new Vector2(120, 44), new Vector2(1680, 30));
 
-            var creditsGo = new GameObject("CreditsPanel", typeof(RectTransform), typeof(Image), typeof(Button));
-            creditsGo.transform.SetParent(canvasGo.transform, false);
-            var crt = (RectTransform)creditsGo.transform; crt.anchorMin = Vector2.zero; crt.anchorMax = Vector2.one; crt.offsetMin = crt.offsetMax = Vector2.zero;
-            creditsGo.GetComponent<Image>().color = new Color(0.05f, 0.05f, 0.05f, 1f);
-            UnityEventTools.AddPersistentListener(creditsGo.GetComponent<Button>().onClick, controller.ToggleCredits);
-            var ctext = CreateText(creditsGo.transform, "CreditsText", CreditsLong, font, 30, Color.white);
-            SetRect(ctext.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(1500, 900));
-            ctext.horizontalOverflow = HorizontalWrapMode.Wrap;
-            controller.creditsPanel = creditsGo; creditsGo.SetActive(false);
-
-            var credit = CreateText(canvasGo.transform, "Attribution", Credits, font, 20, new Color(0.7f, 0.7f, 0.7f));
-            SetRect(credit.rectTransform, new Vector2(0.5f, 0.04f), new Vector2(1800, 40));
+            var panel = GTA.UI.UiKit.Picture(root, "CreditsPanel", null, new Color(0.03f, 0.035f, 0.05f, 0.97f), 0);
+            panel.raycastTarget = true; GTA.UI.UiKit.Fill(panel.rectTransform);
+            var close = panel.gameObject.AddComponent<Button>(); close.transition = Selectable.Transition.None;
+            UnityEventTools.AddPersistentListener(close.onClick, controller.ToggleCredits);
+            var text = GTA.UI.UiKit.Label(panel.transform, "CreditsText", CreditsLong, 28, cream, TextAnchor.MiddleCenter);
+            GTA.UI.UiKit.Place(text.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1500, 900));
+            text.horizontalOverflow = HorizontalWrapMode.Wrap; text.lineSpacing = 1.15f;
+            controller.creditsPanel = panel.gameObject; panel.gameObject.SetActive(false);
             Save(s, SceneNames.MainMenu);
         }
+
+        public const string MenuPhoto = Root + "/Art/UI/MenuPhoto.jpg";
 
         static void BuildCasablancaMap()
         {
@@ -346,33 +351,6 @@ namespace GTA.Editor
             RenderSettings.fogColor = new Color(0.78f, 0.82f, 0.86f);
             RenderSettings.fogStartDistance = 900f;
             RenderSettings.fogEndDistance = 5500f;
-        }
-
-        static Text CreateText(Transform parent, string name, string text, Font font, int size, Color color)
-        {
-            var go = new GameObject(name, typeof(RectTransform), typeof(Text));
-            go.transform.SetParent(parent, false);
-            var t = go.GetComponent<Text>();
-            t.text = text; t.font = font; t.fontSize = size; t.color = color; t.alignment = TextAnchor.MiddleCenter;
-            t.horizontalOverflow = HorizontalWrapMode.Overflow;
-            return t;
-        }
-
-        static Button CreateButton(Transform parent, string label, Font font)
-        {
-            var go = new GameObject(label, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
-            go.transform.SetParent(parent, false);
-            go.GetComponent<LayoutElement>().preferredHeight = 76;
-            go.GetComponent<Image>().color = new Color(0.12f, 0.36f, 0.33f, 0.95f);
-            var t = CreateText(go.transform, "Label", label, font, 34, Color.white);
-            var rt = t.rectTransform; rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one; rt.offsetMin = rt.offsetMax = Vector2.zero;
-            return go.GetComponent<Button>();
-        }
-
-        static void SetRect(RectTransform rt, Vector2 anchor, Vector2 size)
-        {
-            rt.anchorMin = rt.anchorMax = anchor; rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = size; rt.anchoredPosition = Vector2.zero;
         }
 
         public static void EnsureFolder(string path)

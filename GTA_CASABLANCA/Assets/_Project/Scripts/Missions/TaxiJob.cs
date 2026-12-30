@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using GTA.City;
 using GTA.Economy;
 using GTA.NPC;
@@ -21,6 +22,8 @@ namespace GTA.Missions
         public CityConfig config;
         public PedestrianManager peds;
         public Material markerMaterial;
+        [Tooltip("Suitcases: one or two stand next to the waiting client, who carries them away at the end of the ride.")]
+        public GameObject[] luggage;
         [SerializeField] int seed = 1955;
 
         public Phase Current { get; private set; }
@@ -48,6 +51,8 @@ namespace GTA.Missions
         System.Random _rng;
         PlayerVehicleInteraction _player;
         GameObject _client, _marker;
+        readonly List<GameObject> _bags = new();
+        readonly List<int> _bagKinds = new();
         Vector2 _pickupFacing, _dropWalk;
         float _offTaxi, _cooldown = 1.5f, _routeLength;
         MaterialPropertyBlock _mpb;
@@ -158,6 +163,15 @@ namespace GTA.Missions
                 Quaternion.LookRotation(new Vector3(-_clientFacing.x, 0f, -_clientFacing.y)));   // facing the street
             _client.name = "TaxiClient";
             MakeProp(_client);
+            if (luggage == null || luggage.Length == 0) return;
+            var t = _client.transform; var turn = t.rotation * Quaternion.Euler(0f, 12f, 0f);
+            for (int i = 0, n = _rng.Next(1, 3); i < n; i++)
+            {
+                int kind = _rng.Next(luggage.Length);
+                var at = t.position + t.right * 0.58f + t.forward * 0.12f - turn * new Vector3(0.05f, 0f, 0.25f) * i;     // back to back, a hand apart
+                var bag = Instantiate(luggage[kind], new Vector3(at.x, Ground(new Vector2(at.x, at.z)), at.z), turn);
+                bag.name = "TaxiLuggage"; _bags.Add(bag); _bagKinds.Add(kind);
+            }
         }
 
         static void MakeProp(GameObject go)
@@ -172,6 +186,7 @@ namespace GTA.Missions
         void PickUp(VehicleController car)
         {
             if (_client != null) Destroy(_client);
+            ClearBags();       // into the boot
             if (!PickStop(Pickup, 350f, 1000f, out var kerb, out var sw, out var district))
                 PickStop(Pickup, 200f, 1400f, out kerb, out sw, out district);
             Dropoff = kerb; DropDistrict = district; _dropWalk = sw;
@@ -196,6 +211,7 @@ namespace GTA.Missions
                 var go = Instantiate(peds.prefabs[_rng.Next(peds.prefabs.Length)], new Vector3(Dropoff.x, Ground(new Vector2(Dropoff.x, Dropoff.z)), Dropoff.z), Quaternion.identity);
                 MakeProp(go);
                 go.AddComponent<WalkOff>().to = new Vector3(_dropWalk.x, 0f, _dropWalk.y);
+                for (int i = 0; i < _bagKinds.Count; i++) go.AddComponent<Carried>().Take(Instantiate(luggage[_bagKinds[i]], go.transform), i == 0);
             }
             Message?.Invoke(tip ? $"Course payée : +{LastFare} DH (pourboire compris)" : $"Course payée : +{LastFare} DH");
             EndRide(4f);
@@ -208,9 +224,12 @@ namespace GTA.Missions
             EndRide(8f);
         }
 
+        void ClearBags() { foreach (var b in _bags) if (b != null) Destroy(b); _bags.Clear(); }
+
         void EndRide(float cooldown)
         {
             if (_client != null) Destroy(_client);
+            ClearBags(); _bagKinds.Clear();
             if (_marker != null) _marker.SetActive(false);
             Route = null;
             Current = Phase.OffDuty; _cooldown = cooldown; _offTaxi = 0f; TimeLeft = 0f;
@@ -233,6 +252,25 @@ namespace GTA.Missions
             _marker.transform.position = new Vector3(at.x, 24f, at.z);
             _mpb.SetColor("_BaseColor", color);
             _marker.GetComponent<MeshRenderer>().SetPropertyBlock(_mpb);
+        }
+
+        /// <summary>A suitcase hanging from a hand, upright whatever the arm does.</summary>
+        sealed class Carried : MonoBehaviour
+        {
+            const float Handle = 0.475f;       // height of the handle above the suitcase's feet
+            Transform _hand, _bag; float _side;
+            public void Take(GameObject bag, bool right)
+            {
+                _side = right ? 0.06f : -0.06f;
+                _bag = bag.transform; bag.name = "TaxiLuggage";
+                var a = GetComponentInChildren<Animator>();
+                _hand = a != null && a.isHuman ? a.GetBoneTransform(right ? HumanBodyBones.RightHand : HumanBodyBones.LeftHand) : null;
+                if (_hand == null) { Destroy(bag); enabled = false; }
+            }
+            void LateUpdate()
+            {
+                _bag.SetPositionAndRotation(_hand.position + transform.right * _side - Vector3.up * (Handle + 0.08f), transform.rotation * Quaternion.Euler(0f, 90f, 0f));
+            }
         }
 
         /// <summary>Tiny helper: a dropped-off client walks to the sidewalk, then disappears.</summary>

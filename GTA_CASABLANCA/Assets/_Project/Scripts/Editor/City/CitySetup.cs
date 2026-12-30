@@ -42,7 +42,7 @@ namespace GTA.Editor.City
                 ImportTextures(),
                 ImportProps(),
             };
-            var cfg = BuildConfig(); log.Add("Config: " + ConfigPath);
+            var cfg = BuildConfig(); log.Add("Config: " + ConfigPath); log.Add(CityOcclusionBaker.Bake());
             log.Add(BuildSectors(cfg));
             cfg = AssetDatabase.LoadAssetAtPath<CityConfig>(ConfigPath);
             log.Add(BuildMainScene(cfg));
@@ -53,7 +53,7 @@ namespace GTA.Editor.City
         }
 
         // ---------------------------------------------------------------- textures
-        static string ImportTextures()
+        public static string ImportTextures()
         {
             AssetDatabase.Refresh();
             int n = 0;
@@ -62,8 +62,9 @@ namespace GTA.Editor.City
                 if (!(path.EndsWith(".png") || path.EndsWith(".jpg"))) continue;
                 var p = path.Replace('\\', '/');
                 if (AssetImporter.GetAtPath(p) is not TextureImporter ti) continue;
+                if (p == CityOcclusionBaker.Path) continue;      // has its own settings
                 bool normal = p.Contains("_Normal");
-                bool linear = p.Contains("_AmbientOcclusion") || p.Contains("_Roughness");
+                bool linear = p.Contains("_AmbientOcclusion") || p.Contains("_Roughness") || p.Contains("_Mask");
                 ti.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
                 ti.sRGBTexture = !normal && !linear;
                 ti.mipmapEnabled = true;
@@ -109,14 +110,14 @@ namespace GTA.Editor.City
         {
             var cfg = AssetDatabase.LoadAssetAtPath<CityConfig>(ConfigPath);
             if (cfg == null) { cfg = ScriptableObject.CreateInstance<CityConfig>(); Directory.CreateDirectory(Path.GetDirectoryName(ConfigPath)!); AssetDatabase.CreateAsset(cfg, ConfigPath); }
-            cfg.asphalt = Mat("City_Asphalt", new Color(0.82f, 0.82f, 0.84f), CC("Asphalt031", "Color"), CC("Asphalt031", "NormalGL"), CC("Asphalt031", "AmbientOcclusion"), 0.18f);
-            cfg.sidewalk = Mat("City_Sidewalk", new Color(0.93f, 0.91f, 0.88f), CC("Concrete034", "Color"), CC("Concrete034", "NormalGL"), null, 0.15f);
+            cfg.asphalt = Mat("City_Asphalt", new Color(0.82f, 0.82f, 0.84f), CC("Asphalt031", "Color"), CC("Asphalt031", "NormalGL"), CC("Asphalt031", "AmbientOcclusion"), 0.34f);
+            cfg.sidewalk = Mat("City_Sidewalk", new Color(0.93f, 0.91f, 0.88f), CC("Concrete034", "Color"), CC("Concrete034", "NormalGL"), null, 0.28f);
             cfg.concrete = Mat("City_Concrete", new Color(0.74f, 0.72f, 0.69f), CC("Concrete034", "Color"), CC("Concrete034", "NormalGL"), null, 0.1f);
             cfg.kerb = Mat("City_Kerb", new Color(0.85f, 0.84f, 0.82f), CC("Concrete034", "Color"), CC("Concrete034", "NormalGL"), null, 0.15f);
             cfg.grass = Mat("City_Grass", new Color(0.82f, 0.86f, 0.72f), CC("Grass004", "Color"), CC("Grass004", "NormalGL"), CC("Grass004", "AmbientOcclusion"), 0.05f);
             cfg.cobbles = Mat("City_Cobbles", new Color(1.0f, 0.95f, 0.88f), CC("PavingStones138", "Color"), CC("PavingStones138", "NormalGL"), CC("PavingStones138", "AmbientOcclusion"), 0.2f);
             cfg.sand = Mat("City_Sand", new Color(1.05f, 1.0f, 0.92f), CC("Ground054", "Color"), CC("Ground054", "NormalGL"), CC("Ground054", "AmbientOcclusion"), 0.05f);
-            cfg.plaza = Mat("City_Plaza", new Color(0.98f, 0.94f, 0.86f), CC("PavingStones138", "Color"), CC("PavingStones138", "NormalGL"), CC("PavingStones138", "AmbientOcclusion"), 0.25f, 0.6f);
+            cfg.plaza = Mat("City_Plaza", new Color(0.98f, 0.94f, 0.86f), CC("PavingStones138", "Color"), CC("PavingStones138", "NormalGL"), CC("PavingStones138", "AmbientOcclusion"), 0.42f, 0.6f);
             cfg.docks = Mat("City_Docks", new Color(0.62f, 0.62f, 0.62f), CC("Concrete034", "Color"), CC("Concrete034", "NormalGL"), null, 0.1f);
             cfg.marking = Mat("City_Marking", new Color(0.93f, 0.93f, 0.9f), null, null, null, 0.3f);
             cfg.roof = Mat("City_Roof", new Color(0.78f, 0.76f, 0.72f), CC("Concrete034", "Color"), CC("Concrete034", "NormalGL"), null, 0.1f);
@@ -135,7 +136,10 @@ namespace GTA.Editor.City
                 var tints = Tints[s];
                 var mats = new Material[tints.Length];
                 for (int i = 0; i < tints.Length; i++)
-                    mats[i] = Mat($"City_Facade_{s}_{i}", tints[i], albedo, normal, null, s == FacadeStyle.Modern ? 0.55f : 0.12f, 1f);
+                {
+                    mats[i] = Mat($"City_Facade_{s}_{i}", tints[i], albedo, normal, null, 1f, 1f);
+                    LookSetup.FacadeGloss(mats[i], s);
+                }
                 cfg.facades[(int)s] = new CityConfig.StyleMaterials { style = s, tints = mats };
             }
 
@@ -147,6 +151,7 @@ namespace GTA.Editor.City
             foreach (PropKind k in System.Enum.GetValues(typeof(PropKind))) cfg.props[(int)k] = LoadProp(k);
             EditorUtility.SetDirty(cfg);
             AssetDatabase.SaveAssets();
+            LookSetup.GlossyCity(); WeatheredSetup.Apply();
             return cfg;
         }
 
@@ -286,15 +291,12 @@ namespace GTA.Editor.City
             var layout = CityRuntime.GetLayout(cfg.seed);
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
-            var sun = new GameObject("Sun"); sun.transform.rotation = Quaternion.Euler(42f, -35f, 0f);
-            var light = sun.AddComponent<Light>(); light.type = LightType.Directional; light.intensity = 2.3f; light.color = new Color(1f, 0.95f, 0.85f); light.shadows = LightShadows.Soft;
+            var sun = new GameObject("Sun");
+            var light = sun.AddComponent<Light>(); light.type = LightType.Directional;
             RenderSettings.sun = light;
             var vol = new GameObject("Global Volume").AddComponent<Volume>(); vol.isGlobal = true;
             vol.sharedProfile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(ProjectSetup.CityVolumeProfile);
-            RenderSettings.skybox = AssetDatabase.GetBuiltinExtraResource<Material>("Default-Skybox.mat");
-            RenderSettings.ambientMode = AmbientMode.Skybox;
-            RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear;
-            RenderSettings.fogColor = new Color(0.80f, 0.84f, 0.88f); RenderSettings.fogStartDistance = 600f; RenderSettings.fogEndDistance = 3200f;
+            LookSetup.LightScene();
 
             var world = new GameObject("World");
             var streamer = world.AddComponent<WorldStreamer>();
@@ -309,7 +311,7 @@ namespace GTA.Editor.City
             NpcSetup.BuildPrefabs();
             var peds = new GameObject("Pedestrians").AddComponent<GTA.NPC.PedestrianManager>();
             peds.config = cfg; peds.prefabs = NpcSetup.LoadPrefabs();
-            var job = new GameObject("TaxiJob").AddComponent<GTA.Missions.TaxiJob>();
+            var job = new GameObject("TaxiJob").AddComponent<GTA.Missions.TaxiJob>(); LuggageSetup.Assign(job);
             job.config = cfg; job.peds = peds; job.markerMaterial = MissionSetup.MarkerMaterial();
             var hud = new GameObject("HUD").AddComponent<GTA.UI.GameHud>();
             hud.config = cfg; hud.job = job;

@@ -18,7 +18,10 @@ namespace GTA.Core
         static void Apply()
         {
             AudioListener.volume = Volume;
-            if (PlayerPrefs.HasKey("opt.quality")) QualitySettings.SetQualityLevel(Mathf.Clamp(Quality, 0, QualitySettings.names.Length - 1), true);
+            var args = System.Environment.GetCommandLineArgs();             // -quality 0|1|2 : one run at that level, nothing saved
+            int at = System.Array.IndexOf(args, "-quality");
+            if (at >= 0 && at + 1 < args.Length && int.TryParse(args[at + 1], out int level)) QualitySettings.SetQualityLevel(Mathf.Clamp(level, 0, QualitySettings.names.Length - 1), true);
+            else if (PlayerPrefs.HasKey("opt.quality")) QualitySettings.SetQualityLevel(Mathf.Clamp(Quality, 0, QualitySettings.names.Length - 1), true);
         }
     }
 

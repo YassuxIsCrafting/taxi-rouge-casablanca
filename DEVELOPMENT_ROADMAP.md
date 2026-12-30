@@ -23,6 +23,11 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 - 6 nouveaux modèles de voitures conduisibles, héros v5 et 3 passants Meshy (12 tenues), 8 passants Blender de plus. Dans la version 0.2.0.
 - Suite : remplacer les passants Blender par des modèles du niveau des Meshy, simulation de tissu ou os de robe, enfants et métiers.
 
+## Graphismes, lot 1 ✅ (2026-12-29)
+- Lumière, ciel, brume, reflets, trois qualités, nouvelle interface ; usure de toutes les surfaces à plusieurs échelles.
+- Fenêtres renfoncées, joints creusés, rugosité par matière, occlusion ambiante (rues, balcons, pieds de murs), valises des clients.
+- Suite possible : arbres, détails de rue, modèles de voitures, jour/nuit, pluie.
+
 ## GPS ✅ (2026-12-19)
 - Itinéraire par les rues sur la mini-carte, distance restante, tarif et chrono sur le trajet réel. Dans la version 0.2.0.
 

@@ -14,8 +14,19 @@ namespace GTA.City
         [SerializeField] float horizon = 6000f;
         GameObject _built;
 
-        void OnEnable() => Build();
-        void OnDisable() => Clear();
+        static readonly int SkyMap = Shader.PropertyToID("_CitySky"), SkyRect = Shader.PropertyToID("_CitySkyRect");
+
+        void OnEnable() { ShowOcclusion(); Build(); }
+        void OnDisable() { Shader.SetGlobalVector(SkyRect, Vector4.zero); Clear(); }
+
+        /// <summary>Gives every GTA/Weathered surface the map of the open sky between the buildings.</summary>
+        public void ShowOcclusion()
+        {
+            if (config == null || config.skyMap == null) { Shader.SetGlobalVector(SkyRect, Vector4.zero); return; }
+            var b = CityRuntime.GetLayout(config.seed).bounds;
+            Shader.SetGlobalTexture(SkyMap, config.skyMap);
+            Shader.SetGlobalVector(SkyRect, new Vector4(b.x0, b.z0, 1f / b.W, 1f / b.D));
+        }
 
         public void Build()
         {

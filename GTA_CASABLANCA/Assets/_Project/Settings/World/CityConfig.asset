@@ -123,37 +123,38 @@ MonoBehaviour:
     paints:
     - {fileID: 2100000, guid: 83c7a75012f956741a2b59730192bf01, type: 2}
     - {fileID: 2100000, guid: abf581e487e26c745b2a9b64ddd65aef, type: 2}
+  skyMap: {fileID: 2800000, guid: 1c4e8dde411070446b59dbd054d8d212, type: 3}
   props:
   - kind: 0
     mesh: {fileID: -7393208624950175828, guid: cbc2b20afdab893419e92d7ab1f127a8, type: 3}
     materials:
-    - {fileID: 7082199631481524707, guid: cbc2b20afdab893419e92d7ab1f127a8, type: 3}
-    - {fileID: -7358002224587410250, guid: cbc2b20afdab893419e92d7ab1f127a8, type: 3}
+    - {fileID: 2100000, guid: fcf172dad85f2b741914dda1a521e17b, type: 2}
+    - {fileID: 2100000, guid: 4b3884ca3e8f8d545898fcbf6fa03712, type: 2}
     colliders:
     - m_Center: {x: 0, y: 4, z: 0}
       m_Extent: {x: 0.3, y: 4, z: 0.3}
   - kind: 1
     mesh: {fileID: 3468755486377148355, guid: c0be1e3d8d9c26945b84eb5e8db558bc, type: 3}
     materials:
-    - {fileID: 7466200513824444430, guid: c0be1e3d8d9c26945b84eb5e8db558bc, type: 3}
-    - {fileID: 4578542433915212542, guid: c0be1e3d8d9c26945b84eb5e8db558bc, type: 3}
+    - {fileID: 2100000, guid: 82adcb465776dcb4e9198f4341e9e834, type: 2}
+    - {fileID: 2100000, guid: 9938f193f61c02f4894bd0e999d1acc0, type: 2}
     colliders:
     - m_Center: {x: 0, y: 3.5, z: 0}
       m_Extent: {x: 0.15, y: 3.5, z: 0.15}
   - kind: 2
     mesh: {fileID: 7792950746103645144, guid: cf0c2077e4eb2d646b0600258eaeb425, type: 3}
     materials:
-    - {fileID: 7941705591333875151, guid: cf0c2077e4eb2d646b0600258eaeb425, type: 3}
-    - {fileID: -5622206155633001841, guid: cf0c2077e4eb2d646b0600258eaeb425, type: 3}
+    - {fileID: 2100000, guid: 78ae5cfdadb3787449917098e2e704fc, type: 2}
+    - {fileID: 2100000, guid: 3059d802f47f70e4eb01cde48d4061e4, type: 2}
     colliders:
     - m_Center: {x: 0, y: 1.5, z: 0}
       m_Extent: {x: 0.25, y: 1.5, z: 0.25}
   - kind: 3
     mesh: {fileID: -7545831556655825222, guid: 53593e4a9153b324197e383a1a160da8, type: 3}
     materials:
-    - {fileID: 5769191371402988765, guid: 53593e4a9153b324197e383a1a160da8, type: 3}
-    - {fileID: -5892356000116899586, guid: 53593e4a9153b324197e383a1a160da8, type: 3}
-    - {fileID: 7279147219002693579, guid: 53593e4a9153b324197e383a1a160da8, type: 3}
+    - {fileID: 2100000, guid: 437ad2e27b30a1a4dbce9efafb5b456e, type: 2}
+    - {fileID: 2100000, guid: 45d641a605b1a454a919cea9e5a636cf, type: 2}
+    - {fileID: 2100000, guid: debfc117ac020ff44902c6add3b53981, type: 2}
     colliders:
     - m_Center: {x: 0, y: 0.35, z: 0}
       m_Extent: {x: 3.8, y: 0.35, z: 3.8}
@@ -162,28 +163,28 @@ MonoBehaviour:
   - kind: 4
     mesh: {fileID: -5685363115531012651, guid: 9a2f3f72ce1ed654e9dfce2c65e312ef, type: 3}
     materials:
-    - {fileID: -782444006024778946, guid: 9a2f3f72ce1ed654e9dfce2c65e312ef, type: 3}
-    - {fileID: 1826593506533124831, guid: 9a2f3f72ce1ed654e9dfce2c65e312ef, type: 3}
+    - {fileID: 2100000, guid: cf6ca6ca61272ec438b5bed6ab051c51, type: 2}
+    - {fileID: 2100000, guid: f7ee69287ae430f40bcc88ed6da3cbd1, type: 2}
     colliders:
     - m_Center: {x: -0, y: 1.3, z: -0}
       m_Extent: {x: 1.22, y: 1.3, z: 6}
   - kind: 5
     mesh: {fileID: -1926403951900781465, guid: 40d94c23c60c1eb4a833924e658e5acb, type: 3}
     materials:
-    - {fileID: -6173119892127118821, guid: 40d94c23c60c1eb4a833924e658e5acb, type: 3}
-    - {fileID: -4928992818687235776, guid: 40d94c23c60c1eb4a833924e658e5acb, type: 3}
+    - {fileID: 2100000, guid: 57bac23c29619cd41bfab4c438119529, type: 2}
+    - {fileID: 2100000, guid: e936a89bdffb355438dde43c6d63fc46, type: 2}
     colliders:
     - m_Center: {x: 0, y: 0.4, z: 0}
       m_Extent: {x: 0.95, y: 0.4, z: 0.3}
   - kind: 6
     mesh: {fileID: 100964029688215800, guid: 4d9147c2857bca84b80b2d2e6e60d332, type: 3}
     materials:
-    - {fileID: 83596068838018576, guid: 4d9147c2857bca84b80b2d2e6e60d332, type: 3}
-    - {fileID: 2397292859539939164, guid: 4d9147c2857bca84b80b2d2e6e60d332, type: 3}
-    - {fileID: 6841804353489295386, guid: 4d9147c2857bca84b80b2d2e6e60d332, type: 3}
-    - {fileID: -6887978734338287663, guid: 4d9147c2857bca84b80b2d2e6e60d332, type: 3}
-    - {fileID: -2000812365368530429, guid: 4d9147c2857bca84b80b2d2e6e60d332, type: 3}
-    - {fileID: -83578973595619227, guid: 4d9147c2857bca84b80b2d2e6e60d332, type: 3}
+    - {fileID: 2100000, guid: 93160544060a579428f30d1811528246, type: 2}
+    - {fileID: 2100000, guid: eb72d359309dbc9499b45af8ebb6527a, type: 2}
+    - {fileID: 2100000, guid: b09d7f54fe48e0049808856594598bda, type: 2}
+    - {fileID: 2100000, guid: b1ab16b7e9bdd3844aa37b95af6eb95c, type: 2}
+    - {fileID: 2100000, guid: e8a3b8447d7fdf5459b3224ebebcfa61, type: 2}
+    - {fileID: 2100000, guid: b661e3d4b7c0d20498c62631e5bb7652, type: 2}
     colliders:
     - m_Center: {x: -0, y: 0.6, z: -0}
       m_Extent: {x: 60, y: 0.6, z: 45}

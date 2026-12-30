@@ -21,6 +21,7 @@ namespace GTA.Editor
         public const string MaterialDir = ModelDir + "/Materials";
         public const string PrefabDir = ProjectSetup.Root + "/Prefabs/Vehicles";
         const float TaxiWeight = 0.34f;
+        public const float PaintSmoothness = .88f, PaintMetallic = .22f;
 
         sealed class Spec
         {
@@ -67,10 +68,10 @@ namespace GTA.Editor
             return list.ToArray();
         }
 
-        static Material Paint(string n) => Mat("Paint_" + n, Paints[n], .72f, .15f);
+        static Material Paint(string n) => Mat("Paint_" + n, Paints[n], PaintSmoothness, PaintMetallic);
         static Material Part(string slot) => slot switch
         {
-            "VEH_Glass" => Mat("Car_Glass", new Color(.03f, .04f, .05f), .93f, 0f),
+            "VEH_Glass" => Mat("Car_Glass", new Color(.03f, .04f, .05f), .96f, 0f),
             "VEH_Black" => Mat("Car_Black", new Color(.03f, .03f, .032f), .35f, 0f),
             "VEH_Tyre" => Mat("Car_Tyre", new Color(.025f, .025f, .025f), .1f, 0f),
             "VEH_Chrome" => Mat("Car_Chrome", new Color(.62f, .63f, .65f), .75f, .85f),

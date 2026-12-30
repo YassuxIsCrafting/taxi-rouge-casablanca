@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -7,12 +8,37 @@ namespace GTA.City
     /// <summary>Accumulates quads/boxes per material, then emits one GameObject per material (32-bit indices).</summary>
     public sealed class MeshSink
     {
+        /// <summary>32 bytes instead of 48: the city holds some ten million vertices.</summary>
+        [StructLayout(LayoutKind.Sequential)]
+        struct Vert
+        {
+            public Vector3 p;
+            public uint n, tg;          // four signed bytes each
+            public uint shade;          // baked occlusion, grey
+            public Vector2 uv;
+            public Vert(Vector3 p, uint n, uint tg, Vector2 uv, float shade)
+            {
+                this.p = p; this.n = n; this.tg = tg; this.uv = uv;
+                uint g = (uint)Mathf.RoundToInt(Mathf.Clamp01(shade) * 255f); this.shade = g | g << 8 | g << 16 | 0xFF000000u;
+            }
+        }
+
+        static readonly VertexAttributeDescriptor[] Format =
+        {
+            new(VertexAttribute.Position, VertexAttributeFormat.Float32, 3), new(VertexAttribute.Normal, VertexAttributeFormat.SNorm8, 4),
+            new(VertexAttribute.Tangent, VertexAttributeFormat.SNorm8, 4), new(VertexAttribute.Color, VertexAttributeFormat.UNorm8, 4),
+            new(VertexAttribute.TexCoord0, VertexAttributeFormat.Float32, 2),
+        };
+
+        static uint Pack(Vector3 d, float w)
+        {
+            static uint B(float f) => (byte)(sbyte)Mathf.RoundToInt(Mathf.Clamp(f, -1f, 1f) * 127f);
+            return B(d.x) | B(d.y) << 8 | B(d.z) << 16 | B(w) << 24;
+        }
+
         sealed class Data
         {
-            public readonly List<Vector3> v = new();
-            public readonly List<Vector3> n = new();
-            public readonly List<Vector2> uv = new();
-            public readonly List<Vector4> tg = new();
+            public readonly List<Vert> v = new();
             public readonly List<int> t = new();
         }
 
@@ -32,7 +58,11 @@ namespace GTA.City
         }
 
         /// <summary>Quad seen from its front: a = bottom-left, b = bottom-right, c = top-right, d = top-left.</summary>
-        public void Quad(Material m, Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector2 ua, Vector2 ub, Vector2 uc, Vector2 ud)
+        public void Quad(Material m, Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector2 ua, Vector2 ub, Vector2 uc, Vector2 ud) =>
+            Quad(m, a, b, c, d, ua, ub, uc, ud, Vector4.one);
+
+        /// <summary>shade = baked occlusion of a, b, c and d (1 = open).</summary>
+        public void Quad(Material m, Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector2 ua, Vector2 ub, Vector2 uc, Vector2 ud, Vector4 shade)
         {
             if (ReferenceEquals(m, null)) return;
             var D = Get(m);
@@ -45,13 +75,46 @@ namespace GTA.City
             Vector3 Bt = Mathf.Abs(det) > 1e-8f ? (e2 * du1 - e1 * du2) / det : e2;
             T = (T - nrm * Vector3.Dot(nrm, T)).normalized;
             float w = Vector3.Dot(Vector3.Cross(nrm, T), Bt) < 0f ? -1f : 1f;
-            var tan = new Vector4(T.x, T.y, T.z, w);
-            D.tg.Add(tan); D.tg.Add(tan); D.tg.Add(tan); D.tg.Add(tan);
-            D.v.Add(a); D.v.Add(b); D.v.Add(c); D.v.Add(d);
-            D.n.Add(nrm); D.n.Add(nrm); D.n.Add(nrm); D.n.Add(nrm);
-            D.uv.Add(ua); D.uv.Add(ub); D.uv.Add(uc); D.uv.Add(ud);
+            uint pn = Pack(nrm, 0f), pt = Pack(T, w);
+            D.v.Add(new Vert(a, pn, pt, ua, shade.x)); D.v.Add(new Vert(b, pn, pt, ub, shade.y)); D.v.Add(new Vert(c, pn, pt, uc, shade.z)); D.v.Add(new Vert(d, pn, pt, ud, shade.w));
             D.t.Add(i); D.t.Add(i + 3); D.t.Add(i + 2);
             D.t.Add(i); D.t.Add(i + 2); D.t.Add(i + 1);
+        }
+
+        /// <summary>
+        /// Wall panel (a, b, c, d and uv as in Quad) with a rectangular opening cut in it: the wall round it, four reveals and the
+        /// window set back by depth metres, darker towards the bottom of the recess. top = shade under a balcony or a cornice. open is in fractions of the panel; the reveals show the reveal rectangle of the atlas.
+        /// </summary>
+        public void Opening(Material m, Vector3 a, Vector3 b, Vector3 c, Vector3 d, Rect uv, Rect open, float depth, Rect reveal, float top = 1f)
+        {
+            if (ReferenceEquals(m, null)) return;
+            Vector3 At(float x, float y) => Vector3.LerpUnclamped(Vector3.LerpUnclamped(a, b, x), Vector3.LerpUnclamped(d, c, x), y);
+            Vector2 Uv(float x, float y) => new(uv.xMin + uv.width * x, uv.yMin + uv.height * y);
+            float S(float y) => Mathf.Lerp(1f, top, Mathf.InverseLerp(0.35f, 1f, y));
+            float x0 = open.xMin, x1 = open.xMax, y0 = open.yMin, y1 = open.yMax;
+            Vector3 n = Vector3.Cross(d - a, b - a).normalized, back = n * -depth;
+            Vector3 p0 = At(x0, y0), p1 = At(x1, y0), p2 = At(x1, y1), p3 = At(x0, y1);
+
+            // the wall: outer and inner rectangle share one flat normal, eight vertices
+            var D = Get(m); int i = D.v.Count;
+            Vector3 T = (b - a).normalized; float w = Vector3.Dot(Vector3.Cross(n, T), d - a) < 0f ? -1f : 1f;
+            uint pn = Pack(n, 0f), pt = Pack(T, w);
+            void Add(Vector3 p, Vector2 q, float y) => D.v.Add(new Vert(p, pn, pt, q, S(y)));
+            Add(a, Uv(0, 0), 0f); Add(b, Uv(1, 0), 0f); Add(c, Uv(1, 1), 1f); Add(d, Uv(0, 1), 1f);
+            Add(p0, Uv(x0, y0), y0); Add(p1, Uv(x1, y0), y0); Add(p2, Uv(x1, y1), y1); Add(p3, Uv(x0, y1), y1);
+            for (int k = 0; k < 4; k++)
+            {
+                int o0 = i + k, o1 = i + (k + 1) % 4, i0 = i + 4 + k, i1 = i + 4 + (k + 1) % 4;
+                D.t.Add(o0); D.t.Add(i0); D.t.Add(i1); D.t.Add(o0); D.t.Add(i1); D.t.Add(o1);
+            }
+
+            Vector2 ra = new(reveal.xMin, reveal.yMin), rb = new(reveal.xMax, reveal.yMin), rc = new(reveal.xMax, reveal.yMax), rd = new(reveal.xMin, reveal.yMax);
+            float f0 = S(y0) * 0.9f, f1 = S(y1) * 0.85f, b0 = f0 * 0.65f, b1 = f1 * 0.55f;      // front and back edges, bottom and top
+            Quad(m, p0, p0 + back, p3 + back, p3, ra, rb, rc, rd, new Vector4(f0, b0, b1, f1));      // left
+            Quad(m, p1 + back, p1, p2, p2 + back, ra, rb, rc, rd, new Vector4(b0, f0, f1, b1));      // right
+            Quad(m, p0, p1, p1 + back, p0 + back, ra, rb, rc, rd, new Vector4(f0, f0, b0, b0));      // sill
+            Quad(m, p3 + back, p2 + back, p2, p3, ra, rb, rc, rd, new Vector4(b1, b1, f1, f1));      // head
+            Quad(m, p0 + back, p1 + back, p2 + back, p3 + back, Uv(x0, y0), Uv(x1, y0), Uv(x1, y1), Uv(x0, y1), new Vector4(f0, f0, b1 * 1.2f, b1 * 1.2f));
         }
 
         /// <summary>Quad with world-space planar UVs (tile = metres per texture repeat).</summary>
@@ -113,9 +176,11 @@ namespace GTA.City
                 var d = kv.Value;
                 if (d.v.Count == 0) continue;
                 var mesh = new Mesh { name = $"{prefix}_{kv.Key.name}", indexFormat = IndexFormat.UInt32 };
-                mesh.SetVertices(d.v); mesh.SetNormals(d.n); mesh.SetUVs(0, d.uv); mesh.SetTriangles(d.t, 0);
-                mesh.SetTangents(d.tg);
-                mesh.RecalculateBounds();
+                mesh.SetVertexBufferParams(d.v.Count, Format);
+                mesh.SetVertexBufferData(d.v, 0, 0, d.v.Count);
+                mesh.SetTriangles(d.t, 0);
+                mesh.RecalculateBounds();            // SetVertexBufferData does not: without it every mesh is culled
+                if (Application.isPlaying) mesh.UploadMeshData(true);     // nothing reads it back: no second copy in memory
                 var go = new GameObject(mesh.name) { layer = layer };
                 go.transform.SetParent(parent, false);
                 go.AddComponent<MeshFilter>().sharedMesh = mesh;

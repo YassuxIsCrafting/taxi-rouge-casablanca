@@ -17,6 +17,44 @@ namespace GTA.City
             float tv0 = (row * TilePx + InsetPx) / Height, tv1 = ((row + 1) * TilePx - InsetPx) / Height;
             return new Rect(u0, Mathf.Lerp(tv0, tv1, v0), u1 - u0, (tv1 - tv0) * (v1 - v0));
         }
+
+        /// <summary>Largest set-back: the distant city's plain boxes stand 0.45 m inside the walls.</summary>
+        public const float MaxDepth = 0.32f;
+
+        /// <summary>The window, door or shop front of a tile, as painted by FacadeTextureGenerator, in fractions of the wall panel; depth 0 = none.</summary>
+        public static Rect Opening(FacadeStyle style, int col, int row, out float depth)
+        {
+            (float u0, float v0, float u1, float v1, float d) o = (style, row, col) switch
+            {
+                (FacadeStyle.ArtDeco, 1, 0) => (.30f, .16f, .70f, .84f, .24f),
+                (FacadeStyle.ArtDeco, 1, 1) => (.30f, .03f, .70f, .86f, .24f),
+                (FacadeStyle.ArtDeco, 1, 2) => (.30f, .16f, .70f, .80f, .24f),
+                (FacadeStyle.ArtDeco, 0, 0) => (.08f, .10f, .92f, .62f, .32f),
+                (FacadeStyle.ArtDeco, 0, 1) => (.08f, .10f, .92f, .78f, .16f),
+                (FacadeStyle.ArtDeco, 0, 2) => (.28f, .08f, .72f, .88f, .30f),
+                (FacadeStyle.Medina, 1, 0) => (.40f, .40f, .60f, .62f, .20f),
+                (FacadeStyle.Medina, 0, 0) => (.31f, .04f, .69f, .82f, .22f),
+                (FacadeStyle.Medina, 0, 1) => (.10f, .06f, .90f, .70f, .32f),
+                (FacadeStyle.Medina, 0, 2) => (.39f, .06f, .61f, .69f, .20f),
+                (FacadeStyle.Modern, 1, 0) => (.02f, .03f, .98f, .97f, .12f),
+                (FacadeStyle.Modern, 1, 1) => (.02f, .27f, .98f, .97f, .12f),
+                (FacadeStyle.Modern, 1, 2) => (.02f, .36f, .98f, .74f, .20f),
+                (FacadeStyle.Modern, 0, 0) => (.04f, .02f, .96f, .84f, .20f),
+                (FacadeStyle.Modern, 0, 1) => (.05f, .02f, .95f, .80f, .28f),
+                (FacadeStyle.Modern, 0, 2) => (.08f, .02f, .92f, .80f, .16f),
+                (FacadeStyle.Residential, 1, 0) => (.30f, .22f, .70f, .80f, .22f),
+                (FacadeStyle.Residential, 1, 1) => (.30f, .05f, .70f, .82f, .22f),
+                (FacadeStyle.Residential, 1, 2) => (.30f, .22f, .70f, .80f, .14f),
+                (FacadeStyle.Residential, 1, 3) => (.44f, .60f, .56f, .72f, .18f),
+                (FacadeStyle.Residential, 0, 0) => (.08f, .10f, .92f, .78f, .28f),
+                (FacadeStyle.Residential, 0, 1) => (.08f, .10f, .92f, .64f, .32f),
+                (FacadeStyle.Residential, 0, 2) => (.34f, .08f, .66f, .72f, .24f),
+                _ => default,
+            };
+            depth = o.d;
+            static float P(float t) => (t * TilePx - InsetPx) / (TilePx - 2f * InsetPx);
+            return Rect.MinMaxRect(P(o.u0), P(o.v0), P(o.u1), P(o.v1));
+        }
     }
 
     /// <summary>Builds the geometry and colliders of one city sector from the shared layout.</summary>
@@ -299,17 +337,25 @@ namespace GTA.City
                 float bw = len / bays;
                 var columns = new int[bays];
                 for (int i = 0; i < bays; i++) columns[i] = PickUpper(b, rnd, i, bays);
+                var picks = new int[b.floors, bays];
+                for (int f = 0; f < b.floors; f++) for (int i = 0; i < bays; i++)
+                    picks[f, i] = f == 0 ? PickGround(b, rnd, street, k) : (rnd.NextDouble() < 0.08 ? PickUpper(b, rnd, i, bays) : columns[i]);
+                bool cornice = (b.style == FacadeStyle.ArtDeco || b.style == FacadeStyle.Residential) && b.floors >= 2 && b.kind != BuildingKind.Villa;
                 for (int f = 0; f < b.floors; f++)
                 {
                     float yb = f == 0 ? y0 : y0 + Building.GroundFloor + (f - 1) * Building.Floor;
                     float yt = f == 0 ? y0 + (b.kind == BuildingKind.Warehouse ? H : Building.GroundFloor) : yb + Building.Floor;
                     for (int i = 0; i < bays; i++)
                     {
-                        int colIdx = f == 0 ? PickGround(b, rnd, street, k) : (rnd.NextDouble() < 0.08 ? PickUpper(b, rnd, i, bays) : columns[i]);
+                        int colIdx = picks[f, i];
+                        bool balconyAbove = b.style == FacadeStyle.ArtDeco && f + 1 < b.floors && picks[f + 1, i] == 1;
+                        float shade = balconyAbove ? 0.42f : cornice && f == 0 ? 0.68f : 1f;
                         var t = FacadeAtlas.Tile(colIdx, f == 0 ? 0 : 1);
                         Vector3 a = p0 + dir * (bw * i), c = p0 + dir * (bw * (i + 1));
-                        sink.Quad(mat, P(a, yb), P(c, yb), P(c, yt), P(a, yt),
-                            new Vector2(t.xMin, t.yMin), new Vector2(t.xMax, t.yMin), new Vector2(t.xMax, t.yMax), new Vector2(t.xMin, t.yMax));
+                        var open = FacadeAtlas.Opening(b.style, colIdx, f == 0 ? 0 : 1, out float depth);
+                        if (depth > 0f) sink.Opening(mat, P(a, yb), P(c, yb), P(c, yt), P(a, yt), t, open, depth, FacadeAtlas.Tile(3, 1, 0.4f, 0.5f), shade);
+                        else sink.Quad(mat, P(a, yb), P(c, yb), P(c, yt), P(a, yt),
+                            new Vector2(t.xMin, t.yMin), new Vector2(t.xMax, t.yMin), new Vector2(t.xMax, t.yMax), new Vector2(t.xMin, t.yMax), new Vector4(1f, 1f, shade, shade));
                         if (f > 0 && b.style == FacadeStyle.ArtDeco && colIdx == 1) Balcony(sink, mat, a, c, n, yb);
                     }
                 }
@@ -318,7 +364,7 @@ namespace GTA.City
                 sink.Quad(mat, P(p0, top), P(p1, top), P(p1, top + par), P(p0, top + par),
                     new Vector2(pt.xMin, pt.yMin), new Vector2(pt.xMax, pt.yMin), new Vector2(pt.xMax, pt.yMax), new Vector2(pt.xMin, pt.yMax));
                 // cornice above the ground floor (art deco / residential)
-                if ((b.style == FacadeStyle.ArtDeco || b.style == FacadeStyle.Residential) && b.floors >= 2 && b.kind != BuildingKind.Villa)
+                if (cornice)
                 {
                     float cy = y0 + Building.GroundFloor;
                     Trim(sink, mat, p0, p1, n, cy - 0.05f, cy + 0.3f, 0.25f);

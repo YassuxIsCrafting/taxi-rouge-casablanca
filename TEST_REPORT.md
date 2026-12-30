@@ -277,3 +277,16 @@ Deux suites précédentes ont échoué (3 tests, puis 1). Causes établies : la 
 joueur de la voiture (entrées réelles coupées pendant les tests, `NoRealInput.cs`) ; deux tests lançaient une voiture en ligne droite sans vérifier le
 passage (corrigés). L'échec isolé de `FootIK_OnRamp` n'est pas expliqué avec certitude ; il ne s'est pas reproduit.
 Limites : aucune mesure de fluidité avec la police ; la conduite des voitures de police reste simple (demi-tours lents, marche arrière quand elles sont bloquées).
+
+## Graphismes : usure, relief, rugosité, occlusion — 30 décembre 2026 (éditeur, pas encore d'exe)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 91 | Tests EditMode (dont bruit, relief, rugosité, occlusion, niveaux de qualité) | ✅ 38/38 | sortie de `test run` |
+| 92 | Tests PlayMode, suite complète (dont reflets et interface) | ✅ 28/28 | TestResults.xml |
+| 93 | Briques, fenêtres renfoncées, balcons, pieds de murs, valises, ruelle de la médina avec et sans occlusion | ✅ vus en jeu | captures |
+
+Bug trouvé et corrigé : le format compact des maillages (`SetVertexBufferData`) laissait leurs dimensions à zéro, donc le sol et les immeubles
+n'étaient plus dessinés. `RecalculateBounds` ajouté, et un test le surveille.
+Limites : **ni build ni mesure de fluidité avec ces graphismes** (PC sur batterie) ; environ 10 millions de sommets pour les immeubles de toute la
+ville, donc mémoire à surveiller ; la porte de la ruelle reste très sombre ; arbres et palmiers encore simplifiés.

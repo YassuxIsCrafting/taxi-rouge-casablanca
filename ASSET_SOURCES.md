@@ -89,6 +89,11 @@ gros plan des deux côtés de la chaussure : le motif latéral est une forme abs
 | `Art/Vehicles/Taxi/Taxi.fbx` + `Textures/` | **Meshy (CC BY 4.0)**, décimé par `import_meshy_taxi.py` | CC BY 4.0 — attribution Meshy |
 | `Art/City/Props/*.fbx` (palmier, lampadaire, ficus, fontaine, conteneur, banc, **mosquée**) | générés par `Tools/Blender/build_city_props.py` | propriété du projet (mosquée : création originale, non copie d'un édifice existant) |
 | `Art/City/Textures/Facades/*.png` (atlas de façades, silhouette) | générés par `FacadeTextureGenerator` sur les photos CC0 ci-dessus | propriété du projet |
+| `Art/Shaders/*`, `Art/Sky/*` (shaders, textures de bruit), `Resources/UI/*.png` | générés par `WeatheredSetup`, `LookSetup`, `UiSprites` | propriété du projet |
+| `Art/Props/Luggage/*` (valise, trois cuirs) | modélisée par `Tools/Blender/build_suitcase.py` | propriété du projet |
+| `Art/City/Textures/CityOcclusion.png` | calculée par `CityOcclusionBaker` à partir du plan de la ville | propriété du projet |
+| `Art/UI/MenuPhoto.jpg` | capture du jeu (taxi : Meshy, CC BY 4.0) | propriété du projet — attribution Meshy pour le taxi |
+| `Resources/UI/Inter-*.ttf` | police **Inter**, copiée de l'installation de l'éditeur Unity | SIL Open Font License 1.1 (`Inter-LICENSE.txt`) |
 | Ville (plan, bâtiments, routes) | générée par `CityLayoutGenerator` | propriété du projet — ville fictive, aucune enseigne ni marque réelle |
 | `Docs/Reference/protagonist_reference.webp` | planche fournie par le propriétaire du projet (référence visuelle uniquement, non incluse dans le jeu) | voir note ci-dessous |
 | `Tools/Blender/output/Protagonist.blend` | source Blender du personnage | propriété du projet |

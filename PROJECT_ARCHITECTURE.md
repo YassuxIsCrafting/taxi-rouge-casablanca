@@ -219,6 +219,22 @@ Animator : Protagonist.controller (clips Humanoid du protagoniste), culling comp
 Layers : `Terrain(6) Road(7) Building(8) Player(9) Vehicle(10) NPC(11) Interactable(12) Prop(13) Trigger(14)`.
 Tags : `Vehicle NPC Police Interactable SpawnPoint Sector` (+ `Player`, `MainCamera` intégrés).
 
+## Rendu et surfaces
+
+- `LookSetup` (GTA/Look/Apply To City) règle le soleil, le ciel (`CitySky.shader`), la brume, l'étalonnage et les trois qualités
+  Bas / Moyen / Ultra. `CityReflections` : cubemap du ciel pour tout, sonde de la rue redessinée quand le joueur avance (sauf en Bas).
+- `GTA/Weathered` (`Art/Shaders`) = URP Lit + usure calculée en mètres (monde pour la ville, objet pour les voitures et le mobilier).
+  Une seule texture de bruit (`SurfaceNoise.png`) lue à trois échelles : grandes zones, taches, grain. Un mot-clé par surface :
+  `PLASTER` (coulures, humidité, pied de mur sale, enduit tombé sur la brique), `BRICK` (teinte, relief et brillance tirés par brique),
+  `STONE`, `PAVING` (dalle par dalle), `ASPHALT`, `MARKING`, `PAINT` (peinture passée, poussière basse), `PLAIN` (mobilier).
+- `*_Mask.png` des façades : R métal (vitres), G mur nu, B toile des stores, A brillance.
+- Relief : `MeshSink.Opening` renfonce fenêtres, portes et vitrines (12 à 32 cm, table `FacadeAtlas.Opening`) ; `Relief()` creuse les joints
+  dans le shader ; `ASHLAR` = pierre de taille. `LEATHER` et `GLASS` : cuir et vitres. La rugosité de chaque matière est dans les tables de `WeatheredSetup`.
+- Occlusion ambiante, trois sources : carte du ciel visible (`CityOcclusionBaker`, GTA/Look/Bake Street Occlusion, **à refaire si le plan de la
+  ville change**), ombre par sommet sous les balcons et dans les ouvertures, SSAO pour les creux fins (Moyen et Ultra seulement).
+- Maillages de la ville : 32 octets par sommet, sans copie en mémoire centrale en jeu ; `RecalculateBounds` est obligatoire après `SetVertexBufferData`.
+- `WeatheredSetup` (GTA/Look/Weather Every Surface) l'applique ; tout nouveau matériau de la ville doit y être ajouté.
+
 ## Matériaux de la carte
 
 Les matériaux glTF d'origine (`OSM_*`, shader glTFast URP) sont conservés. Un matériau projet placé dans

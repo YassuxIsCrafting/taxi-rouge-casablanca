@@ -23,6 +23,8 @@ namespace GTA.City
         public CarModel[] cars = new CarModel[0];
 
         [Header("Props (index = PropKind)")]
+        [Tooltip("Open sky seen from the street, drawn by CityOcclusionBaker for this seed.")]
+        public Texture2D skyMap;
         public PropAsset[] props = new PropAsset[8];
 
         [Serializable] public sealed class StyleMaterials { public FacadeStyle style; public Material[] tints; }
