@@ -301,3 +301,25 @@ ville, donc mémoire à surveiller ; la porte de la ruelle reste très sombre ; 
 | 97 | Menu Options avec le réglage | ✅ | capture |
 
 Limites : changement d'aspect des immeubles lointains pas encore observé en roulant vite.
+
+## Exe de développement et fluidité — 31 décembre 2026 (non publié)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 98 | Build Windows | ✅ 0 erreur, 1 145 Mo (0.2.0 : 850 Mo) | BuildReport |
+| 99 | Sept lancements `-autoplay`, aucune exception, joueur au sol | ✅ | journaux SMOKE |
+
+Images par seconde (trois relevés de 10 s, le premier pendant le chargement ; plafond du jeu : 60) :
+
+| Version | Qualité | Distance | Images/s | Mémoire allouée |
+|---|---|---|---|---|
+| 0.2.0, au début | — | — | 42, 38, 38 | non relevée |
+| Nouvelle | Bas | Moyen | 53, 60, 60 | 660 Mo |
+| Nouvelle | Moyen | Moyen | 44, 60, 60 | 695 Mo |
+| Nouvelle | Ultra | Moyen | 57, 60, 56 | 733 Mo |
+| Nouvelle | Moyen | Nul | 57, 60, 60 | 691 Mo |
+| Nouvelle | Moyen | Épique | 54, 39, 40 | 1 212 Mo |
+| 0.2.0, à la fin | — | — | 39, 28, 28 | non relevée |
+
+La 0.2.0 est passée de 38 à 28 entre le début et la fin (PC sans doute plus chaud) : l'écart avec les nouvelles mesures est donc plutôt sous-estimé.
+Limites : joueur immobile sur la grande place, une seule machine (Intel Iris Xe) ; ni conduite, ni police, ni médina ; menu et courses non rejoués dans cet exe.
