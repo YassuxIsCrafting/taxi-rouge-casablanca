@@ -261,7 +261,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 58
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -1279,7 +1279,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 132
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -1365,7 +1365,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "D\xE9mo 0.2.0  \xB7  Ville fictive \xB7 Protagoniste, taxi et certains passants : Meshy (CC BY 4.0) \xB7 Textures : ambientCG (CC0)"
+  m_Text: "D\xE9mo 0.3.0  \xB7  Ville fictive \xB7 Protagoniste, taxi et certains passants : Meshy (CC BY 4.0) \xB7 Textures : ambientCG (CC0)"
 --- !u!222 &1045284233
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1673,7 +1673,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.15
-  m_Text: "<b>Taxi Rouge : Casablanca</b> \u2014 d\xE9mo 0.2.0\n\nVille fictive inspir\xE9e de Casablanca, g\xE9n\xE9r\xE9e par code.\n\nMod\xE8les 3D du protagoniste, du taxi et de certains passants : g\xE9n\xE9r\xE9s avec Meshy (meshy.ai), licence CC BY 4.0, modifi\xE9s\nTextures des fa\xE7ades, sols et mat\xE9riaux : ambientCG (ambientcg.com), licence CC0\nAutres passants et voitures, mobilier urbain et sons : cr\xE9\xE9s par code pour le projet\nMoteur : Unity \xB7 Mod\xE9lisation : Blender \xB7 Police de caract\xE8res : Inter (licence SIL OFL 1.1)\n\nCe jeu n'est affili\xE9 \xE0 aucun \xE9diteur de jeux existant.\n\n(clique pour fermer)"
+  m_Text: "<b>Taxi Rouge : Casablanca</b> \u2014 d\xE9mo 0.3.0\n\nVille fictive inspir\xE9e de Casablanca, g\xE9n\xE9r\xE9e par code.\n\nMod\xE8les 3D du protagoniste, du taxi et de certains passants : g\xE9n\xE9r\xE9s avec Meshy (meshy.ai), licence CC BY 4.0, modifi\xE9s\nTextures des fa\xE7ades, sols et mat\xE9riaux : ambientCG (ambientcg.com), licence CC0\nAutres passants et voitures, mobilier urbain et sons : cr\xE9\xE9s par code pour le projet\nMoteur : Unity \xB7 Mod\xE9lisation : Blender \xB7 Police de caract\xE8res : Inter (licence SIL OFL 1.1)\n\nCe jeu n'est affili\xE9 \xE0 aucun \xE9diteur de jeux existant.\n\n(clique pour fermer)"
 --- !u!222 &1395265096
 CanvasRenderer:
   m_ObjectHideFlags: 0

@@ -323,3 +323,17 @@ Images par seconde (trois relevés de 10 s, le premier pendant le chargement ; p
 
 La 0.2.0 est passée de 38 à 28 entre le début et la fin (PC sans doute plus chaud) : l'écart avec les nouvelles mesures est donc plutôt sous-estimé.
 Limites : joueur immobile sur la grande place, une seule machine (Intel Iris Xe) ; ni conduite, ni police, ni médina ; menu et courses non rejoués dans cet exe.
+
+## Partie jouée à l'écran dans l'exe, puis corrections (31 décembre 2026)
+
+Le build précédent a été joué au clavier et à la souris : menus, pause, options, marche, course, conduite à 86 km/h, prise en charge d'un client,
+étoiles, arrestation et amende fonctionnent, 0 erreur dans le journal. Deux défauts trouvés, corrigés pour la 0.3.0.
+
+| # | Contrôle | Résultat | Preuve |
+|---|---|---|---|
+| 100 | Feuillage entre la caméra et le joueur | ✅ les feuilles s'ouvrent, l'arbre et son ombre restent entiers ailleurs | captures avant / après dans l'éditeur |
+| 101 | Échap ferme les Crédits du menu principal | ✅ | `MainMenu_HasPlayCreditsQuit` |
+| 102 | EditMode | ✅ 40 / 40 | Test Runner |
+| 103 | PlayMode | ✅ 28 / 29 au passage complet ; le 29e (Échap) échouait à cause du test, qui passe une fois corrigé (code du jeu inchangé entre les deux) | Test Runner |
+
+Limite : le feuillage n'a pas de test automatique, il est vérifié sur captures.

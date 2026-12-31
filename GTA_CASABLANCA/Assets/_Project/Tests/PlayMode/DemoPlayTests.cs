@@ -76,6 +76,26 @@ namespace GTA.Tests
             menu.ToggleCredits();
             Assert.That(menu.creditsPanel.activeSelf, Is.True);
             Assert.That(menu.creditsPanel.GetComponentInChildren<UnityEngine.UI.Text>().text, Does.Contain("Meshy").And.Contain("CC BY 4.0").And.Contain("ambientCG"));
+
+            var kb = UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>();
+            // an Editor without the focus keeps the keys for itself
+            var input = UnityEngine.InputSystem.InputSystem.settings;
+            var (background, editor) = (input.backgroundBehavior, input.editorInputBehaviorInPlayMode);
+            input.backgroundBehavior = UnityEngine.InputSystem.InputSettings.BackgroundBehavior.IgnoreFocus;
+            input.editorInputBehaviorInPlayMode = UnityEngine.InputSystem.InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            try
+            {
+                yield return null;
+                UnityEngine.InputSystem.InputSystem.EnableDevice(kb);
+                UnityEngine.InputSystem.InputSystem.QueueStateEvent(kb, new UnityEngine.InputSystem.LowLevel.KeyboardState(UnityEngine.InputSystem.Key.Escape));
+                for (int i = 0; i < 5 && menu.creditsPanel.activeSelf; i++) yield return null;
+                Assert.That(menu.creditsPanel.activeSelf, Is.False, "Escape closes the credits");
+            }
+            finally
+            {
+                input.backgroundBehavior = background; input.editorInputBehaviorInPlayMode = editor;
+                UnityEngine.InputSystem.InputSystem.RemoveDevice(kb);
+            }
         }
     }
 }

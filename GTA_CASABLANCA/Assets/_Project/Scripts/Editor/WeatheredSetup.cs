@@ -91,6 +91,7 @@ namespace GTA.Editor
                     p.materials[i] = copy;
                 }
                 Set(p.materials[i], p.kind is PropKind.Fountain or PropKind.Mosque ? Surf.Stone : Surf.Plain); n++;
+                if (p.kind == PropKind.Ficus && i == 1) p.materials[i].EnableKeyword("_FOLIAGE");      // the street trees’ leaves open up in front of the camera
             }
             return n;
         }

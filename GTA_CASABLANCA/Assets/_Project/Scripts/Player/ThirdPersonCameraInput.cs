@@ -21,6 +21,8 @@ namespace GTA.Player
         [SerializeField] float recenterDelay = 1.2f;      // seconds without look input
         [SerializeField] float recenterSpeed = 110f;      // deg/s
         [SerializeField] float recenterMinSpeed = 0.5f;   // target must be moving (m/s)
+        static readonly int FoliageFocus = Shader.PropertyToID("_FoliageFocus");
+        CinemachineCamera _vcam;
         InputAction _look;
         float _lastLookTime = -10f;
         Vector3 _lastTargetPos;
@@ -30,11 +32,20 @@ namespace GTA.Player
         void Awake()
         {
             if (orbital == null) orbital = GetComponent<CinemachineOrbitalFollow>();
+            _vcam = GetComponent<CinemachineCamera>();
             _look = actions != null ? actions.FindActionMap("Player", true).FindAction("Look", true) : null;
         }
 
         void OnEnable() { _look?.Enable(); Lock(true); }
-        void OnDisable() { _look?.Disable(); Lock(false); }
+        void OnDisable() { _look?.Disable(); Lock(false); Shader.SetGlobalVector(FoliageFocus, Vector4.zero); }
+
+        /// <summary>Tells the tree shader where to open the leaves: they have no collider, so the camera can be behind or inside them.</summary>
+        void LateUpdate()
+        {
+            var t = _vcam != null ? _vcam.Follow : null;
+            Vector3 p = t != null ? t.position : Vector3.zero;
+            Shader.SetGlobalVector(FoliageFocus, new Vector4(p.x, p.y, p.z, t != null ? 1f : 0f));
+        }
 
         static void Lock(bool on)
         {

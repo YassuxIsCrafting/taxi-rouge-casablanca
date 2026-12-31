@@ -48,6 +48,7 @@ Shader "GTA/Weathered"
             #pragma fragment WeatheredFragment
 
             #pragma shader_feature_local_fragment _SURF_PLASTER _SURF_BRICK _SURF_STONE _SURF_PAVING _SURF_ASPHALT _SURF_MARKING _SURF_PAINT _SURF_PLAIN _SURF_ASHLAR _SURF_LEATHER _SURF_GLASS
+            #pragma shader_feature_local_fragment _FOLIAGE
             #pragma shader_feature_local _NORMALMAP
             #pragma shader_feature_local_fragment _EMISSION
             #pragma shader_feature_local_fragment _METALLICSPECGLOSSMAP
@@ -73,6 +74,7 @@ Shader "GTA/Weathered"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"
             #include "Weathered.hlsl"
+            #include "Foliage.hlsl"
 
             // vertex colour (red) = shade built into the facades: under balconies, inside window openings; white when the mesh has none
             struct ShadedAttributes { Attributes base; half4 color : COLOR; };
@@ -91,6 +93,9 @@ Shader "GTA/Weathered"
                 Varyings input = shaded.base;
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
+                #if defined(_FOLIAGE)
+                OpenFoliage(input.positionWS, input.positionCS.xy);
+                #endif
                 SurfaceData surface;
                 InitializeStandardLitSurfaceData(input.uv, surface);
                 half3 slope = Weather(surface, input.positionWS, normalize(input.normalWS), GetWorldSpaceNormalizeViewDir(input.positionWS), input.uv, shaded.shade);
@@ -105,8 +110,73 @@ Shader "GTA/Weathered"
             ENDHLSL
         }
         UsePass "Universal Render Pipeline/Lit/ShadowCaster"
-        UsePass "Universal Render Pipeline/Lit/DepthOnly"
-        UsePass "Universal Render Pipeline/Lit/DepthNormals"
+        // the two depth passes of Lit, with the same opening in the leaves: ambient occlusion would keep their outline otherwise
+        Pass
+        {
+            Name "DepthOnly"
+            Tags { "LightMode" = "DepthOnly" }
+            ZWrite On
+            ColorMask R
+            Cull [_Cull]
+
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex DepthOnlyVertex
+            #pragma fragment Fragment
+            #pragma shader_feature_local_fragment _FOLIAGE
+            #pragma multi_compile_instancing
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthOnlyPass.hlsl"
+            #include "Foliage.hlsl"
+
+            half Fragment(Varyings input) : SV_Target
+            {
+                #if defined(_FOLIAGE)
+                OpenFoliage(input.positionCS);
+                #endif
+                return DepthOnlyFragment(input);
+            }
+            ENDHLSL
+        }
+        Pass
+        {
+            Name "DepthNormals"
+            Tags { "LightMode" = "DepthNormals" }
+            ZWrite On
+            Cull [_Cull]
+
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex DepthNormalsVertex
+            #pragma fragment Fragment
+            #pragma shader_feature_local_fragment _FOLIAGE
+            #pragma shader_feature_local _NORMALMAP
+            #pragma shader_feature_local_fragment _METALLICSPECGLOSSMAP
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
+            #pragma multi_compile _ _WRITE_SMOOTHNESS
+            #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
+            #pragma multi_compile_instancing
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/LitDepthNormalsPass.hlsl"
+            #include "Foliage.hlsl"
+
+            void Fragment(Varyings input, out half4 normal : SV_Target0
+                #ifdef _WRITE_RENDERING_LAYERS
+                , out uint layers : SV_Target1
+                #endif
+                )
+            {
+                #if defined(_FOLIAGE)
+                OpenFoliage(input.positionCS);
+                #endif
+                DepthNormalsFragment(input, normal
+                #ifdef _WRITE_RENDERING_LAYERS
+                    , layers
+                #endif
+                );
+            }
+            ENDHLSL
+        }
         UsePass "Universal Render Pipeline/Lit/Meta"
     }
     Fallback "Universal Render Pipeline/Lit"

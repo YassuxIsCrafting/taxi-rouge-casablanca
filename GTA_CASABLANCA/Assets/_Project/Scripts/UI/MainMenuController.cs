@@ -1,5 +1,6 @@
 using GTA.Core;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace GTA.UI
 {
@@ -9,6 +10,12 @@ namespace GTA.UI
         public GameObject creditsPanel;
 
         void Start() { if (GameState.Paused) GameState.SetPaused(false); Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
+
+        void Update()
+        {
+            var kb = Keyboard.current;
+            if (kb != null && kb.escapeKey.wasPressedThisFrame && creditsPanel != null && creditsPanel.activeSelf) ToggleCredits();
+        }
 
         public void ToggleCredits() { if (creditsPanel != null) creditsPanel.SetActive(!creditsPanel.activeSelf); }
 
