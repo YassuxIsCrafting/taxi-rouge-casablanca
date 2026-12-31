@@ -290,3 +290,14 @@ Bug trouvé et corrigé : le format compact des maillages (`SetVertexBufferData`
 n'étaient plus dessinés. `RecalculateBounds` ajouté, et un test le surveille.
 Limites : **ni build ni mesure de fluidité avec ces graphismes** (PC sur batterie) ; environ 10 millions de sommets pour les immeubles de toute la
 ville, donc mémoire à surveiller ; la porte de la ruelle reste très sombre ; arbres et palmiers encore simplifiés.
+
+## Distance d'affichage et chargement selon le regard — 31 décembre 2026 (éditeur)
+
+| # | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 94 | Tests EditMode (dont niveaux de distance, cellules voulues devant, derrière, à côté) | ✅ 40/40 | sortie de `test run` |
+| 95 | Tests PlayMode, suite complète (dont chargement et libération des cellules) | ✅ 29/29 | TestResults.xml |
+| 96 | Immeubles en mémoire sur la grande place | ✅ Nul 23 Mo, Moyen 40 Mo, Bien 80 Mo, Épique 188 Mo (321 k, 550 k, 1,08 M et 2,54 M de sommets ; 10,3 M pour toute la ville) | mesure en jeu |
+| 97 | Menu Options avec le réglage | ✅ | capture |
+
+Limites : changement d'aspect des immeubles lointains pas encore observé en roulant vite.

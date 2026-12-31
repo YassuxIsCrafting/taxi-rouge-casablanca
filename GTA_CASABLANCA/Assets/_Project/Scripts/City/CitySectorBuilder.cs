@@ -87,7 +87,8 @@ namespace GTA.City
         }
 
         /// <summary>Pure computation: geometry, colliders and props of one sector. Thread-safe (reads the layout and config).</summary>
-        public static SectorData Generate(CityLayout L, CityConfig cfg, RectF sector)
+        /// <param name="detail">false = colliders of the buildings but not their geometry, which CityDetailStreamer loads by cell.</param>
+        public static SectorData Generate(CityLayout L, CityConfig cfg, RectF sector, bool detail = true)
         {
             var d = new SectorData();
             BuildLand(L, cfg, sector, d.ground, d.colGround);
@@ -97,16 +98,27 @@ namespace GTA.City
             foreach (var w in L.walls)
                 if (sector.Contains(w.rect.Center.x, w.rect.Center.y))
                 {
-                    d.builds.Box(cfg.wall, w.rect, 0f, w.height, 3f);
+                    if (detail) d.builds.Box(cfg.wall, w.rect, 0f, w.height, 3f);
                     AddBox(d.colBuild, w.rect, 0f, w.height);
                 }
             foreach (var b in L.buildings)
-                if (sector.Contains(b.rect.Center.x, b.rect.Center.y)) { BuildBuilding(b, cfg, d.builds, d.colBuild); d.stats.buildings++; }
+                if (sector.Contains(b.rect.Center.x, b.rect.Center.y)) { if (detail) BuildBuilding(b, cfg, d.builds); AddBox(d.colBuild, b.rect, b.baseY, b.baseY + b.Height + Parapet(b)); d.stats.buildings++; }
             foreach (var p in L.props) if (sector.Contains(p.pos.x, p.pos.z)) d.props.Add(p);
             d.stats.props = d.props.Count;
             d.stats.vertices = d.ground.VertexCount + d.builds.VertexCount;
             return d;
         }
+
+        /// <summary>The buildings and walls of one cell only. Thread-safe.</summary>
+        public static MeshSink GenerateCell(CityConfig cfg, List<Building> buildings, List<Wall> walls)
+        {
+            var sink = new MeshSink();
+            foreach (var w in walls) sink.Box(cfg.wall, w.rect, 0f, w.height, 3f);
+            foreach (var b in buildings) BuildBuilding(b, cfg, sink);
+            return sink;
+        }
+
+        static float Parapet(Building b) => b.kind == BuildingKind.Villa ? 0.6f : b.kind == BuildingKind.Tower ? 1.5f : 1.0f;
 
         public static void ApplyGeometry(SectorData d, Transform root, bool preview)
         {
@@ -307,13 +319,13 @@ namespace GTA.City
         // ================================================================ buildings
         static readonly int[] SideBits = { 1, 2, 4, 8 };
 
-        static void BuildBuilding(Building b, CityConfig cfg, MeshSink sink, List<ColBox> col)
+        static void BuildBuilding(Building b, CityConfig cfg, MeshSink sink)
         {
             var rnd = new System.Random(b.seed);
             var mat = cfg.Facade(b.style, b.tint);
             var r = b.rect;
             float y0 = b.baseY, H = b.Height, top = y0 + H;
-            float par = b.kind == BuildingKind.Villa ? 0.6f : b.kind == BuildingKind.Tower ? 1.5f : 1.0f;
+            float par = Parapet(b);
             float roofY = top + par - 0.3f;
             var corners = new[] { new Vector3(r.x0, 0, r.z0), new Vector3(r.x1, 0, r.z0), new Vector3(r.x1, 0, r.z1), new Vector3(r.x0, 0, r.z1) };
             var outward = new[] { Vector3.back, Vector3.right, Vector3.forward, Vector3.left };
@@ -400,7 +412,6 @@ namespace GTA.City
                 var crown = r.Inset(Mathf.Min(r.W, r.D) * 0.2f);
                 sink.Box(cfg.roof, crown, roofY, roofY + 4f, 3f);
             }
-            AddBox(col, r, y0, top + par);
         }
 
         static Vector3 P(Vector3 xz, float y) => new(xz.x, y, xz.z);

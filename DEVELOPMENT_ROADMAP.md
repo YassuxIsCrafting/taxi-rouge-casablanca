@@ -26,6 +26,7 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 ## Graphismes, lot 1 ✅ (2026-12-29)
 - Lumière, ciel, brume, reflets, trois qualités, nouvelle interface ; usure de toutes les surfaces à plusieurs échelles.
 - Fenêtres renfoncées, joints creusés, rugosité par matière, occlusion ambiante (rues, balcons, pieds de murs), valises des clients.
+- Distance d’affichage (Nul, Moyen, Bien, Épique) et immeubles chargés seulement là où le joueur regarde.
 - Suite possible : arbres, détails de rue, modèles de voitures, jour/nuit, pluie.
 
 ## GPS ✅ (2026-12-19)

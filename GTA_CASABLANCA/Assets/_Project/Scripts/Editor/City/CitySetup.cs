@@ -302,8 +302,8 @@ namespace GTA.Editor.City
             var streamer = world.AddComponent<WorldStreamer>();
             var so = new SerializedObject(streamer);
             so.FindProperty("grid").objectReferenceValue = AssetDatabase.LoadAssetAtPath<WorldSectorGrid>(GridPath);
-            so.FindProperty("loadRadius").floatValue = 650f;
-            so.FindProperty("unloadRadius").floatValue = 950f;
+            so.FindProperty("loadRadius").floatValue = 320f;
+            so.FindProperty("unloadRadius").floatValue = 620f;
             so.ApplyModifiedPropertiesWithoutUndo();
             var sky = new GameObject("Skyline"); sky.AddComponent<CitySkyline>().config = cfg;
             var traffic = new GameObject("Traffic").AddComponent<GTA.Traffic.TrafficManager>();

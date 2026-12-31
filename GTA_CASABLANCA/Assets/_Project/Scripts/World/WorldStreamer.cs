@@ -18,8 +18,8 @@ namespace GTA.World
     public sealed class WorldStreamer : MonoBehaviour
     {
         [SerializeField] WorldSectorGrid grid;
-        [SerializeField, Min(100f)] float loadRadius = 1500f;
-        [SerializeField, Min(100f)] float unloadRadius = 2500f;
+        [SerializeField, Min(100f), Tooltip("Smallest radius (ground, collisions, traffic); grows with the view distance option.")] float loadRadius = 320f;
+        [SerializeField, Min(100f)] float unloadRadius = 620f;
         [SerializeField, Min(0.05f)] float updateInterval = 0.5f;
         [SerializeField, Tooltip("Fallback when no StreamingTarget exists (e.g. the scene camera).")] Transform fallbackTarget;
         [SerializeField] bool logActivity = true;
@@ -82,16 +82,17 @@ namespace GTA.World
         /// <summary>One streaming decision: nearest missing sector first, then farthest sector to drop.</summary>
         IEnumerator Step(Vector3 pos)
         {
+            float further = Mathf.Max(0f, GameSettings.ViewMeters - loadRadius);
             SectorInfo toLoad = null; float best = float.MaxValue;
             foreach (var s in grid.sectors)
             {
                 if (!s.imported || string.IsNullOrEmpty(s.sceneAddress) || _entries.ContainsKey(s.Id) || _failed.Contains(s.Id)) continue;
                 float d = s.DistanceTo(pos);
-                if (d <= loadRadius && d < best) { best = d; toLoad = s; }
+                if (d <= loadRadius + further && d < best) { best = d; toLoad = s; }
             }
             if (toLoad != null) { yield return Load(toLoad); yield break; }
 
-            Entry toUnload = null; float worst = unloadRadius;
+            Entry toUnload = null; float worst = unloadRadius + further;
             foreach (var e in _entries.Values)
             {
                 if (e.State != State.Loaded) continue;

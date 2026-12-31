@@ -67,7 +67,7 @@ namespace GTA.UI
                 float fps = (Time.frameCount - f0) / (Time.realtimeSinceStartup - t0);
                 var p = GameObject.FindGameObjectWithTag("Player");
                 bool ground = p != null && Physics.Raycast(p.transform.position + Vector3.up, Vector3.down, 5f);
-                Debug.Log($"SMOKE {i}: fps={fps:F0} quality={QualitySettings.names[QualitySettings.GetQualityLevel()]} cars={FindObjectsByType<GTA.Vehicles.VehicleController>().Length} renderers={FindObjectsByType<Renderer>().Length} playerGround={ground} objective='{ObjectiveText}' money='{MoneyText}' district='{DistrictText}'");
+                Debug.Log($"SMOKE {i}: fps={fps:F0} quality={QualitySettings.names[QualitySettings.GetQualityLevel()]} view={GameSettings.ViewNames[GameSettings.ViewLevel]} cells={GTA.City.CityDetailStreamer.Loaded}/{GTA.City.CityDetailStreamer.Total} memory={UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong() / 1048576}MB cars={FindObjectsByType<GTA.Vehicles.VehicleController>().Length} renderers={FindObjectsByType<Renderer>().Length} playerGround={ground} objective='{ObjectiveText}' money='{MoneyText}' district='{DistrictText}'");
             }
             ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(Application.persistentDataPath, "smoke.png"));
             yield return new WaitForSecondsRealtime(2f);

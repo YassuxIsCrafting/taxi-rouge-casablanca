@@ -404,8 +404,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: GTA.World::GTA.World.WorldStreamer
   grid: {fileID: 11400000, guid: 55d9a8e387f5dbf458614dc7c025e9ae, type: 2}
-  loadRadius: 650
-  unloadRadius: 950
+  loadRadius: 320
+  unloadRadius: 620
   updateInterval: 0.5
   fallbackTarget: {fileID: 0}
   logActivity: 1

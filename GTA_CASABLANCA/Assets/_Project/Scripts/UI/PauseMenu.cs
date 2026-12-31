@@ -11,13 +11,21 @@ namespace GTA.UI
     public sealed class PauseMenu : MonoBehaviour
     {
         GameObject _root, _main, _options, _controls;
-        Text _title, _mouse, _volume, _quality, _qualityHelp, _invert;
+        Text _title, _mouse, _volume, _quality, _qualityHelp, _view, _viewHelp, _invert;
 
         static readonly string[] QualityHelp =
         {
             "Pour les PC modestes : image et ombres allégées, reflets du ciel seulement.",
             "Conseillé : reflets de la rue, ombres douces.",
             "Pour les PC de jeu : reflets fins, ombres longues et nettes.",
+        };
+
+        static readonly string[] ViewHelp =
+        {
+            "120 m : le plus léger. Au-delà, immeubles simplifiés.",
+            "250 m : léger, conseillé pour les PC modestes.",
+            "450 m : les avenues en détail.",
+            "900 m : presque toute la vue, demande beaucoup de mémoire.",
         };
 
         public bool IsOpen => _root != null && _root.activeSelf;
@@ -48,6 +56,9 @@ namespace GTA.UI
             _quality = Option(_options, "Qualité graphique", () => GameSettings.Quality = (GameSettings.Quality + 1) % QualitySettings.names.Length);
             _qualityHelp = UiKit.Label(_options.transform, "Quality Help", "", 22, UiKit.Dim, TextAnchor.UpperLeft);
             _qualityHelp.gameObject.AddComponent<LayoutElement>().preferredHeight = 40;
+            _view = Option(_options, "Distance d'affichage", () => GameSettings.ViewLevel = (GameSettings.ViewLevel + 1) % GameSettings.ViewNames.Length);
+            _viewHelp = UiKit.Label(_options.transform, "View Help", "", 22, UiKit.Dim, TextAnchor.UpperLeft);
+            _viewHelp.gameObject.AddComponent<LayoutElement>().preferredHeight = 40;
             _mouse = Option(_options, "Sensibilité de la souris", () => GameSettings.MouseSensitivity = Step(GameSettings.MouseSensitivity, 0.2f, 3f, 0.2f));
             _invert = Option(_options, "Inverser l'axe vertical", () => GameSettings.InvertY = !GameSettings.InvertY);
             _volume = Option(_options, "Volume", () => GameSettings.Volume = Step(GameSettings.Volume, 0f, 1f, 0.1f));
@@ -79,6 +90,8 @@ namespace GTA.UI
             _invert.text = GameSettings.InvertY ? "Oui" : "Non";
             _volume.text = $"{Mathf.RoundToInt(GameSettings.Volume * 100)} %";
             _quality.text = QualitySettings.names[q];
+            _view.text = GameSettings.ViewNames[GameSettings.ViewLevel];
+            _viewHelp.text = ViewHelp[GameSettings.ViewLevel];
             _qualityHelp.text = q < QualityHelp.Length ? QualityHelp[q] : "";
         }
 

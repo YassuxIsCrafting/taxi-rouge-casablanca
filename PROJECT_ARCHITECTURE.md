@@ -230,6 +230,10 @@ Tags : `Vehicle NPC Police Interactable SpawnPoint Sector` (+ `Player`, `MainCam
 - `*_Mask.png` des façades : R métal (vitres), G mur nu, B toile des stores, A brillance.
 - Relief : `MeshSink.Opening` renfonce fenêtres, portes et vitrines (12 à 32 cm, table `FacadeAtlas.Opening`) ; `Relief()` creuse les joints
   dans le shader ; `ASHLAR` = pierre de taille. `LEATHER` et `GLASS` : cuir et vitres. La rugosité de chaque matière est dans les tables de `WeatheredSetup`.
+- Distance d’affichage (Options, `GameSettings.ViewLevel`) : Nul 120 m, Moyen 250 m, Bien 450 m, Épique 900 m. `WorldStreamer` charge le sol, les
+  collisions et le mobilier par secteur ; `CityDetailStreamer` charge les immeubles détaillés par carrés de 125 m : tout autour à moins de 130 m,
+  puis seulement devant la caméra (libérés 8 s après être sortis de la vue). Ailleurs, `CitySkyline` montre la version légère.
+  Exe : `-view 0|1|2|3` et `-quality 0|1|2` pour une session de mesure. Pas de tri des immeubles cachés derrière d’autres.
 - Occlusion ambiante, trois sources : carte du ciel visible (`CityOcclusionBaker`, GTA/Look/Bake Street Occlusion, **à refaire si le plan de la
   ville change**), ombre par sommet sous les balcons et dans les ouvertures, SSAO pour les creux fins (Moyen et Ultra seulement).
 - Maillages de la ville : 32 octets par sommet, sans copie en mémoire centrale en jeu ; `RecalculateBounds` est obligatoire après `SetVertexBufferData`.
@@ -258,7 +262,7 @@ dédiés, certification (suspend/resume). Aucun build console n'est possible san
 |---|---|
 | `Bootstrap` | point d'entrée (index 0), services, puis menu |
 | `MainMenu` | menu uGUI (Jouer, Test joueur, Test véhicules, Quitter) + attribution OSM |
-| `City_Main` | **scène principale du monde** (ville fictive) : soleil, volume, brouillard, WorldStreamer (650/950 m), CitySkyline, joueur + caméra |
+| `City_Main` | **scène principale du monde** (ville fictive) : soleil, volume, brouillard, WorldStreamer (320/620 m, plus loin selon la distance d’affichage), CitySkyline, joueur + caméra |
 | `CitySectors/City_Xc_Yr` | 36 secteurs de 500 m (un `CitySector` chacun), Addressables groupe `City_Sectors` |
 | `Casablanca_Map` | *ancienne* carte OSM (référence, hors build) : soleil, volume post-process, brouillard, WorldStreamer, caméra de dev, PlayerSpawn (posé au sol par raycast) |
 | `Player_Test` | banc d'essai joueur (sol primitif de test 500 m — temporaire) |

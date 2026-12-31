@@ -34,6 +34,7 @@ namespace GTA.City
         void OnDisable()
         {
             StopAllCoroutines();
+            CityDetailStreamer.Remove(this);
             _building = false;
             Clear();
         }
@@ -66,7 +67,7 @@ namespace GTA.City
             var layout = CityRuntime.GetLayout(config.seed);
             var rect = CityRuntime.SectorRect(layout, config.sectorSize, col, row);
             var cfg = config;
-            var task = Task.Run(() => CitySectorBuilder.Generate(layout, cfg, rect));
+            var task = Task.Run(() => CitySectorBuilder.Generate(layout, cfg, rect, false));
             while (!task.IsCompleted) yield return null;
             if (task.IsFaulted) { Debug.LogException(task.Exception); _building = false; yield break; }
             long worker = sw.ElapsedMilliseconds;
@@ -81,11 +82,12 @@ namespace GTA.City
             { maxFrame = System.Math.Max(maxFrame, frame.ElapsedMilliseconds); yield return null; frame.Restart(); }
             maxFrame = System.Math.Max(maxFrame, frame.ElapsedMilliseconds);
             _building = false;
+            CityDetailStreamer.Add(this, layout, cfg, rect);                    // the buildings: only where the player looks
             var st = data.stats;
             lastStats = $"{st.buildings} buildings, {st.blocks} blocks, {st.roads} roads, {st.props} props, {st.vertices} vertices, worker {worker} ms, worst main-thread step {maxFrame} ms";
         }
 
-        public void Rebuild() { Clear(); if (Application.isPlaying) StartCoroutine(BuildAsync()); else Build(); }
+        public void Rebuild() { CityDetailStreamer.Remove(this); Clear(); if (Application.isPlaying) StartCoroutine(BuildAsync()); else Build(); }
 
         void Clear()
         {
