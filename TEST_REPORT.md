@@ -337,3 +337,16 @@ Le build précédent a été joué au clavier et à la souris : menus, pause, op
 | 103 | PlayMode | ✅ 28 / 29 au passage complet ; le 29e (Échap) échouait à cause du test, qui passe une fois corrigé (code du jeu inchangé entre les deux) | Test Runner |
 
 Limite : le feuillage n'a pas de test automatique, il est vérifié sur captures.
+
+### Exe 0.3.0 joué à l'écran (31 décembre 2026)
+
+| # | Contrôle | Résultat | Preuve |
+|---|---|---|---|
+| 104 | Build Windows 0.3.0 | ✅ 0 erreur, 1 064 Mo | BuildReport |
+| 105 | Menu « Démo 0.3.0 », Crédits ouverts puis fermés avec Échap | ✅ | captures |
+| 106 | Taxi arrêté contre un arbre : voiture et rue visibles à travers les feuilles | ✅ | captures |
+| 107 | Marche, course, vol d'un taxi, appel d'un client, conduite à 52 km/h, étoiles, arrestation, amende de 60 DH | ✅ | captures |
+| 108 | Pause, retour au menu, Quitter | ✅ 0 erreur dans le journal | captures, journal |
+
+Restent à voir : la caméra peut entrer dans un bus arrêté juste derrière la voiture (vu une fois). Non joués : course menée jusqu'au bout, semer la police,
+médina. Images par seconde non remesurées sur ce build.
