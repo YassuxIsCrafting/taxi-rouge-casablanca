@@ -24,6 +24,17 @@ namespace GTA.Tests
             Assert.That(homes.ConvertAll(h => h.building), Is.Unique);
         }
 
+        /// <summary>The mean ride is 911 m (150 rides drawn from the game's own stops).</summary>
+        [Test]
+        public void Homes_TakeAReasonableNumberOfRides()
+        {
+            long ride = TaxiJob.Fare(911f, 0f, 100f);                                 // without the tip
+            var homes = HomeListings.For(CityLayoutGenerator.Generate(CityLayoutGenerator.DefaultSeed));
+            Assert.That(homes.Find(h => h.id == "studio").price, Is.LessThanOrEqualTo(ride * 4));
+            Assert.That(homes.Find(h => h.id == "villa").price, Is.LessThanOrEqualTo(ride * 30));
+            Assert.That(homes.Find(h => h.id == "grande-villa").price, Is.LessThanOrEqualTo(ride * 45));
+        }
+
         [Test]
         public void StartCapital_PaysATaxi() => Assert.That(PlayerMoney.StartCapital, Is.GreaterThanOrEqualTo(Ownership.TaxiPrice));
     }

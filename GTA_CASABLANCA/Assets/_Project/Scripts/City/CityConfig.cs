@@ -22,6 +22,9 @@ namespace GTA.City
         [Tooltip("Models of the traffic and of the parked cars (empty: taxis only). Built by GTA/Vehicles/Build Civilian Cars.")]
         public CarModel[] cars = new CarModel[0];
 
+        [Header("Homes")]
+        [Tooltip("Insides of the homes for sale (Home_<id>). Built by GTA/Setup/Home Interiors.")] public GameObject[] interiors = new GameObject[0];
+
         [Header("Props (index = PropKind)")]
         [Tooltip("Open sky seen from the street, drawn by CityOcclusionBaker for this seed.")]
         public Texture2D skyMap;

@@ -100,7 +100,7 @@ namespace GTA.City
         /// <summary>Light of the street lamps at this place, 0 to 1.5.</summary>
         public float LampsAt(Vector3 p)
         {
-            if (_px == null) return 0f;
+            if (_px == null || DayNight.Indoors) return 0f;
             int w = _map.width, h = _map.height; float fx = (p.x - _rect.x) * _rect.z * w - 0.5f, fz = (p.z - _rect.y) * _rect.w * h - 0.5f;
             int x = Mathf.FloorToInt(fx), z = Mathf.FloorToInt(fz);
             if (x < 0 || z < 0 || x >= w - 1 || z >= h - 1) return 0f;

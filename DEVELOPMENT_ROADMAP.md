@@ -57,7 +57,8 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 
 ## Achats : taxi et logements ✅ (2027-01-01)
 - 2 000 DH de départ, taxi à acheter, vol de taxi puni, six logements (appartements, penthouse, villas), sommeil, départ chez soi.
-- Suite possible : intérieurs visitables, garage pour plusieurs voitures, achat des supercars, loyers.
+- Intérieurs visitables (trois plans, six décors) et prix réglés sur 150 courses mesurées.
+- Suite possible : garage pour plusieurs voitures, achat des supercars, loyers.
 
 ## Interface + courses de taxi ✅ (2026-12-18)
 - HUD (argent, objectif, chrono, mini-carte, quartier, vitesse), courses de taxi rémunérées.

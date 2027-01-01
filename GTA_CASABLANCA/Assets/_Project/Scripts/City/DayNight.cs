@@ -34,18 +34,22 @@ namespace GTA.City
         /// <summary>Goes up each time the light has changed enough for the reflections to be redrawn.</summary>
         public static int Version { get; private set; }
 
+        /// <summary>The player is inside a home: no sun, no haze, and only what daylight gets into a room.</summary>
+        public static bool Indoors { get => _indoors; set { if (_indoors == value) return; _indoors = value; Version++; RoomOcclusion.Set(value, 0.2f); if (_self != null) _self.Show(_hour); } }
+        static bool _indoors; static DayNight _self;
+
         SkyCycle _cycle; float _shown = -1f, _reflected = -100f, _next;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset()
         {
-            _hour = StartHour; Night = 0f; Version = 0;
+            _hour = StartHour; Night = 0f; Version = 0; _indoors = false; _self = null;
             var args = System.Environment.GetCommandLineArgs();             // -hour 22 : starts the session at that hour (measurements)
             int at = System.Array.IndexOf(args, "-hour");
             if (at >= 0 && at + 1 < args.Length && float.TryParse(args[at + 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float h)) Hour = h;
         }
 
-        void OnEnable() { _cycle = null; _shown = -1f; _reflected = -100f; Show(Application.isPlaying ? _hour : editorHour); }
+        void OnEnable() { _self = this; _cycle = null; _shown = -1f; _reflected = -100f; Show(Application.isPlaying ? _hour : editorHour); }
         void OnDisable() { Night = 0f; AirLight.Sun = Color.clear; Shader.SetGlobalVector(NightId, Vector4.zero); }
         void OnValidate() { if (isActiveAndEnabled && !Application.isPlaying) Show(editorHour); }
 
@@ -93,6 +97,15 @@ namespace GTA.City
             Night = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(3f, -3f, e));
             float late = Mathf.Repeat(hour - 12f, 24f);                                 // hours since noon: fewer lit windows after midnight
             Shader.SetGlobalVector(NightId, new Vector4(Night, Mathf.Lerp(0.42f, 0.10f, Mathf.InverseLerp(9.5f, 14f, late)), 0f, 0f));
+
+            RenderSettings.reflectionIntensity = _indoors ? 0.35f : 1f;
+            if (_indoors)
+            {
+                sun.intensity = 0f; AirLight.Sun = Color.clear; RenderSettings.fog = false;
+                var room = new SphericalHarmonicsL2(); Color light = Color.Lerp(new Color(0.52f, 0.49f, 0.45f), new Color(0.17f, 0.125f, 0.09f), Night);
+                room.AddAmbientLight(light); room.AddDirectionalLight(Vector3.up, light, 0.35f);
+                RenderSettings.ambientProbe = room;
+            }
 
             if (Mathf.Abs(e - _reflected) > (e is > -10f and < 12f ? 0.6f : 2.5f)) { _reflected = e; Version++; }
         }

@@ -9,9 +9,9 @@ namespace GTA.Tests
         [Test]
         public void Fare_GrowsWithDistance_AndTipsFastDrivers()
         {
-            Assert.That(TaxiJob.Fare(0f, 0f, 0f), Is.EqualTo(15));
-            Assert.That(TaxiJob.Fare(1000f, 0f, 100f), Is.EqualTo(75));          // 15 + 60, late: no tip
-            Assert.That(TaxiJob.Fare(1000f, 60f, 100f), Is.EqualTo(94));         // +25 % tip
+            Assert.That(TaxiJob.Fare(0f, 0f, 0f), Is.EqualTo(30));
+            Assert.That(TaxiJob.Fare(1000f, 0f, 100f), Is.EqualTo(230));         // 30 + 200, late: no tip
+            Assert.That(TaxiJob.Fare(1000f, 60f, 100f), Is.EqualTo(288));         // +25 % tip
             Assert.That(TaxiJob.Fare(2000f, 0f, 100f), Is.GreaterThan(TaxiJob.Fare(1000f, 0f, 100f)));
         }
 

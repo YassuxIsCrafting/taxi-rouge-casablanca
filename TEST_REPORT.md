@@ -559,3 +559,19 @@ Défaut trouvé et corrigé : les essais utilisaient la partie enregistrée ; un
 mettent maintenant de côté.
 Essais adaptés : les courses utilisent le taxi du joueur ; « voiture garée libre » ne concerne plus les taxis.
 Limites : prix non réglés sur une longue partie ; intérieurs absents ; touche B essayée par son action, pas au clavier ; exe non reconstruit.
+
+## Intérieurs et prix (2027-01-01)
+
+| N° | Essai | Résultat | Preuve |
+|---|---|---|---|
+| 152 | Six logements : on entre, on tient sur le sol, on marche de la porte au lit, aucun trou dans les murs, on ressort | ✅ | `EstatePlayTests` |
+| 153 | Villa : entrée, sommeil près du lit 12 h → 20 h, sortie devant la vraie porte, pièce détruite | ✅ | `EstatePlayTests` |
+| 154 | Rendu de jour et de nuit, réglages Bas et Moyen ; lumière, brume et occlusion de la rue remises à la sortie | ✅ | captures, `interieur-villa.png` |
+| 155 | 150 courses tirées au sort : 911 m en moyenne (+ 325 m jusqu'au client), soit 212 DH ou 265 DH avec pourboire | ✅ | mesure dans l'éditeur |
+| 156 | Villa en moins de 30 courses moyennes sans pourboire, studio en moins de 5 | ✅ | `HomeListingsTests` |
+| 157 | .exe 0.5.0 : villa, studio et grand appartement affichés sans erreur ; rue à vue égale 24 à 26 images/s (0.4.0 : 23 à 26) | ✅ | trois lancements par version |
+
+57 essais en jeu et 65 essais éditeur passent.
+
+Défauts trouvés et corrigés : angles salis par l'occlusion ambiante, pièces trop sombres de jour, grain du bois trop marqué, drap qui perçait la couverture.
+Limites : trois plans pour six logements ; la caméra est proche du personnage dans le studio ; touche B essayée par son action, pas au clavier.

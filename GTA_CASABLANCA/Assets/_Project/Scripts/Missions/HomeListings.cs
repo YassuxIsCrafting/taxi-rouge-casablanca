@@ -22,12 +22,12 @@ namespace GTA.Missions
     {
         static readonly (string id, string name, Zone zone, BuildingKind kind, int floors, long price)[] Offers =
         {
-            ("studio", "Studio", Zone.Populaire, BuildingKind.Block, 1, 600),
+            ("studio", "Studio", Zone.Populaire, BuildingKind.Block, 1, 800),
             ("appart", "Appartement", Zone.Maarif, BuildingKind.Block, 1, 1500),
             ("grand-appart", "Grand appartement", Zone.Centre, BuildingKind.Block, 4, 2500),
-            ("penthouse", "Penthouse", Zone.Business, BuildingKind.Tower, 10, 5000),
-            ("villa", "Villa", Zone.Villas, BuildingKind.Villa, 1, 8000),
-            ("grande-villa", "Grande villa", Zone.Villas, BuildingKind.Villa, 2, 12000),
+            ("penthouse", "Penthouse", Zone.Business, BuildingKind.Tower, 10, 4000),
+            ("villa", "Villa", Zone.Villas, BuildingKind.Villa, 1, 6000),
+            ("grande-villa", "Grande villa", Zone.Villas, BuildingKind.Villa, 2, 9000),
         };
 
         public static List<Home> For(CityLayout l)

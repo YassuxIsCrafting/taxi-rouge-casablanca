@@ -157,6 +157,13 @@ MonoBehaviour:
     - {fileID: 2100000, guid: 799ceb33ec906b049948f8413ee46d14, type: 2}
     - {fileID: 2100000, guid: cb8bb57944b851d4db18a59033895aa5, type: 2}
     - {fileID: 2100000, guid: 2f483b336fb0479419278a5246667dd7, type: 2}
+  interiors:
+  - {fileID: 17741292354779163, guid: ce2891061b34a1f42abeb42e334879a9, type: 3}
+  - {fileID: 2849512689000164993, guid: 7247509c19d145442abb375ed83da069, type: 3}
+  - {fileID: 7501556009634895920, guid: eaf70719feea6be4f985492cb3ee3d98, type: 3}
+  - {fileID: 1998302651561951801, guid: e2ee913e7b0b600409f7022d0eddf481, type: 3}
+  - {fileID: 2268585154880547070, guid: ab340ab4aef04ac4891ff03a4d9a6270, type: 3}
+  - {fileID: 6939941897614634452, guid: 24867a630d236eb43b6a1b8ee5439147, type: 3}
   skyMap: {fileID: 2800000, guid: 1c4e8dde411070446b59dbd054d8d212, type: 3}
   props:
   - kind: 0

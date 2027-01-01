@@ -126,6 +126,18 @@ namespace GTA.Player
             _vcam.PreviousStateIsValid = false;
         }
 
+        /// <summary>Camera closer to the player in rooms, and nothing drawn beyond their walls.</summary>
+        public void RoomCamera(bool indoors)
+        {
+            if (_vcam == null) _vcam = FindAnyObjectByType<CinemachineCamera>();
+            if (_vcam == null || !_vcam.TryGetComponent(out CinemachineOrbitalFollow orbit)) return;
+            if (_streetRadius <= 0f) { _streetRadius = orbit.Radius; _streetFar = _vcam.Lens.FarClipPlane; }
+            orbit.Radius = indoors ? 2.7f : _streetRadius;
+            var lens = _vcam.Lens; lens.FarClipPlane = indoors ? 40f : _streetFar; _vcam.Lens = lens;
+            _vcam.PreviousStateIsValid = false;
+        }
+        float _streetRadius, _streetFar;
+
         void SwitchCamera(bool driving)
         {
             if (_vcam == null) _vcam = FindAnyObjectByType<CinemachineCamera>();

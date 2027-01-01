@@ -13,8 +13,8 @@ namespace GTA.Missions
 {
     /// <summary>
     /// What money buys. The player's taxi: one waits for sale by the start, any parked one can be bought too; taking one that is not
-    /// theirs is a theft the police hears about. Homes: bought at their door, slept in (to the evening or the morning, the taxi
-    /// comes back to the kerb), and the game starts in front of the last one. Added by the HUD, which shows the prompt and reads the key.
+    /// theirs is a theft the police hears about. Homes: bought at their door, entered, slept in by the bed (to the evening or the
+    /// morning, the taxi comes back to the kerb), and the game starts in front of the last one. Added by the HUD, which shows the prompt and reads the key.
     /// </summary>
     public sealed class Estate : MonoBehaviour
     {
@@ -32,13 +32,17 @@ namespace GTA.Missions
         /// <summary>Set by the HUD: the police is after the player.</summary>
         public Func<bool> Hunted = () => false;
 
-        const float DoorRange = 3.5f;
+        /// <summary>The home the player is in (null: outside).</summary>
+        public Home Inside { get; private set; }
+        public HomeInterior Room { get; private set; }
+
+        const float DoorRange = 3.5f, InDoorRange = 1.5f, BedRange = 2f, Below = 60f;
         CityConfig _config; CityLayout _layout; Material _beaconMaterial;
         PlayerVehicleInteraction _player;
         VehicleController _was, _near;
         readonly HashSet<VehicleController> _stolen = new();
         Home _door; GameObject _beacon; MaterialPropertyBlock _mpb;
-        float _nextLook; bool _asleep;
+        float _nextLook; bool _busy;
 
         public void Init(CityConfig config, Material beacon)
         {
@@ -63,9 +67,13 @@ namespace GTA.Missions
             {
                 var s = _layout.spawn; var block = _layout.blocks.Find(b => b.rect.Contains(s.x, s.z));
                 if (block != null) spot = HomeListings.At(block, 0, s.x);
-                _player.WarpTo(_player.transform.position, Quaternion.Euler(0f, 180f, 0f));          // the camera looks at the street and the taxi
+                if (Array.IndexOf(Environment.GetCommandLineArgs(), "-oldview") < 0)              // -oldview : towards the square, as up to 0.4.0 (measurements)
+                    _player.WarpTo(_player.transform.position, Quaternion.Euler(0f, 180f, 0f));      // the camera looks at the street and the taxi
             }
             if (spot != null) yield return ParkTaxi(spot);
+            var args = Environment.GetCommandLineArgs(); int at = Array.IndexOf(args, "-home");      // -home villa : shows that home's inside (measurements)
+            var shown = at >= 0 && at + 1 < args.Length ? Homes.Find(h => h.id == args[at + 1]) : null;
+            if (shown != null) yield return Enter(shown);
         }
 
         /// <summary>Puts the taxi at the first free place along the kerb, once the street is there.</summary>
@@ -116,12 +124,18 @@ namespace GTA.Missions
             _near = null; _door = null; Prompt = "";
             var me = _player.transform.position; Home close = null; float best = 120f;
             foreach (var h in Homes) { float d = Flat(me - h.door); if (d < best) { best = d; close = h; } }
-            ShowBeacon(best < DoorRange + 1.5f ? null : close ?? Destination);          // not over the player at the door
-            if (_player.IsDriving || _asleep) return;
+            ShowBeacon(Inside != null || best < DoorRange + 1.5f ? null : close ?? Destination);          // not over the player at the door
+            if (_player.IsDriving || _busy) return;
+            if (Inside != null)
+            {
+                if (Flat(me - Room.bed.position) < BedRange) Prompt = DayNight.Hour is >= 6f and < 18f ? "Dormir jusqu'au soir" : "Dormir jusqu'au matin";
+                else if (Flat(me - Room.door.position) < InDoorRange) Prompt = "Sortir";
+                return;
+            }
             if (close != null && best < DoorRange)
             {
                 _door = close;
-                Prompt = !Ownership.Owns(close.id) ? $"Acheter : {close.name} · {Dh(close.price)}" : DayNight.Hour is >= 6f and < 18f ? "Dormir jusqu'au soir" : "Dormir jusqu'au matin";
+                Prompt = !Ownership.Owns(close.id) ? $"Acheter : {close.name} · {Dh(close.price)}" : $"Entrer : {close.name}";
                 return;
             }
             if (Ownership.HasTaxi) return;
@@ -130,15 +144,20 @@ namespace GTA.Missions
             _near = car; Prompt = $"Acheter ce taxi · {Dh(Ownership.TaxiPrice)}";
         }
 
-        /// <summary>The buy key: buys what is here, or goes to sleep at home.</summary>
+        /// <summary>The buy key: buys what is here, goes in or out of a home, sleeps by the bed.</summary>
         public void Use()
         {
-            if (_player == null || _layout == null || _asleep || GameState.Paused) return;
+            if (_player == null || _layout == null || _busy || GameState.Paused) return;
             Look();
-            if (_door != null)
+            if (Inside != null)
             {
-                if (Ownership.Owns(_door.id)) { if (Hunted()) Message?.Invoke("Sème d'abord la police !"); else StartCoroutine(Sleep(_door)); }
-                else if (Ownership.TryBuy(_door.id, _door.price)) Message?.Invoke($"{_door.name} : c'est chez toi ! Ta partie commencera ici.");
+                if (Flat(_player.transform.position - Room.bed.position) < BedRange) StartCoroutine(Sleep(Inside));
+                else if (Flat(_player.transform.position - Room.door.position) < InDoorRange) StartCoroutine(Leave());
+            }
+            else if (_door != null)
+            {
+                if (Ownership.Owns(_door.id)) { if (Hunted()) Message?.Invoke("Sème d'abord la police !"); else StartCoroutine(Enter(_door)); }
+                else if (Ownership.TryBuy(_door.id, _door.price)) Message?.Invoke($"{_door.name} : c'est chez toi ! Entre (B) : ta partie commencera ici.");
                 else Missing(_door.price);
             }
             else if (_near != null)
@@ -160,18 +179,56 @@ namespace GTA.Missions
             Message?.Invoke("Le taxi est à toi ! Monte (E) : les clients t'appellent.");
         }
 
+        IEnumerator Fade(float to, float speed) { while (Dark != to) { Dark = Mathf.MoveTowards(Dark, to, Time.deltaTime * speed); yield return null; } }
+
+        void Hold(bool on)
+        {
+            _busy = on; if (on) Prompt = "";
+            _player.GetComponent<PlayerCharacterController>().SetInputEnabled(!on);
+        }
+
+        /// <summary>The room is built under the building, its door under the real one, and only for as long as the player is in it.</summary>
+        IEnumerator Enter(Home home)
+        {
+            var prefab = System.Array.Find(_config.interiors, p => p != null && p.name == "Home_" + home.id);
+            if (prefab == null) { Debug.LogError("No interior for " + home.id); yield break; }
+            Hold(true);
+            yield return Fade(1f, 4f);
+            var turn = Quaternion.LookRotation(home.inward);
+            Room = Instantiate(prefab, home.door + Vector3.down * Below, turn).GetComponent<HomeInterior>();
+            Physics.SyncTransforms();
+            Inside = home; DayNight.Indoors = true;
+            _player.RoomCamera(true); _player.WarpTo(Room.door.position + home.inward * 0.9f, turn);
+            yield return new WaitForSeconds(0.3f);
+            yield return Fade(0f, 3f);
+            Hold(false);
+        }
+
+        IEnumerator Leave()
+        {
+            Hold(true);
+            yield return Fade(1f, 4f);
+            var home = Inside; Inside = null; DayNight.Indoors = false;
+            _player.RoomCamera(false); _player.WarpTo(home.door, Quaternion.LookRotation(-home.inward));
+            Destroy(Room.gameObject); Room = null;
+            yield return new WaitForSeconds(0.3f);
+            yield return Fade(0f, 3f);
+            Hold(false);
+        }
+
+        void OnDestroy() { if (Inside != null) DayNight.Indoors = false; }
+
         IEnumerator Sleep(Home home)
         {
-            _asleep = true; Prompt = "";
-            var pc = _player.GetComponent<PlayerCharacterController>(); pc.SetInputEnabled(false);
-            while (Dark < 1f) { Dark = Mathf.MoveTowards(Dark, 1f, Time.deltaTime * 1.5f); yield return null; }
+            Hold(true);
+            yield return Fade(1f, 1.5f);
             bool day = DayNight.Hour is >= 6f and < 18f;
             DayNight.Hour = day ? 20f : 7f;
             if (Ownership.HasTaxi && !_player.IsDriving) yield return ParkTaxi(home);
             yield return new WaitForSeconds(0.8f);
             Message?.Invoke(day ? "Bonsoir ! Il est 20 h." : "Bonjour ! Il est 7 h.");
-            while (Dark > 0f) { Dark = Mathf.MoveTowards(Dark, 0f, Time.deltaTime * 1.5f); yield return null; }
-            pc.SetInputEnabled(true); _asleep = false;
+            yield return Fade(0f, 1.5f);
+            Hold(false);
         }
 
         public void GoTo(Home home)

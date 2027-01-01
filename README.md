@@ -180,15 +180,18 @@ Six logements sont à vendre (**Échap ▸ Immobilier** : un clic lance le GPS),
 
 | Logement | Quartier | Prix |
 |---|---|---|
-| Studio | Quartiers populaires | 600 DH |
+| Studio | Quartiers populaires | 800 DH |
 | Appartement | Maârif | 1 500 DH |
 | Grand appartement | Centre-ville | 2 500 DH |
-| Penthouse | Quartier des affaires | 5 000 DH |
-| Villa | Les Villas | 8 000 DH |
-| Grande villa | Les Villas | 12 000 DH |
+| Penthouse | Quartier des affaires | 4 000 DH |
+| Villa | Les Villas | 6 000 DH |
+| Grande villa | Les Villas | 9 000 DH |
 
-Devant ta porte, **B** pour dormir jusqu'au soir ou au matin : ton taxi revient au trottoir. La partie suivante commence devant le dernier
-logement acheté. Les intérieurs ne se visitent pas encore.
+Devant ta porte, **B** pour entrer. Chaque logement est meublé (salon marocain, cuisine, chambre) et a ses couleurs. Près du lit, **B** pour
+dormir jusqu'au soir ou au matin : ton taxi revient au trottoir. Près de la porte, **B** pour sortir. La partie suivante commence devant le
+dernier logement acheté. Une course moyenne rapporte environ 210 DH, ou 265 DH avec le pourboire : compte 23 à 29 courses pour la villa.
+
+![Dans la villa](Docs/Screenshots/interieur-villa.png)
 
 ![Devant une villa à vendre](Docs/Screenshots/immobilier.png)
 
@@ -198,7 +201,7 @@ La première activité du jeu : monte dans ton taxi (E), un client appelle.
 
 1. **Va le chercher** : un repère jaune (et un point jaune sur la mini-carte) marque le trottoir où il attend, à 120-350 m.
 2. **Arrête-toi à côté** : il monte, et sa destination s'affiche en vert, avec un chrono.
-3. **Dépose-le à temps** : 15 DH + 6 DH par 100 m, +25 % de pourboire si tu arrives vite. Trop lent : il part sans payer.
+3. **Dépose-le à temps** : 30 DH + 20 DH par 100 m, +25 % de pourboire si tu arrives vite. Trop lent : il part sans payer.
    Quitter le taxi plus de 15 s annule la course.
 
 **GPS** : une ligne bleue suit les rues jusqu'au client puis jusqu'à l'adresse, et la distance restante s'affiche.

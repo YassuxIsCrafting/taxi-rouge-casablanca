@@ -190,10 +190,13 @@ TaxiJob (GTA.Missions, City_Main)  OffDuty → ToClient → ToDestination → Of
   prise en charge : taxi à < 9 m et < 2,5 m/s ; dépôt : < 10 m ; temps = trajet par la route / 10 m/s + 25 s
   GPS : RouteMap (GTA.Traffic) = Dijkstra depuis la destination sur les carrefours, une fois par course ; Trace(position)
         redonne le trajet restant ; GameHud le dessine 4 fois/s sur la mini-carte, avec la distance
-  Fare() : 15 DH + 6 DH/100 m, +25 % si > 40 % du temps restant ; événement Message → HUD
+  Fare() : 30 DH + 20 DH/100 m, +25 % si > 40 % du temps restant ; événement Message → HUD
 PlayerMoney (GTA.Economy)  Wallet persistant (PlayerPrefs), 2 000 DH donnés une fois
 Ownership (GTA.Economy)  achats persistants (taxi, logements, dans l'ordre) ; LastHome = départ de la partie
 HomeListings (GTA.Missions)  choisit les logements dans le CityLayout (déterministe), porte sur le trottoir, place au bord de la rue
+HomeInterior (GTA.Missions)  prefab Home_<id> (CityConfig.interiors), créé à l'entrée 60 m sous la vraie porte, détruit à la sortie ; lampes et rideaux selon DayNight.Night
+DayNight.Indoors           dans une pièce : ni soleil ni brume, lumière ambiante d'intérieur ; RoomOcclusion baisse l'occlusion ambiante puis la remet
+InteriorSetup (éditeur)    GTA/Setup/Home Interiors : trois plans (Studio, Flat, House .fbx), six jeux de couleurs ; COW_/COL_ = collisions, MK_ = porte, lit, lampes
 Estate (GTA.Missions, ajouté par GameHud)  achat (touche B), vol d'un taxi → CrimeCommitted, sommeil (DayNight.Hour), taxi garé, GPS
 CityZones (GTA.City)  noms des quartiers, zone d'un point
 GameHud (GTA.UI)  canvas construit en code ; mini-carte = texture 5 m/px du CityLayout, pivot sur le joueur, rotation caméra

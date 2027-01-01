@@ -13,7 +13,7 @@ namespace GTA.Missions
     /// <summary>
     /// Taxi rides, the game's first activity. Driving a red taxi puts the player on duty: a client waits at a kerb
     /// somewhere 120-350 m away; stop next to them to pick them up, then drive them to their address before the meter's
-    /// time runs out. Fare: 15 DH + 6 DH per 100 m, +25 % tip when early. Leaving the taxi for 15 s cancels the ride.
+    /// time runs out. Fare: 30 DH + 20 DH per 100 m, +25 % tip when early. Leaving the taxi for 15 s cancels the ride.
     /// </summary>
     public sealed class TaxiJob : MonoBehaviour, IMission
     {
@@ -106,7 +106,7 @@ namespace GTA.Missions
 
         public static long Fare(float routeMetres, float timeLeft, float budget)
         {
-            long fare = 15 + (long)Mathf.Round(routeMetres / 100f * 6f);
+            long fare = 30 + (long)Mathf.Round(routeMetres / 100f * 20f);
             if (budget > 0f && timeLeft > budget * 0.4f) fare += (long)Mathf.Round(fare * 0.25f);
             return fare;
         }

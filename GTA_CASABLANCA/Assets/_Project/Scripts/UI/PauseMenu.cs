@@ -71,12 +71,12 @@ namespace GTA.UI
 
             _homes = Page("Homes", 900); _estate = GetComponent<GTA.Missions.Estate>();
             if (_estate != null) foreach (var h in _estate.Homes) _prices.Add(Option(_homes, $"{h.name} · {h.district}", () => { _estate.GoTo(h); Close(); }));
-            var how = UiKit.Label(_homes.transform, "Help", "Clique : le GPS t'y emmène. À la porte, B pour acheter, puis pour dormir.", 22, UiKit.Dim, TextAnchor.MiddleLeft);
+            var how = UiKit.Label(_homes.transform, "Help", "Clique : le GPS t'y emmène. À la porte, B pour acheter, puis entrer. Près du lit, B pour dormir.", 22, UiKit.Dim, TextAnchor.MiddleLeft);
             how.gameObject.AddComponent<LayoutElement>().preferredHeight = 50;
             Button(_homes, "Retour", "IconBack", () => Show(_main));
 
             _controls = Page("Controls", 900);
-            Keys("À pied", ("Se déplacer", "Z Q S D  ·  W A S D  ·  flèches"), ("Courir", "Maj"), ("Sauter", "Espace"), ("Regarder", "Souris"), ("Acheter, dormir", "B"));
+            Keys("À pied", ("Se déplacer", "Z Q S D  ·  W A S D  ·  flèches"), ("Courir", "Maj"), ("Sauter", "Espace"), ("Regarder", "Souris"), ("Acheter, entrer, dormir", "B"));
             Keys("En voiture", ("Monter, descendre", "E"), ("Conduire", "Z Q S D  ·  flèches"), ("Frein à main", "Espace"), ("Klaxon", "H"));
             var tip = UiKit.Label(_controls.transform, "Tip", "Courses : monte dans ton taxi, rejoins le client (point jaune),\npuis dépose-le au point vert avant la fin du chrono.", 24, UiKit.Dim, TextAnchor.MiddleLeft);
             tip.gameObject.AddComponent<LayoutElement>().preferredHeight = 86;

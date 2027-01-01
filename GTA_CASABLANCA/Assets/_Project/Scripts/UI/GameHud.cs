@@ -178,6 +178,7 @@ namespace GTA.UI
             if (kb != null && kb.bKey.wasPressedThisFrame || pad != null && pad.rightShoulder.wasPressedThisFrame) _estate.Use();
             _prompt.text = _estate.Prompt; Set(_promptPill, _prompt.text != "");
             _dark.color = new Color(0f, 0f, 0f, _estate.Dark);
+            _amb.volume = _estate.Inside != null ? 0.07f : 0.35f;                     // the street, heard from inside
             for (int i = 0; i < _homeBlips.Count; i++)
             {
                 var h = _estate.Homes[i]; bool mine = Ownership.Owns(h.id);
