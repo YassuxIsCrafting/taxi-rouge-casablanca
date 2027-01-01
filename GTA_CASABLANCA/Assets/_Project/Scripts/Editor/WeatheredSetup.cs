@@ -72,8 +72,16 @@ namespace GTA.Editor
             m.SetFloat("_Surf", (float)surf);
             m.SetTexture("_SurfaceNoise", NoiseTexture());
             m.enableInstancing = true;
+            if (m.name == "Police_LightOn") m.EnableKeyword("_EMISSION");      // on day and night
+            else if (NightGlow(m.name) is { maxColorComponent: > 0f } glow) m.SetColor("_EmissionColor", glow);
             EditorUtility.SetDirty(m);
         }
+
+        /// <summary>What lights up at night (the shader multiplies it by DayNight's lamps).</summary>
+        static Color NightGlow(string material) => material switch
+        {
+            "Prop_Lamp_1" => new Color(1f, 0.62f, 0.30f) * 7f, "Car_Lamp" => new Color(1f, 0.92f, 0.78f) * 5f, "Car_RedLamp" => new Color(1f, 0.05f, 0.03f) * 2.2f, _ => Color.black,
+        };
 
         /// <summary>The models' own materials cannot be edited: copies, kept next to the city's.</summary>
         static int Furniture(ref CityConfig.PropAsset p)

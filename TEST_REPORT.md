@@ -350,3 +350,17 @@ Limite : le feuillage n'a pas de test automatique, il est vérifié sur captures
 
 Restent à voir : la caméra peut entrer dans un bus arrêté juste derrière la voiture (vu une fois). Non joués : course menée jusqu'au bout, semer la police,
 médina. Images par seconde non remesurées sur ce build.
+
+### Ciel HDRI et cycle jour-nuit (1er janvier 2027)
+
+| # | Contrôle | Résultat | Preuve |
+|---|---|---|---|
+| 109 | 14 panoramas HDR calculés par Blender, importés en 16 bits | ✅ | `Panoramas_OneHdrSlicePerKey` |
+| 110 | Soleil : levé à l'est, au sud à midi, couché à l'ouest ; aucun saut de lumière sur 24 h | ✅ | `SkyCycleTests` |
+| 111 | Lumière ambiante égale à celle du ciel affiché ; au couchant elle vient de l'ouest | ✅ | `Ambient_IsTheSkysOwnLight` |
+| 112 | En jeu : soleil, ambiance, brume et reflets suivent l'heure ; même heure, même lumière | ✅ | `Everything_FollowsTheSky` |
+| 113 | Lampadaires, fenêtres, phares, lune, étoiles ; personnages éclairés par les lampadaires | ✅ | captures 12 h 30, 17 h 36, 20 h 30, 21 h, 23 h 30 |
+| 114 | EditMode | ✅ 44 / 44 | Test Runner |
+| 115 | PlayMode | ✅ 30 / 30 | Test Runner |
+
+Limites : les lampadaires ne font pas d'ombres ; les phares du taxi éclairent la route mais leur verre ne brille pas ; l'heure n'est pas sauvegardée.

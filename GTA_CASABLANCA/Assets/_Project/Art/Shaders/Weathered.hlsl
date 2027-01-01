@@ -262,6 +262,26 @@ half CityOcclusion(float3 p, half3 n)
     return ao;
 }
 
+// Street lamps (NightLights): light reaching the ground from all of them, one texture for the city. _NightLight: x = lamps lit, y = part of the windows lit.
+TEXTURE2D(_LampMap); SAMPLER(sampler_LampMap);
+float4 _LampRect, _NightLight;
+
+half3 LampLight(float3 p, half3 n)
+{
+    half on = SAMPLE_TEXTURE2D_LOD(_LampMap, sampler_LampMap, (p.xz + n.xz * 1.5 - _LampRect.xy) * _LampRect.zw, 0).r * 1.5;
+    half facing = n.y > 0 ? lerp(0.50, 1, n.y) : lerp(0.50, 0.12, -n.y);
+    return half3(1.0, 0.60, 0.27) * (on * facing * saturate((10.5 - p.y) / 5.0) * step(0, _LampRect.z - 1e-7));
+}
+
+// Which windows are lit, and how: warm rooms, a few cold ones
+half3 WindowLight(float2 cell, float2 p, half3 inside, half pane, half floor0)
+{
+    half3 h = Hash3(cell + 5.3);
+    half on = step(h.x, floor0 > 0.5 ? min(_NightLight.y * 1.6, 0.8) : _NightLight.y);
+    half3 room = h.z > 0.82 ? half3(0.62, 0.80, 1.0) : lerp(half3(1.0, 0.56, 0.22), half3(1.0, 0.74, 0.44), h.z);
+    return room * (on * pane * (0.22 + 0.5 * h.y) * saturate(0.35 + 7 * dot(inside, 0.333)) * (0.55 + 0.9 * Noise(p / 2.7 + h.xy).r));      // what the pane shows, unevenly lit
+}
+
 /// Changes albedo / smoothness in place and returns the slope of the relief in world space.
 half3 Weather(inout SurfaceData sd, float3 posWS, half3 nWS, half3 eyeWS, float2 uv, half baked)
 {
@@ -311,6 +331,20 @@ half3 Weather(inout SurfaceData sd, float3 posWS, half3 nWS, half3 eyeWS, float2
     #endif
 #endif
     sd.albedo = max(s.albedo, 0); sd.smoothness = saturate(s.smooth); sd.metallic = s.metal; 
+    UNITY_BRANCH if (_NightLight.x > 0.001)
+    {
+        half3 glow = LampLight(posWS, nWS) * sd.albedo * s.ao * 2.2;
+        #if defined(_METALLICSPECGLOSSMAP) && (defined(_SURF_PLASTER) || defined(_SURF_BRICK) || defined(_SURF_ASHLAR))
+            glow += WindowLight(floor(float2(p.x / 3.3, (posWS.y - 0.15) / 3.2)) + floor(dot(posWS, cross(U, V)) / 6.0) * 17.0, p, sd.albedo, pane, step(posWS.y, 4.2)) * step(flat, 0.5);
+        #elif defined(_METALLICSPECGLOSSMAP) && defined(_SURF_PLAIN)
+            half far = smoothstep(0.2, 0.4, SAMPLE_TEXTURE2D(_MetallicGlossMap, sampler_MetallicGlossMap, uv).r);     // the distant city: one window per tile
+            glow += WindowLight(floor(uv) + floor(dot(posWS, cross(U, V)) / 6.0) * 17.0, p, 0.1, far, 0) * step(flat, 0.5);
+        #endif
+        #if !defined(_EMISSION) && (defined(_SURF_PLAIN) || defined(_SURF_GLASS))
+            glow += _EmissionColor.rgb;                              // street lamps, headlights, tail lights
+        #endif
+        sd.emission += glow * _NightLight.x;
+    }
     half open = max(CityOcclusion(posWS, nWS) * baked, 0.30);       // dark, never black: some light always bounces in
     sd.occlusion *= s.ao * open;
     sd.albedo *= lerp(1, open, 0.30);                              // a little in the sun too: bounced light is missing there

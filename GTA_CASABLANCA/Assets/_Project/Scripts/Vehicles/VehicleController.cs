@@ -70,6 +70,8 @@ namespace GTA.Vehicles
         public float Speed => _rb != null ? _rb.linearVelocity.magnitude : 0f;
         public int GroundedWheels { get { int n = 0; foreach (var g in _grounded) if (g) n++; return n; } }
         public bool IsParked => _rb != null && _rb.isKinematic;
+        /// <summary>Driven by the traffic (set by its driver): it has its lights on at night.</summary>
+        public bool InTraffic { get; set; }
         public string Prompt => "Monter (E)";
 
         /// <summary>Raised the first time a driver gets in (the city uses it to stop respawning this parked car).</summary>

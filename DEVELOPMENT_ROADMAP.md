@@ -27,7 +27,11 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 - Lumière, ciel, brume, reflets, trois qualités, nouvelle interface ; usure de toutes les surfaces à plusieurs échelles.
 - Fenêtres renfoncées, joints creusés, rugosité par matière, occlusion ambiante (rues, balcons, pieds de murs), valises des clients.
 - Distance d’affichage (Nul, Moyen, Bien, Épique) et immeubles chargés seulement là où le joueur regarde.
-- Suite possible : arbres, détails de rue, modèles de voitures, jour/nuit, pluie.
+- Suite possible : arbres, détails de rue, modèles de voitures, pluie.
+
+## Cycle jour-nuit ✅ (2026-12-31)
+- Ciel HDRI calculé, source unique du soleil, de la lune, de l'ambiance, de la brume et des reflets ; lampadaires, phares et fenêtres la nuit.
+- Suite possible : heure sauvegardée, lampes du taxi Meshy (pas de matériau de phare séparé), trafic et passants plus rares la nuit.
 
 ## GPS ✅ (2026-12-19)
 - Itinéraire par les rues sur la mini-carte, distance restante, tarif et chrono sur le trajet réel. Dans la version 0.2.0.
@@ -57,7 +61,6 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 - Côte : vagues/shader d'eau, parasols, phare ; port : grues et navires.
 - Routes : courbes (Corniche, échangeurs), feux tricolores, panneaux, rond-points ; graphe de voies pour le trafic.
 - Performances : LOD par bâtiment, occlusion, création des maillages via MeshData/Jobs pour supprimer les dernières saccades.
-- Nuit : fenêtres éclairées (émission dans l'atlas), éclairage public.
 
 ## Phase 2 — Qualité visuelle de la ville
 - Découper les bâtiments fusionnés par `_FEATURE_ID` (features.json) → un objet par bâtiment, LODGroup, culling fin.
@@ -66,7 +69,7 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 - Bâtiments emblématiques modélisés dans Blender (MCP Blender) : Mosquée Hassan II, Twin Center, Place Mohammed V,
   remparts de la Médina, Casa-Port… façades art déco/néo-mauresques, moucharabiehs, zellige, balcons.
 - Végétation instanciée (palmiers, ficus) à partir de `Instances/*.trees.json` (GPU instancing).
-- Cycle jour/nuit (soleil, éclairage public), météo (brume atlantique, pluie).
+- Météo (brume atlantique, pluie).
 
 ## Phase 3 — Véhicules
 - `IVehicle` : physique WheelCollider ou contrôleur custom, voitures (petit taxi rouge, grand taxi, berlines),

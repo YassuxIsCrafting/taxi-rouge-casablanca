@@ -13,14 +13,12 @@ using Object = UnityEngine.Object;
 namespace GTA.Editor
 {
     /// <summary>
-    /// The look of the game in one place: late-afternoon sun, sky and haze, colour grading, glossy windows and paintwork,
+    /// The look of the game in one place: the day-night sky and its light, colour grading, glossy windows and paintwork,
     /// and the three quality levels (Bas, Moyen, Ultra).
     /// </summary>
     public static class LookSetup
     {
         const string SkyDir = ProjectSetup.Root + "/Art/Sky";
-        static readonly Color Haze = new(0.80f, 0.74f, 0.66f);
-        static readonly Vector3 SunAngles = new(31f, -38f, 0f);
 
         [MenuItem("GTA/Look/Apply To City")]
         public static string Apply()
@@ -37,27 +35,41 @@ namespace GTA.Editor
             return "Look applied: " + string.Join(", ", QualitySettings.names);
         }
 
-        /// <summary>Sun, sky, haze and reflections of the open scene.</summary>
+        /// <summary>Day and night of the open scene: the HDR sky series, from which sun, ambient light, haze and reflections come.</summary>
         public static void LightScene()
         {
             var sun = RenderSettings.sun;
             if (sun == null) foreach (var l in Object.FindObjectsByType<Light>()) if (l.type == LightType.Directional) sun = l;
-            sun.transform.rotation = Quaternion.Euler(SunAngles);
-            sun.color = new Color(1f, 0.83f, 0.63f); sun.intensity = 3.1f; sun.shadows = LightShadows.Soft; sun.shadowStrength = 0.94f;
-            RenderSettings.sun = sun;
-            RenderSettings.skybox = SkyMaterial(-sun.transform.forward);
-            RenderSettings.ambientMode = AmbientMode.Trilight;          // fixed colours: the same in the editor and in the build
-            RenderSettings.ambientSkyColor = new Color(0.72f, 0.80f, 0.95f);
-            RenderSettings.ambientEquatorColor = new Color(0.80f, 0.74f, 0.68f);
-            RenderSettings.ambientGroundColor = new Color(0.50f, 0.42f, 0.34f);
+            sun.shadows = LightShadows.Soft; sun.shadowStrength = 0.94f;
             RenderSettings.reflectionIntensity = 1f;
-            RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = Haze; RenderSettings.fogDensity = 0.00072f;
-            if (Object.FindAnyObjectByType<CityReflections>() == null) new GameObject("Reflections").AddComponent<CityReflections>();
+            T One<T>(string n) where T : Component { var c = Object.FindAnyObjectByType<T>(); return c != null ? c : new GameObject(n).AddComponent<T>(); }
+            One<CityReflections>("Reflections");
+            var day = One<DayNight>("Day And Night");
+            day.sun = sun; day.sky = SkyMaterial(); day.panoramas = Panoramas(); day.data = AssetDatabase.LoadAssetAtPath<TextAsset>(SkyDir + "/SkyCycle.json");
+            day.enabled = false; day.enabled = true; EditorUtility.SetDirty(day);
+            var night = One<NightLights>("Night Lights");
+            night.config = AssetDatabase.LoadAssetAtPath<CityConfig>(CitySetup.ConfigPath); night.enabled = false; night.enabled = true; EditorUtility.SetDirty(night);
         }
 
         // ---------------------------------------------------------------- sky
-        static Material SkyMaterial(Vector3 toSun)
+        /// <summary>The series drawn by Tools/Blender/build_sky_hdri.py, one slice per height of the sun, kept in 16-bit HDR (gradients band otherwise).</summary>
+        static Texture2DArray Panoramas()
+        {
+            const string path = SkyDir + "/SkyCycle.exr";
+            var ti = (TextureImporter)AssetImporter.GetAtPath(path);
+            int keys = SkyCycle.Parse(File.ReadAllText(SkyDir + "/SkyCycle.json")).keys.Length;
+            var s = new TextureImporterSettings(); ti.ReadTextureSettings(s);
+            s.textureShape = TextureImporterShape.Texture2DArray; s.flipbookColumns = 1; s.flipbookRows = keys; s.sRGBTexture = false; s.mipmapEnabled = false;
+            s.wrapMode = TextureWrapMode.Clamp; s.filterMode = FilterMode.Bilinear; s.npotScale = TextureImporterNPOTScale.None; s.alphaSource = TextureImporterAlphaSource.None;
+            ti.SetTextureSettings(s); ti.maxTextureSize = 4096;
+            var p = ti.GetDefaultPlatformTextureSettings(); p.format = TextureImporterFormat.RGBAHalf; p.maxTextureSize = 4096; ti.SetPlatformTextureSettings(p);
+            ti.SaveAndReimport();
+            var t = AssetDatabase.LoadAssetAtPath<Texture2DArray>(path);
+            if (t == null || t.depth != keys) throw new Exception("SkyCycle.exr: expected " + keys + " slices");
+            return t;
+        }
+
+        static Material SkyMaterial()
         {
             string noise = SkyDir + "/CloudNoise.png", path = SkyDir + "/CitySky.mat";
             if (!File.Exists(noise)) { File.WriteAllBytes(noise, CloudNoise(512)); AssetDatabase.ImportAsset(noise); }
@@ -66,8 +78,6 @@ namespace GTA.Editor
             var m = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (m == null) { m = new Material(Shader.Find("GTA/City Sky")); AssetDatabase.CreateAsset(m, path); }
             m.SetTexture("_Clouds", AssetDatabase.LoadAssetAtPath<Texture2D>(noise));
-            m.SetVector("_SunDir", toSun);
-            m.SetColor("_Horizon", Haze);
             EditorUtility.SetDirty(m);
             return m;
         }

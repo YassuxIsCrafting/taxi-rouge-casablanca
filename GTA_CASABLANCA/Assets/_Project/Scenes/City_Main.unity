@@ -15,7 +15,7 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.8, g: 0.74, b: 0.66, a: 1}
+  m_FogColor: {r: 0.9125758, g: 1.0104274, b: 1.0732813, a: 1}
   m_FogMode: 3
   m_FogDensity: 0.00072
   m_LinearFogStart: 600
@@ -24,7 +24,7 @@ RenderSettings:
   m_AmbientEquatorColor: {r: 0.5, g: 0.46, b: 0.43, a: 1}
   m_AmbientGroundColor: {r: 0.3, g: 0.25, b: 0.2, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 1
+  m_AmbientMode: 4
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 2100000, guid: 078907519cdcb664f8a754ec6e260a4a, type: 2}
   m_HaloStrength: 0.5
@@ -594,8 +594,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 1, g: 0.83, b: 0.63, a: 1}
-  m_Intensity: 3.1
+  m_Color: {r: 1, g: 0.91753167, b: 0.79737896, a: 0.24418283}
+  m_Intensity: 4.095292
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -657,7 +657,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 863974017}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.25267887, y: -0.3137274, z: 0.08700431, w: 0.9111305}
+  m_LocalRotation: {x: 0.24718645, y: 0.45624915, z: -0.13357161, w: 0.8443306}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1099,6 +1099,102 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1245785570
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1245785572}
+  - component: {fileID: 1245785571}
+  m_Layer: 0
+  m_Name: Night Lights
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1245785571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1245785570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c1991efdf4966d4188ab703cfa6ec62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GTA.City::GTA.City.NightLights
+  config: {fileID: 11400000, guid: f04e23f5f004a0d4a9855294f6394d79, type: 2}
+  beamRange: 90
+--- !u!4 &1245785572
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1245785570}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1264312295
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1264312297}
+  - component: {fileID: 1264312296}
+  m_Layer: 0
+  m_Name: Day And Night
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1264312296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1264312295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c404dcb78c28b7f46a35c5d39878cea1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GTA.City::GTA.City.DayNight
+  sun: {fileID: 863974018}
+  sky: {fileID: 2100000, guid: 078907519cdcb664f8a754ec6e260a4a, type: 2}
+  panoramas: {fileID: 18700000, guid: fcaa74d251db4bc4486a6e1a59e179da, type: 3}
+  data: {fileID: 4900000, guid: e0e79f4b9339a144fb976a90de368344, type: 3}
+  dayMinutes: 48
+  editorHour: 15
+--- !u!4 &1264312297
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1264312295}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1458210815
 GameObject:
   m_ObjectHideFlags: 0
@@ -1308,3 +1404,5 @@ SceneRoots:
   - {fileID: 1120300084}
   - {fileID: 1458210817}
   - {fileID: 950229042}
+  - {fileID: 1264312297}
+  - {fileID: 1245785572}

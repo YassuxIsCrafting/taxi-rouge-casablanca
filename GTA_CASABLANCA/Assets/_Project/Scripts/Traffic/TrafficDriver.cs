@@ -41,7 +41,7 @@ namespace GTA.Traffic
         public void Init(TrafficNetwork net, int lane, int dir, float along, int seed, float minRoadHalf = 0f)
         {
             _net = net; _rng = new System.Random(seed); _minRoadHalf = minRoadHalf;
-            _car = GetComponent<VehicleController>(); _rb = GetComponent<Rigidbody>();
+            _car = GetComponent<VehicleController>(); _car.InTraffic = true; _rb = GetComponent<Rigidbody>();
             _mask = LayerMask.GetMask(GameLayers.Vehicle, GameLayers.Player, GameLayers.NPC);
             _lane = lane; _dir = dir;
             StartLeg(along);
@@ -101,7 +101,7 @@ namespace GTA.Traffic
             if (_net == null || _finished) return;
             if (_car.HasDriver)                                  // carjacked
             {
-                Release(); _finished = true; enabled = false;
+                Release(); _finished = true; _car.InTraffic = false; enabled = false;
                 EventBus.Publish(new CrimeCommitted(CrimeKind.Carjacking, gameObject));
                 return;
             }
@@ -177,7 +177,7 @@ namespace GTA.Traffic
             _heldNode = -1;
         }
 
-        void Finish() { Release(); _finished = true; }
+        void Finish() { Release(); _finished = true; _car.InTraffic = false; }
 
         /// <summary>Hit hard by something dynamic (the player's car): the AI gives up and the car becomes a physics wreck.</summary>
         void OnCollisionEnter(Collision c)
@@ -185,7 +185,7 @@ namespace GTA.Traffic
             if (_finished || c.rigidbody == null || c.rigidbody.isKinematic || c.relativeVelocity.magnitude < 3f) return;
             if (c.relativeVelocity.magnitude > 8f) EventBus.Publish(new CrimeCommitted(CrimeKind.CarRammed, c.rigidbody.gameObject));
             Vector3 v = transform.forward * _speed;
-            Release(); _finished = true;
+            Release(); _finished = true; _car.InTraffic = false;
             _rb.isKinematic = false;
             _rb.linearVelocity = v;
             enabled = false;

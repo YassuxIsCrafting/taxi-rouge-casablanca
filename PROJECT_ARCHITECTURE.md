@@ -221,8 +221,14 @@ Tags : `Vehicle NPC Police Interactable SpawnPoint Sector` (+ `Player`, `MainCam
 
 ## Rendu et surfaces
 
-- `LookSetup` (GTA/Look/Apply To City) règle le soleil, le ciel (`CitySky.shader`), la brume, l'étalonnage et les trois qualités
+- `LookSetup` (GTA/Look/Apply To City) installe le ciel jour-nuit (`CitySky.shader`, `DayNight`), l'étalonnage et les trois qualités
   Bas / Moyen / Ultra. `CityReflections` : cubemap du ciel pour tout, sonde de la rue redessinée quand le joueur avance (sauf en Bas).
+- **Cycle jour-nuit** : `Tools/Blender/build_sky_hdri.py` calcule 14 panoramas HDR (soleil de -62° à +62°, pleine lune opposée) →
+  `Art/Sky/SkyCycle.exr` + `SkyCycle.json`. `DayNight` (une seule valeur : `Hour`) en tire tout : ciel affiché, soleil ou lune, lumière ambiante
+  (harmoniques sphériques intégrées sur le panorama), brume ; `CityReflections` redessine les reflets quand le ciel a assez changé.
+  24 h de jeu = 48 min réelles, départ à 15 h à chaque lancement (heure non sauvegardée). Exe : `-hour 22` pour une session de mesure.
+- **Nuit** : `NightLights` dessine les lampadaires dans une carte de la ville lue par `GTA/Weathered` (une texture, pas de vraies lampes, donc pas
+  d'ombres) et éclaire les personnages ; 4 vrais faisceaux de phares pour la voiture conduite et les plus proches. Fenêtres allumées dans le shader.
 - `GTA/Weathered` (`Art/Shaders`) = URP Lit + usure calculée en mètres (monde pour la ville, objet pour les voitures et le mobilier).
   Une seule texture de bruit (`SurfaceNoise.png`) lue à trois échelles : grandes zones, taches, grain. Un mot-clé par surface :
   `PLASTER` (coulures, humidité, pied de mur sale, enduit tombé sur la brique), `BRICK` (teinte, relief et brillance tirés par brique),

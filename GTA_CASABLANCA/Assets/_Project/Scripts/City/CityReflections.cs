@@ -44,6 +44,11 @@ namespace GTA.City
 
         void Update()
         {
+            if (_sky != null && _lit != DayNight.Version && _pending < 0)
+            {
+                _lit = DayNight.Version; _pending = _sky.RenderProbe();      // the sky has changed: so has everything that mirrors it
+                _at = new Vector3(1e6f, 0f, 0f);
+            }
             if (_pending >= 0 && _sky.IsFinishedRendering(_pending))
             {
                 _pending = -1;
@@ -64,6 +69,8 @@ namespace GTA.City
             _last = _street.RenderProbe(); Redraws++;
         }
 
-        int _last;
+        int _last, _lit;
+        /// <summary>The state of the sky (DayNight.Version) being reflected.</summary>
+        public int SkyVersion => _lit;
     }
 }
