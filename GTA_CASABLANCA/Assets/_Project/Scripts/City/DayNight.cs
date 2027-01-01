@@ -17,11 +17,13 @@ namespace GTA.City
         public Texture2DArray panoramas;
         public TextAsset data;
         [Tooltip("Real minutes for 24 hours of game")] public float dayMinutes = 48f;
+        [Tooltip("Half width of a shadow's edge per metre between what casts it and where it falls (true sun: 0.0047)")] public float shadowSoftness = 0.016f;
         [Range(0f, 24f)] public float editorHour = StartHour;
 
         static readonly int Panos = Shader.PropertyToID("_SkyPanoramas"), Mix = Shader.PropertyToID("_SkyMix"), Sun = Shader.PropertyToID("_SkySun"),
             Disc = Shader.PropertyToID("_SkyDisc"), MoonDisc = Shader.PropertyToID("_SkyMoon"), Lit = Shader.PropertyToID("_SkyCloudLit"),
-            Shade = Shader.PropertyToID("_SkyCloudShade"), Haze = Shader.PropertyToID("_SkyHaze"), NightId = Shader.PropertyToID("_NightLight");
+            Shade = Shader.PropertyToID("_SkyCloudShade"), Haze = Shader.PropertyToID("_SkyHaze"), NightId = Shader.PropertyToID("_NightLight"),
+            Softness = Shader.PropertyToID("_ShadowSoftness");
 
         /// <summary>Hour of the session, 0 to 24; kept when going back to the menu.</summary>
         public static float Hour { get => _hour; set => _hour = Mathf.Repeat(value, 24f); }
@@ -68,6 +70,7 @@ namespace GTA.City
             bool isMoon = e < -2f; Color c = isMoon ? moon : day; float power = Mathf.Max(c.maxColorComponent, 0.0001f);
             sun.transform.rotation = Quaternion.LookRotation(isMoon ? to : -to);
             c /= power; c.a = 1f; sun.color = c.gamma; sun.intensity = power; sun.useColorTemperature = false;
+            Shader.SetGlobalFloat(Softness, shadowSoftness);
 
             var ambient = _cycle.Ambient(to);
             RenderSettings.sun = sun; RenderSettings.skybox = sky;

@@ -41,6 +41,7 @@ namespace GTA.Editor
             var sun = RenderSettings.sun;
             if (sun == null) foreach (var l in Object.FindObjectsByType<Light>()) if (l.type == LightType.Directional) sun = l;
             sun.shadows = LightShadows.Soft; sun.shadowStrength = 0.94f;
+            sun.shadowNearPlane = 200f;                                 // keeps the true distance of the towers that shade the street from afar
             RenderSettings.reflectionIntensity = 1f;
             T One<T>(string n) where T : Component { var c = Object.FindAnyObjectByType<T>(); return c != null ? c : new GameObject(n).AddComponent<T>(); }
             One<CityReflections>("Reflections");
@@ -169,6 +170,8 @@ namespace GTA.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
             Occlusion($"{dir}/PC_Renderer.asset", true, 1.2f, 0.6f, 1); Occlusion($"{dir}/Ultra_Renderer.asset", false, 1.4f, 0.7f, 0);
 
+            SoftShadows($"{dir}/PC_Renderer.asset"); SoftShadows($"{dir}/Ultra_Renderer.asset");
+
             var qs = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/QualitySettings.asset")[0]);
             var levels = qs.FindProperty("m_QualitySettings");
             if (levels.arraySize < 3) levels.InsertArrayElementAtIndex(levels.arraySize - 1);       // a copy of the PC level
@@ -197,11 +200,32 @@ namespace GTA.Editor
             a.renderScale = scale; a.shadowDistance = distance; a.shadowCascadeCount = cascades; a.supportsHDR = true;
             var so = new SerializedObject(a);
             so.FindProperty("m_MainLightShadowmapResolution").intValue = shadowMap;
-            so.FindProperty("m_SoftShadowsSupported").boolValue = soft;
+            so.FindProperty("m_SoftShadowsSupported").boolValue = soft; so.FindProperty("m_SoftShadowQuality").intValue = cascades == 4 ? 3 : 2;      // Ultra: finer penumbra
             so.FindProperty("m_ReflectionProbeBlending").boolValue = true;
             so.FindProperty("m_ReflectionProbeBoxProjection").boolValue = false;
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(a);
+        }
+
+        /// <summary>URP's Screen Space Shadows feature with our own penumbra shader (SoftSunShadows). The class is internal to URP, hence by name.</summary>
+        static void SoftShadows(string renderer)
+        {
+            var data = AssetDatabase.LoadAssetAtPath<ScriptableRendererData>(renderer);
+            ScriptableRendererFeature feature = null;
+            foreach (var f in data.rendererFeatures) if (f != null && f.GetType().Name == "ScreenSpaceShadows") feature = f;
+            if (feature == null)
+            {
+                var type = typeof(ScriptableRendererFeature).Assembly.GetType("UnityEngine.Rendering.Universal.ScreenSpaceShadows", true);
+                feature = (ScriptableRendererFeature)ScriptableObject.CreateInstance(type); feature.name = "ScreenSpaceShadows";
+                AssetDatabase.AddObjectToAsset(feature, data);
+                AssetDatabase.TryGetGUIDAndLocalFileIdentifier(feature, out _, out long id);
+                var so = new SerializedObject(data); var list = so.FindProperty("m_RendererFeatures"); var map = so.FindProperty("m_RendererFeatureMap");
+                int n = list.arraySize; list.arraySize = n + 1; list.GetArrayElementAtIndex(n).objectReferenceValue = feature;
+                map.arraySize = n + 1; map.GetArrayElementAtIndex(n).longValue = id;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+            var s = new SerializedObject(feature); s.FindProperty("m_Shader").objectReferenceValue = Shader.Find("Hidden/GTA/Soft Sun Shadows"); s.ApplyModifiedPropertiesWithoutUndo();
+            feature.Create(); EditorUtility.SetDirty(feature); EditorUtility.SetDirty(data); data.SetDirty();
         }
 
         static void Occlusion(string renderer, bool half, float intensity, float radius, int blur)

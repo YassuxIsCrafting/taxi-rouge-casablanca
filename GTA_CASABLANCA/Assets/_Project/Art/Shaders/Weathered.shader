@@ -47,7 +47,7 @@ Shader "GTA/Weathered"
             #pragma vertex WeatheredVertex
             #pragma fragment WeatheredFragment
 
-            #pragma shader_feature_local_fragment _SURF_PLASTER _SURF_BRICK _SURF_STONE _SURF_PAVING _SURF_ASPHALT _SURF_MARKING _SURF_PAINT _SURF_PLAIN _SURF_ASHLAR _SURF_LEATHER _SURF_GLASS
+            #pragma shader_feature_local_fragment _SURF_PLASTER _SURF_BRICK _SURF_STONE _SURF_PAVING _SURF_ASPHALT _SURF_MARKING _SURF_PAINT _SURF_PLAIN _SURF_ASHLAR _SURF_LEATHER _SURF_GLASS _SURF_LEAF
             #pragma shader_feature_local_fragment _FOLIAGE
             #pragma shader_feature_local _NORMALMAP
             #pragma shader_feature_local_fragment _EMISSION
@@ -104,6 +104,9 @@ Shader "GTA/Weathered"
                 data.normalWS = normalize(data.normalWS - slope);
                 InitializeBakedGIData(input, data);
                 half4 color = UniversalFragmentPBR(data, surface);
+                #if defined(_SURF_LEAF)
+                color.rgb += SunThrough(surface.albedo, input.positionWS, normalize(input.normalWS), data.viewDirectionWS);
+                #endif
                 color.rgb = MixFog(color.rgb, data.fogCoord);
                 return half4(color.rgb, 1);
             }

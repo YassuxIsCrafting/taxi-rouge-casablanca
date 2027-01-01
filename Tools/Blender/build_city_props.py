@@ -78,11 +78,18 @@ class Builder:
             p = V(root) + d * length * t + V((0, 0, -droop * length * t * t))
             w = width * math.sin(math.pi * min(1.0, t * 1.15 + 0.08)) * (1 - 0.3 * t)
             pts.append((p + side * w, p - side * w))
+        uv = self.bm.loops.layers.uv.verify(); along = {}          # across the blade, metres from the root (stem and ribs are drawn by the shader)
         for back in (False, True):  # separate vertices for the back face so both sides render
             left = [self.bm.verts.new(a) for a, _ in pts]; right = [self.bm.verts.new(c) for _, c in pts]
+            mid = [self.bm.verts.new((a + c) / 2) for a, c in pts]             # the stem runs along these
+            for i in range(segs + 1): along[left[i]] = (0.0, length * i / segs); along[right[i]] = (1.0, length * i / segs); along[mid[i]] = (0.5, length * i / segs)
             for i in range(segs):
-                if back: self.bm.faces.new((left[i + 1], right[i + 1], right[i], left[i]))
-                else: self.bm.faces.new((left[i], right[i], right[i + 1], left[i + 1]))
+                for a, c in ((left, mid), (mid, right)):
+                    if back: self.bm.faces.new((a[i + 1], c[i + 1], c[i], a[i]))
+                    else: self.bm.faces.new((a[i], c[i], c[i + 1], a[i + 1]))
+        for f in self.bm.faces:
+            if f not in before:
+                for l in f.loops: l[uv].uv = along[l.vert]
         self._tag(before, m)
     def finish(self, smooth=False):
         me = bpy.data.meshes.new(self.name)

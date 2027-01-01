@@ -14,7 +14,7 @@ namespace GTA.Editor
     /// </summary>
     public static class WeatheredSetup
     {
-        public enum Surf { Plaster, Brick, Stone, Paving, Asphalt, Marking, Paint, Plain, Ashlar, Leather, Glass }
+        public enum Surf { Plaster, Brick, Stone, Paving, Asphalt, Marking, Paint, Plain, Ashlar, Leather, Glass, Leaf }
 
         public const string ShaderName = "GTA/Weathered";
         const string NoisePath = ProjectSetup.Root + "/Art/Shaders/SurfaceNoise.png";
@@ -98,7 +98,7 @@ namespace GTA.Editor
                     if (copy == null) { copy = new Material(src); AssetDatabase.CreateAsset(copy, path); }
                     p.materials[i] = copy;
                 }
-                Set(p.materials[i], p.kind is PropKind.Fountain or PropKind.Mosque ? Surf.Stone : Surf.Plain); n++;
+                Set(p.materials[i], p.kind is PropKind.Fountain or PropKind.Mosque ? Surf.Stone : (p.kind is PropKind.Palm or PropKind.Ficus) && i == 1 ? Surf.Leaf : Surf.Plain); n++;
                 if (p.kind == PropKind.Ficus && i == 1) p.materials[i].EnableKeyword("_FOLIAGE");      // the street trees’ leaves open up in front of the camera
             }
             return n;

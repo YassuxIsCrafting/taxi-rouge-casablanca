@@ -282,6 +282,73 @@ half3 WindowLight(float2 cell, float2 p, half3 inside, half pane, half floor0)
     return room * (on * pane * (0.22 + 0.5 * h.y) * saturate(0.35 + 7 * dot(inside, 0.333)) * (0.55 + 0.9 * Noise(p / 2.7 + h.xy).r));      // what the pane shows, unevenly lit
 }
 
+#if defined(_SURF_LEAF)
+static half gThin;      // how much light the leaf lets through here: 1 in the blade, little in the ribs, none in the woody stem
+
+half Rib(float d, float halfWidth, float px) { return (1 - smoothstep(halfWidth, halfWidth + px, d)) * saturate(halfWidth * 2.5 / px); }
+
+// One leaf: x across (-1..1), y along in metres, ribs every "pitch" metres leaning towards the tip
+void Blade(inout Wear s, float x, float y, float halfWidth, float stem, float pitch, float2 px)
+{
+    float across = abs(x) * halfWidth;
+    half wood = Rib(across, stem, px.x);
+    float r = (y - across * 0.8) / pitch;
+    half rib = Rib(abs(frac(r) - 0.5) * pitch, pitch * 0.07, px.y) * (1 - wood);
+    s.albedo = lerp(s.albedo * (1 - rib * 0.25), half3(0.23, 0.13, 0.06), wood);
+    gThin = (1 - wood * 0.97) * (1 - rib * 0.72);
+}
+
+void Leaf(inout Wear s, float3 q, half3 n, float2 uv)
+{
+    #if defined(_FOLIAGE)       // street trees: the crown is a solid shape, covered with leaves
+        half3 a = abs(n);
+        float2 p = a.y > 0.6 ? q.xz : a.x > a.z ? q.zy : q.xy;
+        float2 px = max(fwidth(p), 0.0015);
+        half detail = saturate(1.6 - max(px.x, px.y) * 14);
+        half3 base = s.albedo; half thin = 0.16, best = -1;
+        for (int k = 0; k < 3; k++)                                 // three layers of leaves over one another
+        {
+            float2 g = p / 0.30 + k * float2(0.37, 0.61), cell = floor(g);
+            half3 h = Hash3(cell + k * 31.7);
+            float2 f = (g - cell - 0.5) * 0.30; float c, t; sincos(h.x * 6.28, t, c);
+            f = float2(f.x * c - f.y * t, f.x * t + f.y * c);
+            float y = f.y / 0.145, w = 0.062 * (1 - y * y) * (1 - 0.25 * y);       // pointed oval
+            if (abs(y) < 1 && abs(f.x) < w && h.y > best)
+            {
+                best = h.y; s.albedo = base * (0.75 + 0.6 * h.z);
+                Blade(s, f.x / w, f.y, w, 0.004, 0.030, px);
+                thin = gThin * (0.45 + 0.55 * h.y);
+            }
+        }
+        if (best < 0) s.albedo = base * 0.45;                       // between them, the inside of the crown
+        gThin = lerp(0.42, thin, detail); s.albedo = lerp(base * 0.85, s.albedo, detail);
+    #else                       // palm: uv = across, metres from the heart
+        float x = uv.x * 2 - 1, halfWidth = 0.5 * sin(PI * min(1, uv.y / 3.6 * 1.15 + 0.08)) + 0.03;
+        Blade(s, x, uv.y, halfWidth, 0.035 * (1 - uv.y / 5), 0.13, max(float2(fwidth(uv.x) * 2 * halfWidth, fwidth(uv.y)), 0.002));
+    #endif
+    s.smooth = 0.28;
+}
+
+/// Sun coming through the leaves, seen from their shaded side.
+half3 SunThrough(half3 albedo, float3 posWS, half3 n, half3 eye)
+{
+    float3 sun = _MainLightPosition.xyz; half behind = saturate(dot(-eye, sun));
+    #if defined(_FOLIAGE)
+        half back = saturate(0.35 - dot(n, sun)) * (0.25 + 0.75 * pow(1 - saturate(dot(n, eye)), 2)); float clear = 5;     // brightest on the thin rim of the crown
+    #else
+        half back = saturate(-dot(n, sun)); float clear = 0.4;
+    #endif
+    half lit = 1;
+    #if defined(_MAIN_LIGHT_SHADOWS) || defined(_MAIN_LIGHT_SHADOWS_CASCADE) || defined(_MAIN_LIGHT_SHADOWS_SCREEN)
+        float3 q = posWS + sun * clear;                             // past the leaf or the crown: only what stands beyond shades it
+        half c = ComputeCascadeIndex(q);
+        if (c < 4) lit = SAMPLE_TEXTURE2D_SHADOW(_MainLightShadowmapTexture, sampler_LinearClampCompare, mul(_MainLightWorldToShadow[c], float4(q, 1)).xyz);
+    #endif
+    half3 tint = albedo * half3(1.15, 1.25, 0.35);                  // green and yellow pass, blue is absorbed
+    return _MainLightColor.rgb * tint * (gThin * back * lit * (0.75 + 2.2 * pow(behind, 4)));
+}
+#endif
+
 /// Changes albedo / smoothness in place and returns the slope of the relief in world space.
 half3 Weather(inout SurfaceData sd, float3 posWS, half3 nWS, half3 eyeWS, float2 uv, half baked)
 {
@@ -315,7 +382,7 @@ half3 Weather(inout SurfaceData sd, float3 posWS, half3 nWS, half3 eyeWS, float2
     Asphalt(s, p);
 #elif defined(_SURF_MARKING)
     Marking(s, p);
-#elif defined(_SURF_PAINT) || defined(_SURF_PLAIN) || defined(_SURF_LEATHER) || defined(_SURF_GLASS)
+#elif defined(_SURF_PAINT) || defined(_SURF_PLAIN) || defined(_SURF_LEATHER) || defined(_SURF_GLASS) || defined(_SURF_LEAF)
     float3 q = mul(GetWorldToObjectMatrix(), float4(posWS, 1)).xyz;
     float4x4 o2w = GetObjectToWorldMatrix();
     q *= float3(length(o2w._m00_m10_m20), length(o2w._m01_m11_m21), length(o2w._m02_m12_m22));
@@ -326,6 +393,8 @@ half3 Weather(inout SurfaceData sd, float3 posWS, half3 nWS, half3 eyeWS, float2
         Leather(s, q, n);
     #elif defined(_SURF_GLASS)
         Glass(s, q);
+    #elif defined(_SURF_LEAF)
+        Leaf(s, q + dot(o2w._m03_m23, float2(0.37, 0.61)), n, uv);
     #else
         Plain(s, q + dot(o2w._m03_m23, float2(0.37, 0.61)), n);     // each tree or bench has its own pattern
     #endif

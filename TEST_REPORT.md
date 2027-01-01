@@ -410,3 +410,28 @@ Options → Définition : 720p, 900p, 1080p (par défaut) ou Écran. Exe local n
 
 Défaut trouvé à la mesure et corrigé : avec `-definition` au lancement, la réduction s'appliquait deux fois. Ce cas n'a pas de test automatique, il se
 vérifie dans le journal (`drawn=`).
+
+## Ombres douces et feuilles à contre-jour — 1er janvier 2027 (exe local non publié)
+
+| # | Contrôle | Résultat | Preuve |
+|---|---|---|---|
+| 119 | Ombre d'une tour d'essai : bord flou sur 0,10 à 0,13 m au pied, 0,75 à 0,85 m à 38 m, largeur juste (3,8 à 3,9 m pour 4 m) | ✅ | `SoftShadowPlayTests` : Moyen et Ultra, pleine définition et 0,6 |
+| 120 | Feuilles de palmier et d'arbre : soleil à travers, tige et nervures sombres | ✅ | captures à contre-jour, `SoftLightTests` |
+| 121 | Tours du Quartier des affaires à 15 h 30 et 16 h 54, nuit, qualité Bas | ✅ | captures |
+| 122 | EditMode 53 / 53, PlayMode 35 / 35 | ✅ | Test Runner |
+| 123 | Dans l'exe, ombres du joueur et des troncs présentes, façades justes | ✅ | captures, 0 exception |
+
+Images/s (PC sur secteur, 16 h 30, 1080p, distance Moyen, joueur immobile ; trois relevés de 10 s, le premier pendant le chargement) :
+
+| Qualité | Avant | Après |
+|---|---|---|
+| Moyen, 1re série | 22, 59, 57 | 33, 44, 45 |
+| Moyen, 2e série | 44, 60, 60 | 35, 46, 45 |
+| Ultra | 35, 42, 45 | 32, 40, 40 |
+| Bas (ombres simples) | non remesuré | 52, 60, 60 |
+
+⚠️ En Moyen, les ombres douces coûtent environ un quart des images par seconde, peut-être plus : 60 est le plafond du jeu.
+
+Défaut trouvé dans l'exe et corrigé : sous la pleine définition, les ombres du joueur et des troncs disparaissaient et des façades devenaient sombres
+(`_ScreenParams` au lieu de `_ScaledScreenParams`). Le test 119 échoue si on remet le défaut.
+Limites : pas de canal dans la ville, les tours portent leur ombre sur les rues et les places. En Bas, les ombres restent simples.

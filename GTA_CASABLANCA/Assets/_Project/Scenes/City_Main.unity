@@ -15,7 +15,7 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.9125758, g: 1.0104274, b: 1.0732813, a: 1}
+  m_FogColor: {r: 0.8542604, g: 0.94525486, b: 1.0015457, a: 1}
   m_FogMode: 3
   m_FogDensity: 0.00072
   m_LinearFogStart: 600
@@ -594,8 +594,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 1, g: 0.91753167, b: 0.79737896, a: 0.24418283}
-  m_Intensity: 4.095292
+  m_Color: {r: 1, g: 0.9171735, b: 0.7964645, a: 1}
+  m_Intensity: 3.4696918
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -607,7 +607,7 @@ Light:
     m_Strength: 0.94
     m_Bias: 0.05
     m_NormalBias: 0.4
-    m_NearPlane: 0.2
+    m_NearPlane: 200
     m_CullingMatrixOverride:
       e00: 1
       e01: 0
@@ -1179,6 +1179,7 @@ MonoBehaviour:
   panoramas: {fileID: 18700000, guid: fcaa74d251db4bc4486a6e1a59e179da, type: 3}
   data: {fileID: 4900000, guid: e0e79f4b9339a144fb976a90de368344, type: 3}
   dayMinutes: 48
+  shadowSoftness: 0.016
   editorHour: 15
 --- !u!4 &1264312297
 Transform:

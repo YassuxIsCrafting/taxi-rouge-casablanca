@@ -233,6 +233,9 @@ Tags : `Vehicle NPC Police Interactable SpawnPoint Sector` (+ `Player`, `MainCam
   Une seule texture de bruit (`SurfaceNoise.png`) lue à trois échelles : grandes zones, taches, grain. Un mot-clé par surface :
   `PLASTER` (coulures, humidité, pied de mur sale, enduit tombé sur la brique), `BRICK` (teinte, relief et brillance tirés par brique),
   `STONE`, `PAVING` (dalle par dalle), `ASPHALT`, `MARKING`, `PAINT` (peinture passée, poussière basse), `PLAIN` (mobilier).
+- **Ombres douces** (Moyen et Ultra) : `SoftSunShadows.shader` remplace celui de la passe « Screen Space Shadows » d'URP. Il cherche ce qui cache le
+  soleil puis floute selon la distance (`DayNight.shadowSoftness`, 2,5 m au plus). Dans ce shader, toujours `_ScaledScreenParams`.
+- **Feuilles** : mot-clé `LEAF` de `GTA/Weathered` (limbe, tige, nervures, soleil à travers) ; les UV viennent de `build_city_props.py`.
 - `*_Mask.png` des façades : R métal (vitres), G mur nu, B toile des stores, A brillance.
 - Relief : `MeshSink.Opening` renfonce fenêtres, portes et vitrines (12 à 32 cm, table `FacadeAtlas.Opening`) ; `Relief()` creuse les joints
   dans le shader ; `ASHLAR` = pierre de taille. `LEATHER` et `GLASS` : cuir et vitres. La rugosité de chaque matière est dans les tables de `WeatheredSetup`.

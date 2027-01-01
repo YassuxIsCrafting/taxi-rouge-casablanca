@@ -33,6 +33,10 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 - Ciel HDRI calculé, source unique du soleil, de la lune, de l'ambiance, de la brume et des reflets ; lampadaires, phares et fenêtres la nuit.
 - Suite possible : heure sauvegardée, lampes du taxi Meshy (pas de matériau de phare séparé), trafic et passants plus rares la nuit.
 
+## Ombres douces et feuilles translucides ✅ (2027-01-01)
+- Ombres nettes au pied, floues au loin ; feuilles traversées par le soleil, nervures visibles.
+- Suite possible : alléger les ombres en Moyen (environ un quart des images par seconde).
+
 ## GPS ✅ (2026-12-19)
 - Itinéraire par les rues sur la mini-carte, distance restante, tarif et chrono sur le trajet réel. Dans la version 0.2.0.
 
