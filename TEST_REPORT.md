@@ -377,5 +377,14 @@ Fluidité, exe local non publié (1 180 Mo), 2880 × 1827, distance Moyen, joueu
 | 0.3.0, à la fin | Moyen | fixe | 24, 24, 24 |
 | Seconde série, 0.3.0 puis jour-nuit | Moyen | fixe / 15 h | 31, 30, 27 / 17, 25, 25 |
 
-⚠️ Mesure non concluante : ce jour-là, le même PC faisait tourner la 0.3.0 à 19-30 images/s contre 60 la veille (cause non trouvée). Le jour-nuit est du même
-ordre que la 0.3.0, peut-être un peu plus lent de jour ; à remesurer quand la 0.3.0 retrouvera ses 60. Aucune exception dans les six journaux de la première série.
+Cause de l'écart avec les 60 images/s de la veille : la **définition**. La veille, les exe tournaient en 1280 × 720 ; ici en 2880 × 1827 (5,7 fois plus
+de pixels). Remesuré après avoir fermé Caméra, Edge et Teams, qualité Moyen, distance Moyen :
+
+| Version | Heure | 2880 × 1827 | 1280 × 720 |
+|---|---|---|---|
+| 0.3.0 | fixe | 31, 32, 32 puis 31, 31, 29 | 57, 60, 60 |
+| Jour-nuit | 15 h | 24, 32, 32 puis 20, 28, 27 | 46, 60, 60 |
+| Jour-nuit | 22 h | 26, 36, 35 | 46, 60, 60 |
+
+✅ Le jour-nuit tourne comme la 0.3.0 (60 est le plafond du jeu, un petit écart en 1280 × 720 ne se verrait pas). ⚠️ Sur un écran très défini, les deux
+versions restent vers 30 images/s en Moyen : il manque un réglage de définition dans les Options.
