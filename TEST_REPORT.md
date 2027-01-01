@@ -364,3 +364,18 @@ médina. Images par seconde non remesurées sur ce build.
 | 115 | PlayMode | ✅ 30 / 30 | Test Runner |
 
 Limites : les lampadaires ne font pas d'ombres ; les phares du taxi éclairent la route mais leur verre ne brille pas ; l'heure n'est pas sauvegardée.
+
+Fluidité, exe local non publié (1 180 Mo), 2880 × 1827, distance Moyen, joueur immobile sur la grande place. Trois relevés de 10 s, le premier pendant le chargement :
+
+| Version | Qualité | Heure | Images/s |
+|---|---|---|---|
+| 0.3.0, au début | Moyen | fixe | 15, 19, 19 |
+| Jour-nuit | Moyen | 15 h | 11, 17, 20 |
+| Jour-nuit | Moyen | 22 h | 11, 24, 24 |
+| Jour-nuit | Bas | 22 h | 44, 49, 49 |
+| Jour-nuit | Ultra | 22 h | 10, 19, 17 |
+| 0.3.0, à la fin | Moyen | fixe | 24, 24, 24 |
+| Seconde série, 0.3.0 puis jour-nuit | Moyen | fixe / 15 h | 31, 30, 27 / 17, 25, 25 |
+
+⚠️ Mesure non concluante : ce jour-là, le même PC faisait tourner la 0.3.0 à 19-30 images/s contre 60 la veille (cause non trouvée). Le jour-nuit est du même
+ordre que la 0.3.0, peut-être un peu plus lent de jour ; à remesurer quand la 0.3.0 retrouvera ses 60. Aucune exception dans les six journaux de la première série.
