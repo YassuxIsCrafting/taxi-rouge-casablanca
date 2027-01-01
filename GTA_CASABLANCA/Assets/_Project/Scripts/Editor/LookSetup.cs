@@ -50,6 +50,17 @@ namespace GTA.Editor
             day.enabled = false; day.enabled = true; EditorUtility.SetDirty(day);
             var night = One<NightLights>("Night Lights");
             night.config = AssetDatabase.LoadAssetAtPath<CityConfig>(CitySetup.ConfigPath); night.enabled = false; night.enabled = true; EditorUtility.SetDirty(night);
+            var fx = One<StreetParticles>("Street Particles");
+            fx.config = night.config; fx.dust = ParticleMaterial("TyreDust", "GTA/Tyre Dust"); fx.leaf = ParticleMaterial("BlownLeaf", "GTA/Blown Leaf"); EditorUtility.SetDirty(fx);
+        }
+
+        static Material ParticleMaterial(string name, string shader)
+        {
+            string path = "Assets/_Project/Art/City/Materials/" + name + ".mat"; var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null) { m = new Material(Shader.Find(shader)); AssetDatabase.CreateAsset(m, path); }
+            m.shader = Shader.Find(shader); m.enableInstancing = name == "BlownLeaf";
+            if (m.HasProperty("_SurfaceNoise")) m.SetTexture("_SurfaceNoise", AssetDatabase.LoadAssetAtPath<Texture2D>(WeatheredSetup.NoisePath));
+            EditorUtility.SetDirty(m); return m;
         }
 
         // ---------------------------------------------------------------- sky

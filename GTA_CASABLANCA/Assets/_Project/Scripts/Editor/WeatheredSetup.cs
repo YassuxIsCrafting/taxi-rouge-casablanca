@@ -17,7 +17,7 @@ namespace GTA.Editor
         public enum Surf { Plaster, Brick, Stone, Paving, Asphalt, Marking, Paint, Plain, Ashlar, Leather, Glass, Leaf }
 
         public const string ShaderName = "GTA/Weathered";
-        const string NoisePath = ProjectSetup.Root + "/Art/Shaders/SurfaceNoise.png";
+        public const string NoisePath = ProjectSetup.Root + "/Art/Shaders/SurfaceNoise.png";
         const string CityMats = ProjectSetup.Root + "/Art/City/Materials/";
 
         /// <summary>Smoothness of each material, from matt (0) to mirror (1): earth and render stay matt, worn stone is satin. 1 = a texture decides.</summary>

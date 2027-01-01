@@ -37,6 +37,10 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 - Ombres nettes au pied, floues au loin ; feuilles traversées par le soleil, nervures visibles.
 - Suite possible : alléger les ombres en Moyen (environ un quart des images par seconde).
 
+## Particules ✅ (2027-01-01)
+- Poussière derrière les pneus, feuilles emportées par le vent et les voitures.
+- Suite possible : traces de pneus, feuilles arrêtées par les murs.
+
 ## GPS ✅ (2026-12-19)
 - Itinéraire par les rues sur la mini-carte, distance restante, tarif et chrono sur le trajet réel. Dans la version 0.2.0.
 

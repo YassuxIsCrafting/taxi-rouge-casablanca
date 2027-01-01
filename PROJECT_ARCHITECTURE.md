@@ -236,6 +236,9 @@ Tags : `Vehicle NPC Police Interactable SpawnPoint Sector` (+ `Player`, `MainCam
 - **Ombres douces** (Moyen et Ultra) : `SoftSunShadows.shader` remplace celui de la passe « Screen Space Shadows » d'URP. Il cherche ce qui cache le
   soleil puis floute selon la distance (`DayNight.shadowSoftness`, 2,5 m au plus). Dans ce shader, toujours `_ScaledScreenParams`.
 - **Feuilles** : mot-clé `LEAF` de `GTA/Weathered` (limbe, tige, nervures, soleil à travers) ; les UV viennent de `build_city_props.py`.
+- **Particules** : `StreetParticles` (un seul pour la ville). Poussière : un ParticleSystem partagé, jusqu'à 70 m, selon la vitesse, le glissement des
+  pneus et le sol (`CityGround.At`, sans raycast). Feuilles : 130 / 260 / 400 selon la qualité, autour des palmiers et arbres proches, poussées par
+  `Wind` et les voitures, dessinées en un appel. Shaders `TyreDust` et `BlownLeaf`, motifs calculés, aucune image ajoutée.
 - `*_Mask.png` des façades : R métal (vitres), G mur nu, B toile des stores, A brillance.
 - Relief : `MeshSink.Opening` renfonce fenêtres, portes et vitrines (12 à 32 cm, table `FacadeAtlas.Opening`) ; `Relief()` creuse les joints
   dans le shader ; `ASHLAR` = pierre de taille. `LEATHER` et `GLASS` : cuir et vitres. La rugosité de chaque matière est dans les tables de `WeatheredSetup`.

@@ -57,6 +57,7 @@ namespace GTA.Vehicles
         float _upsideDownTime, _settledTime;
         readonly bool[] _grounded = new bool[4];
         readonly float[] _compression = new float[4];
+        readonly float[] _slide = new float[4];
 
         public VehicleCategory Category => category;
         public float HalfLength => halfLength;
@@ -69,6 +70,14 @@ namespace GTA.Vehicles
         public float ForwardSpeed => _rb != null ? Vector3.Dot(_rb.linearVelocity, transform.forward) : 0f;
         public float Speed => _rb != null ? _rb.linearVelocity.magnitude : 0f;
         public int GroundedWheels { get { int n = 0; foreach (var g in _grounded) if (g) n++; return n; } }
+        /// <summary>Where a wheel (FL, FR, RL, RR) touches the ground; false in the air. Cars moved by the traffic always touch.</summary>
+        public bool WheelOnGround(int i, out Vector3 foot)
+        {
+            foot = transform.TransformPoint(new Vector3(wheels[i].x, 0f, wheels[i].z));
+            return _rb.isKinematic || _grounded[i];
+        }
+        /// <summary>How fast the tyre rubs over the ground instead of rolling (m/s).</summary>
+        public float WheelSlide(int i) => _rb.isKinematic ? 0f : _slide[i];
         public bool IsParked => _rb != null && _rb.isKinematic;
         /// <summary>Driven by the traffic (set by its driver): it has its lights on at night.</summary>
         public bool InTraffic { get; set; }
@@ -165,7 +174,7 @@ namespace GTA.Vehicles
                 Vector3 origin = transform.TransformPoint(wheels[i]);
                 float maxDist = restLength + wheelRadius;
                 _grounded[i] = Physics.Raycast(origin, -up, out var hit, maxDist, groundMask, QueryTriggerInteraction.Ignore);
-                if (!_grounded[i]) { _compression[i] = 0f; continue; }
+                if (!_grounded[i]) { _compression[i] = 0f; _slide[i] = 0f; continue; }
 
                 // suspension
                 float compression = maxDist - hit.distance;
@@ -189,6 +198,7 @@ namespace GTA.Vehicles
                 // longitudinal: drive, brakes, rolling resistance
                 float longitudinal = drive * engineForce / wheels.Length;
                 float b = brake + (!front && _handbrake ? 1f : 0f);
+                _slide[i] = Mathf.Abs(vLat) + Mathf.Abs(vLong) * (!front && _handbrake ? 0.7f : 0.3f * Mathf.InverseLerp(0.7f, 1f, brake));
                 // brakes oppose the rolling direction, never more than what stops the wheel this step
                 if (b > 0f) longitudinal -= Mathf.Sign(vLong) * Mathf.Min(brakeForce / wheels.Length * b, Mathf.Abs(vLong) * massPerWheel / dt * 0.5f);
                 longitudinal -= vLong * (rollingResistance + (Mathf.Abs(_throttle) < 0.01f ? coastDrag : 0f)) * massPerWheel;

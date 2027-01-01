@@ -75,7 +75,7 @@ namespace GTA.City
 
         void LateUpdate()
         {
-            if (_beams == null) return;
+            if (_beams == null || _beams.Length == 0) return;      // empty for a frame in the editor, after a compilation
             if (Time.time >= _nextPeople) { _nextPeople = Time.time + 0.12f; LightPeople(); }
             bool night = DayNight.Night > 0.25f;
             if (Time.time >= _next || !night) { _next = Time.time + 0.4f; Choose(night); }

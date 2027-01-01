@@ -435,3 +435,28 @@ Images/s (PC sur secteur, 16 h 30, 1080p, distance Moyen, joueur immobile ; troi
 Défaut trouvé dans l'exe et corrigé : sous la pleine définition, les ombres du joueur et des troncs disparaissaient et des façades devenaient sombres
 (`_ScreenParams` au lieu de `_ScaledScreenParams`). Le test 119 échoue si on remet le défaut.
 Limites : pas de canal dans la ville, les tours portent leur ombre sur les rues et les places. En Bas, les ombres restent simples.
+
+## Particules : poussière des pneus et feuilles emportées — 1er janvier 2027 (exe local non publié)
+
+| # | Contrôle | Résultat | Preuve |
+|---|---|---|---|
+| 124 | La poussière naît aux roues, jamais devant la voiture | ✅ | `Tyres_RaiseDust_BehindTheCar_OnlyWhenItMoves` |
+| 125 | Chaussée, sable, dérapage, allure lente, nuit | ✅ | captures dans l'éditeur |
+| 126 | Feuilles autour des arbres, jamais sous le sol, emportées par une voiture | ✅ | `Leaves_LieAroundTheTrees_AndACarCarriesThemAway`, capture |
+| 127 | Sol trouvé sous chaque point : trottoir, chaussée, terre-plein | ✅ | `CityGroundTests` |
+| 128 | EditMode 55 / 55, PlayMode 37 / 37 | ✅ | Test Runner |
+| 129 | Feuilles visibles dans l'exe, 0 exception | ✅ | captures |
+
+Images/s (PC sur secteur, 16 h 30, 1080p, distance Moyen, joueur immobile ; trois relevés de 10 s, le premier pendant le chargement) :
+
+| Qualité | Avant | Après |
+|---|---|---|
+| Moyen, 1re série | 29, 35, 32 | 35, 40, 36 |
+| Moyen, 2e série | 27, 38, 36 | 26, 38, 35 |
+| Bas | 54, 60, 60 | 53, 60, 60 |
+
+✅ Pas d'écart mesurable. Le PC était plus lent que pour la mesure des ombres (35 au lieu de 45, même exe) : ne comparer que dans une même série.
+Calcul des particules : 0,13 ms par image dans l'éditeur. ⚠️ Images/s non mesurées en roulant dans la poussière.
+
+Défauts trouvés et corrigés : rotation des feuilles qui dérivait (erreur à chaque image) ; erreur de `NightLights` dans l'éditeur après une compilation.
+Limite : les feuilles ne connaissent pas les murs, une feuille portée par le vent peut en traverser un.
