@@ -112,7 +112,7 @@ namespace GTA.Editor
         }
 
         public const string GameTitle = "Taxi Rouge : Casablanca";
-        public const string Version = "0.3.0";
+        public const string Version = "0.4.0";
         public const string CreditsLong =
             "<b>Taxi Rouge : Casablanca</b> — démo " + Version + "\n\n" +
             "Ville fictive inspirée de Casablanca, générée par code.\n\n" +
