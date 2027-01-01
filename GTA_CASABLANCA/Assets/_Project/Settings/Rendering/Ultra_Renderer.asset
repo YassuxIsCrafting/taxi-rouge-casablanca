@@ -41,7 +41,8 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: 7833122117494664109}
   - {fileID: -2642827037588377067}
-  m_RendererFeatureMap: ad6b866f10d7b46c1532bfc5cfca52dbl
+  - {fileID: 942619135687272556}
+  m_RendererFeatureMap: ad6b866f10d7b46c1532bfc5cfca52db6c2820151cdb140dl
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
@@ -70,6 +71,24 @@ MonoBehaviour:
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 0
   m_TileOnlyMode: 0
+--- !u!114 &942619135687272556
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39c8b145df8d3fd4e847e83621c089e5, type: 3}
+  m_Name: AirLight
+  m_EditorClassIdentifier: GTA.City::GTA.City.AirLight
+  m_Active: 1
+  shader: {fileID: 4800000, guid: c75aad09a8069284a8ca0eadf957fecf, type: 3}
+  gaps: {fileID: 2800000, guid: 86c1d4c9dc44fde4db04fcd018be0328, type: 3}
+  divider: 2
+  steps: 28
+  reach: 200
 --- !u!114 &7833122117494664109
 MonoBehaviour:
   m_ObjectHideFlags: 1

@@ -1,7 +1,7 @@
 {
     "name": "GTA.City",
     "rootNamespace": "GTA.City",
-    "references": ["GTA.Core","GTA.World","GTA.Vehicles"],
+    "references": ["GTA.Core","GTA.World","GTA.Vehicles","Unity.RenderPipelines.Core.Runtime","Unity.RenderPipelines.Universal.Runtime"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

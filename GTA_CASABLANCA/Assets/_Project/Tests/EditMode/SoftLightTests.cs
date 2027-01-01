@@ -23,6 +23,19 @@ namespace GTA.Tests.EditMode
             Assert.AreEqual("Hidden/GTA/Soft Sun Shadows", ((Shader)so.FindProperty("m_Shader").objectReferenceValue).name);
         }
 
+        [TestCase("PC_Renderer")]
+        [TestCase("Ultra_Renderer")]
+        [TestCase("Mobile_Renderer")]
+        public void LightInTheAirIsInstalled(string renderer)
+        {
+            GTA.City.AirLight air = null;
+            foreach (var o in AssetDatabase.LoadAllAssetsAtPath(Rendering + renderer + ".asset")) if (o is GTA.City.AirLight a) air = a;
+            Assert.IsTrue(air != null && air.isActive); Assert.AreEqual("Hidden/GTA/Air Light", air.shader.name); Assert.IsNotNull(air.gaps);
+        }
+
+        [TestCase("Hidden/GTA/Air Light")]
+        [TestCase("GTA/Tyre Dust")]
+        [TestCase("GTA/Blown Leaf")]
         [TestCase("Hidden/GTA/Soft Sun Shadows")]
         [TestCase("GTA/Weathered")]
         public void ShaderHasNoError(string shader)

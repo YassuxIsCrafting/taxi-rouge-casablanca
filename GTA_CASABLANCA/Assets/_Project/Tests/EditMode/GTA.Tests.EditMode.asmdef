@@ -2,6 +2,8 @@
     "name": "GTA.Tests.EditMode",
     "rootNamespace": "GTA.Tests",
     "references": [
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
         "GTA.Core",
         "GTA.NPC",
         "GTA.Traffic",

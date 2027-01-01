@@ -460,3 +460,31 @@ Calcul des particules : 0,13 ms par image dans l'éditeur. ⚠️ Images/s non m
 
 Défauts trouvés et corrigés : rotation des feuilles qui dérivait (erreur à chaque image) ; erreur de `NightLights` dans l'éditeur après une compilation.
 Limite : les feuilles ne connaissent pas les murs, une feuille portée par le vent peut en traverser un.
+
+## Lumière dans l'air : rais de soleil et faisceaux des phares — 1er janvier 2027 (exe local non publié)
+
+| # | Contrôle | Résultat | Preuve |
+|---|---|---|---|
+| 130 | L'air brille au soleil, pas derrière un mur (3 qualités, définition 100 % et 60 %) | ✅ | `Sun_LightsTheAir_ExceptBehindAWall` |
+| 131 | Le faisceau part de la lampe, s'élargit, rien derrière elle, caché par un objet devant (3 qualités) | ✅ | `Beam_StartsAtTheLamp_Widens_AndHidesBehindThings` |
+| 132 | Deux faisceaux par voiture éclairée la nuit, aucun le jour | ✅ | `Everything_FollowsTheSky` |
+| 133 | Rais entre les tours, phares de face, de côté et de derrière ; Bas, Moyen, Ultra | ✅ | captures dans l'éditeur |
+| 134 | EditMode 61 / 61, PlayMode 46 / 46 | ✅ | Test Runner |
+| 135 | Exe : 0 exception (5 lancements), air plus lumineux au soleil bas | ✅ | journaux, captures avant / après |
+
+Images/s (PC sur secteur, 1080p, distance Moyen, joueur immobile ; trois relevés de 10 s, le premier pendant le chargement) :
+
+| Qualité, heure | Avant | Après |
+|---|---|---|
+| Moyen, 16 h 30, 1re série | 18, 30, 28 | 29, 32, 27 |
+| Moyen, 16 h 30, 2e série | 19, 33, 30 | 15, 28, 27 |
+| Moyen, 22 h | 14, 31, 32 | 14, 29, 30 |
+| Bas, 16 h 30 | 47, 59, 59 | 42, 56, 57 |
+| Ultra, 16 h 30 | 12, 23, 23 | 10, 21, 20 |
+
+Coût : environ 2 images/s en Bas, Moyen et Ultra (4 à 11 %). ⚠️ Le PC est plus lent que lors des séries précédentes, même avec l'ancien exe : ne comparer
+que dans une même série. ⚠️ Images/s non mesurées au volant ; faisceaux et rais entre les tours vus dans l'éditeur, pas dans l'exe.
+
+Essai corrigé : `Leaves_LieAroundTheTrees…` a échoué une fois sur la suite complète (aucune feuille posée à l'instant regardé) ; il attend maintenant qu'une
+feuille se pose, 10 s au plus.
+Limites : un objet placé dans un faisceau n'y découpe pas d'ombre ; 4 voitures à la fois ; les trouées de lumière sont un motif, pas les vrais nuages.

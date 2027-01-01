@@ -239,6 +239,9 @@ Tags : `Vehicle NPC Police Interactable SpawnPoint Sector` (+ `Player`, `MainCam
 - **Particules** : `StreetParticles` (un seul pour la ville). Poussière : un ParticleSystem partagé, jusqu'à 70 m, selon la vitesse, le glissement des
   pneus et le sol (`CityGround.At`, sans raycast). Feuilles : 130 / 260 / 400 selon la qualité, autour des palmiers et arbres proches, poussées par
   `Wind` et les voitures, dessinées en un appel. Shaders `TyreDust` et `BlownLeaf`, motifs calculés, aucune image ajoutée.
+- **Lumière dans l'air** : `AirLight` (ScriptableRendererFeature des 3 renderers, posé par `LookSetup.Air`) et `AirLight.shader`. Petite image (1/4, 1/3, 1/2
+  selon la qualité) : rayon suivi jusqu'à la profondeur, carte d'ombres du soleil (10 / 16 / 28 points), cônes des phares ; lissage, puis ajout avant le
+  post-traitement. `DayNight` donne la couleur, `NightLights` les lampes (8 au plus).
 - `*_Mask.png` des façades : R métal (vitres), G mur nu, B toile des stores, A brillance.
 - Relief : `MeshSink.Opening` renfonce fenêtres, portes et vitrines (12 à 32 cm, table `FacadeAtlas.Opening`) ; `Relief()` creuse les joints
   dans le shader ; `ASHLAR` = pierre de taille. `LEATHER` et `GLASS` : cuir et vitres. La rugosité de chaque matière est dans les tables de `WeatheredSetup`.

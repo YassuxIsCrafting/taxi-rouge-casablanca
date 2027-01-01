@@ -41,6 +41,10 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 - Poussière derrière les pneus, feuilles emportées par le vent et les voitures.
 - Suite possible : traces de pneus, feuilles arrêtées par les murs.
 
+## Lumière dans l'air ✅ (2027-01-01)
+- Rais de soleil coupés par les immeubles, faisceaux des phares la nuit.
+- Suite possible : halo des lampadaires.
+
 ## GPS ✅ (2026-12-19)
 - Itinéraire par les rues sur la mini-carte, distance restante, tarif et chrono sur le trajet réel. Dans la version 0.2.0.
 

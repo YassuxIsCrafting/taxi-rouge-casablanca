@@ -182,6 +182,7 @@ namespace GTA.Editor
             Occlusion($"{dir}/PC_Renderer.asset", true, 1.2f, 0.6f, 1); Occlusion($"{dir}/Ultra_Renderer.asset", false, 1.4f, 0.7f, 0);
 
             SoftShadows($"{dir}/PC_Renderer.asset"); SoftShadows($"{dir}/Ultra_Renderer.asset");
+            Air($"{dir}/Mobile_Renderer.asset", 4, 10, 100f); Air($"{dir}/PC_Renderer.asset", 3, 16, 140f); Air($"{dir}/Ultra_Renderer.asset", 2, 28, 200f);
 
             var qs = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/QualitySettings.asset")[0]);
             var levels = qs.FindProperty("m_QualitySettings");
@@ -222,12 +223,27 @@ namespace GTA.Editor
         static void SoftShadows(string renderer)
         {
             var data = AssetDatabase.LoadAssetAtPath<ScriptableRendererData>(renderer);
+            var feature = Feature(data, typeof(ScriptableRendererFeature).Assembly.GetType("UnityEngine.Rendering.Universal.ScreenSpaceShadows", true));
+            var s = new SerializedObject(feature); s.FindProperty("m_Shader").objectReferenceValue = Shader.Find("Hidden/GTA/Soft Sun Shadows"); s.ApplyModifiedPropertiesWithoutUndo();
+            feature.Create(); EditorUtility.SetDirty(feature); EditorUtility.SetDirty(data); data.SetDirty();
+        }
+
+        /// <summary>Shafts of sun and beams of headlights.</summary>
+        static void Air(string renderer, int divider, int steps, float reach)
+        {
+            var data = AssetDatabase.LoadAssetAtPath<ScriptableRendererData>(renderer); var air = (AirLight)Feature(data, typeof(AirLight));
+            air.shader = Shader.Find("Hidden/GTA/Air Light"); air.gaps = AssetDatabase.LoadAssetAtPath<Texture2D>(WeatheredSetup.NoisePath); air.divider = divider; air.steps = steps; air.reach = reach;
+            air.Create(); EditorUtility.SetDirty(air); EditorUtility.SetDirty(data); data.SetDirty();
+        }
+
+        /// <summary>The feature of this type in the renderer, added if missing.</summary>
+        static ScriptableRendererFeature Feature(ScriptableRendererData data, Type type)
+        {
             ScriptableRendererFeature feature = null;
-            foreach (var f in data.rendererFeatures) if (f != null && f.GetType().Name == "ScreenSpaceShadows") feature = f;
+            foreach (var f in data.rendererFeatures) if (f != null && f.GetType() == type) feature = f;
             if (feature == null)
             {
-                var type = typeof(ScriptableRendererFeature).Assembly.GetType("UnityEngine.Rendering.Universal.ScreenSpaceShadows", true);
-                feature = (ScriptableRendererFeature)ScriptableObject.CreateInstance(type); feature.name = "ScreenSpaceShadows";
+                feature = (ScriptableRendererFeature)ScriptableObject.CreateInstance(type); feature.name = type.Name;
                 AssetDatabase.AddObjectToAsset(feature, data);
                 AssetDatabase.TryGetGUIDAndLocalFileIdentifier(feature, out _, out long id);
                 var so = new SerializedObject(data); var list = so.FindProperty("m_RendererFeatures"); var map = so.FindProperty("m_RendererFeatureMap");
@@ -235,8 +251,7 @@ namespace GTA.Editor
                 map.arraySize = n + 1; map.GetArrayElementAtIndex(n).longValue = id;
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
-            var s = new SerializedObject(feature); s.FindProperty("m_Shader").objectReferenceValue = Shader.Find("Hidden/GTA/Soft Sun Shadows"); s.ApplyModifiedPropertiesWithoutUndo();
-            feature.Create(); EditorUtility.SetDirty(feature); EditorUtility.SetDirty(data); data.SetDirty();
+            return feature;
         }
 
         static void Occlusion(string renderer, bool half, float intensity, float radius, int blur)

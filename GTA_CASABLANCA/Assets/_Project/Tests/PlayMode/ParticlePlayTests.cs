@@ -71,7 +71,9 @@ namespace GTA.Tests.PlayMode
             Assert.That(_fx.LeavesOut, Is.GreaterThan(40)); Assert.That(_fx.LeavesFlying, Is.LessThan(_fx.LeavesOut), "some lie on the ground");
             for (int i = 0; i < 30; i++) { yield return null; Assert.That(_fx.LowestLeaf, Is.GreaterThan(0f), "none under the ground"); }
 
-            int nearest = _fx.RestingNear(tree.pos + new Vector3(3.5f, 0f, 0f), 2.3f, out var leaf); Assert.That(nearest, Is.GreaterThanOrEqualTo(0), "a leaf lies clear of the trunk");
+            int nearest = _fx.RestingNear(tree.pos + new Vector3(3.5f, 0f, 0f), 2.3f, out var leaf);
+            for (float t = 0f; t < 10f && nearest < 0; t += Time.deltaTime) { yield return null; nearest = _fx.RestingNear(tree.pos + new Vector3(3.5f, 0f, 0f), 2.3f, out leaf); }      // the wind moves them: wait for one to settle
+            Assert.That(nearest, Is.GreaterThanOrEqualTo(0), "a leaf lies clear of the trunk");
             var car = Nearest(); car.SetDriver(true); car.Body.position = leaf + new Vector3(0f, 0.3f, -7f); car.Body.rotation = Quaternion.identity; car.transform.SetPositionAndRotation(car.Body.position, Quaternion.identity);
             yield return new WaitForFixedUpdate();
             float far = 0f, passed = float.MaxValue;

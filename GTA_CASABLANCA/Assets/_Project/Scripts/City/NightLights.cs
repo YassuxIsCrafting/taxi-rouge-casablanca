@@ -14,6 +14,7 @@ namespace GTA.City
     {
         public CityConfig config;
         [SerializeField] float beamRange = 90f;
+        [SerializeField] float beamGlow = 0.7f;
         const int Beams = 4;                                    // the most lights the Bas renderer puts on one mesh
         const float Head = 7.6f, Reach = 26f;
 
@@ -34,7 +35,7 @@ namespace GTA.City
 
         void OnDisable()
         {
-            Shader.SetGlobalVector(MapRect, Vector4.zero);
+            Shader.SetGlobalVector(MapRect, Vector4.zero); AirLight.ClearBeams();
             if (_map != null) { if (Application.isPlaying) Destroy(_map); else DestroyImmediate(_map); _map = null; }
         }
 
@@ -79,6 +80,7 @@ namespace GTA.City
             if (Time.time >= _nextPeople) { _nextPeople = Time.time + 0.12f; LightPeople(); }
             bool night = DayNight.Night > 0.25f;
             if (Time.time >= _next || !night) { _next = Time.time + 0.4f; Choose(night); }
+            AirLight.ClearBeams();
             for (int i = 0; i < Beams; i++)
             {
                 var car = _on[i]; bool on = night && car != null;
@@ -87,6 +89,8 @@ namespace GTA.City
                 var t = car.transform;
                 _beams[i].intensity = 55f * DayNight.Night;
                 _beams[i].transform.SetPositionAndRotation(t.position + t.up * 0.75f + t.forward * (car.HalfLength + 0.15f), t.rotation * Quaternion.Euler(5f, 0f, 0f));
+                for (int side = -1; side <= 1; side += 2)               // what is seen of it in the air: one beam per lamp
+                    AirLight.AddBeam(t.position + t.up * 0.68f + t.forward * (car.HalfLength - 0.05f) + t.right * (side * car.HalfWidth * 0.72f), t.rotation * Quaternion.Euler(2.5f, side * 1.5f, 0f) * Vector3.forward, new Color(1f, 0.84f, 0.62f) * (beamGlow * DayNight.Night));
             }
         }
 

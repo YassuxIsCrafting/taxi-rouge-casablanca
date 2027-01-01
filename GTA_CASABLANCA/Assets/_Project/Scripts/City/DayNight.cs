@@ -18,6 +18,7 @@ namespace GTA.City
         public TextAsset data;
         [Tooltip("Real minutes for 24 hours of game")] public float dayMinutes = 48f;
         [Tooltip("Half width of a shadow's edge per metre between what casts it and where it falls (true sun: 0.0047)")] public float shadowSoftness = 0.016f;
+        [Tooltip("Light the air takes from the sun, per metre")] public float shafts = 0.004f;
         [Range(0f, 24f)] public float editorHour = StartHour;
 
         static readonly int Panos = Shader.PropertyToID("_SkyPanoramas"), Mix = Shader.PropertyToID("_SkyMix"), Sun = Shader.PropertyToID("_SkySun"),
@@ -45,7 +46,7 @@ namespace GTA.City
         }
 
         void OnEnable() { _cycle = null; _shown = -1f; _reflected = -100f; Show(Application.isPlaying ? _hour : editorHour); }
-        void OnDisable() { Night = 0f; Shader.SetGlobalVector(NightId, Vector4.zero); }
+        void OnDisable() { Night = 0f; AirLight.Sun = Color.clear; Shader.SetGlobalVector(NightId, Vector4.zero); }
         void OnValidate() { if (isActiveAndEnabled && !Application.isPlaying) Show(editorHour); }
 
         void Update()
@@ -71,6 +72,7 @@ namespace GTA.City
             sun.transform.rotation = Quaternion.LookRotation(isMoon ? to : -to);
             c /= power; c.a = 1f; sun.color = c.gamma; sun.intensity = power; sun.useColorTemperature = false;
             Shader.SetGlobalFloat(Softness, shadowSoftness);
+            AirLight.Sun = isMoon ? moon * (shafts * 0.5f) : day * (shafts * Mathf.Lerp(1f, 0.3f, Mathf.InverseLerp(15f, 55f, e)));      // the low sun is the one seen in the air
 
             var ambient = _cycle.Ambient(to);
             RenderSettings.sun = sun; RenderSettings.skybox = sky;
