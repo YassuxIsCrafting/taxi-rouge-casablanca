@@ -47,6 +47,10 @@ namespace GTA.UI
         void Start()
         {
             if (config != null) _layout = CityRuntime.GetLayout(config.seed);
+            _estate = gameObject.AddComponent<Estate>();
+            _estate.Init(config, job != null ? job.markerMaterial : null);
+            _estate.Message += Toast;
+            if (police != null) _estate.Hunted = () => police.Wanted.Stars > 0;
             Build();
             if (job != null) job.Message += Toast;
             if (police != null) police.Message += Toast;
@@ -54,7 +58,7 @@ namespace GTA.UI
             gameObject.AddComponent<PauseMenu>();
             _amb = gameObject.AddComponent<AudioSource>(); _amb.clip = ProceduralAudio.Ambience; _amb.loop = true; _amb.volume = 0.35f; _amb.spatialBlend = 0f; _amb.Play();
             _sfx = gameObject.AddComponent<AudioSource>(); _sfx.spatialBlend = 0f;
-            Toast("Monte dans un taxi rouge (E) · Échap : pause et commandes");
+            Toast(Ownership.HasTaxi ? "Échap : pause, commandes et immobilier" : "Un taxi est à vendre juste à côté · Échap : pause et commandes");
             if (GameBootstrap.IsSmokeTest) StartCoroutine(SmokeReport());
         }
 
@@ -111,6 +115,11 @@ namespace GTA.UI
             _toast = UiKit.Label(_toastPill, "Text", "", 32, UiKit.Gold, TextAnchor.MiddleCenter, true);
             _toast.enabled = false;
 
+            _promptPill = UiKit.Pill(root, "Prompt", new Vector2(0.5f, 0f), new Vector2(0, 150), 64);
+            UiKit.Label(_promptPill, "Key", "B", 32, UiKit.Gold, TextAnchor.MiddleCenter, true);
+            _prompt = UiKit.Label(_promptPill, "Text", "", 28, UiKit.Cream, TextAnchor.MiddleCenter);
+            _dark = UiKit.Picture(root, "Sleep", null, Color.clear, 0); UiKit.Fill(_dark.rectTransform);
+
             // wanted stars, under the money
             for (int i = 0; i < _stars.Length; i++)
             {
@@ -142,6 +151,8 @@ namespace GTA.UI
             float scale = MapSize / (MetresShown * MapPxPerMetre);
             _mapImage.sizeDelta = new Vector2(tex.width, tex.height) * scale;
             _canvas = root.GetComponent<Canvas>();
+            foreach (var h in _estate.Homes) { var b = Dot(frame, "Home", UiKit.Blue, 24f); b.GetComponent<Image>().sprite = UiKit.Sprite("IconHome"); _homeBlips.Add(b); }
+            _taxiBlip = Dot(frame, "Taxi", UiKit.Gold, 26f); _taxiBlip.GetComponent<Image>().sprite = UiKit.Sprite("IconTaxi");
             _blip = Dot(frame, "Blip", UiKit.Gold, 20f);
             _arrow = Dot(frame, "Player", Color.white, 34f); _arrow.GetComponent<Image>().sprite = UiKit.Sprite("Arrow");
             UiKit.Fill(UiKit.Picture(rim, "Ring", "Ring", new Color(1f, 0.96f, 0.88f, 0.85f), 0).rectTransform);
@@ -151,6 +162,38 @@ namespace GTA.UI
             var place = UiKit.Pill(root, "District", new Vector2(0, 0), new Vector2(MapSize + 74, 48), 48);
             UiKit.Icon(place, "IconPin", UiKit.Red, 26);
             _district = UiKit.Label(place, "Text", "", 25, UiKit.Cream, TextAnchor.MiddleLeft, true);
+        }
+
+        Estate _estate; RectTransform _promptPill, _taxiBlip; Text _prompt; Image _dark;
+        readonly System.Collections.Generic.List<RectTransform> _homeBlips = new();
+        public string PromptText => _prompt != null ? _prompt.text : "";
+
+        /// <summary>The ride's GPS first, then the one to a home.</summary>
+        RouteMap CurrentRoute => job != null && job.Route != null ? job.Route : _estate.Route;
+
+        /// <summary>Buy key and its prompt, the taxi and the homes on the minimap (owned ones stay on its edge), the night's sleep.</summary>
+        void UpdateEstate(Vector3 me, float yaw, VehicleController car)
+        {
+            var kb = UnityEngine.InputSystem.Keyboard.current; var pad = UnityEngine.InputSystem.Gamepad.current;
+            if (kb != null && kb.bKey.wasPressedThisFrame || pad != null && pad.rightShoulder.wasPressedThisFrame) _estate.Use();
+            _prompt.text = _estate.Prompt; Set(_promptPill, _prompt.text != "");
+            _dark.color = new Color(0f, 0f, 0f, _estate.Dark);
+            for (int i = 0; i < _homeBlips.Count; i++)
+            {
+                var h = _estate.Homes[i]; bool mine = Ownership.Owns(h.id);
+                OnMap(_homeBlips[i], h.door, me, yaw, mine || h == _estate.Destination);
+                _homeBlips[i].GetComponent<Image>().color = mine ? UiKit.Green : UiKit.Blue;
+            }
+            if (_estate.Taxi == null || _estate.Taxi == car) Set(_taxiBlip, false);
+            else OnMap(_taxiBlip, _estate.Taxi.transform.position, me, yaw, Ownership.HasTaxi);
+        }
+
+        static void OnMap(RectTransform blip, Vector3 at, Vector3 me, float yaw, bool keep)
+        {
+            var d = at - me;
+            Vector2 v = Quaternion.Euler(0, 0, yaw) * new Vector3(d.x, d.z, 0f) * (MapSize / MetresShown);
+            Set(blip, keep || v.magnitude < MapSize * 0.47f);
+            blip.anchoredPosition = Vector2.ClampMagnitude(v, MapSize * 0.47f);
         }
 
         RectTransform _moneyPill, _objectivePill, _timerPill, _toastPill, _dial, _north;
@@ -242,7 +285,7 @@ namespace GTA.UI
         /// <summary>Redraws the GPS line on the map four times a second (at once for a new destination).</summary>
         void UpdateRoute(Vector3 me)
         {
-            var route = job != null ? job.Route : null;
+            var route = CurrentRoute;
             _routeCheck -= Time.deltaTime;
             if (route == _shownRoute && (_routeCheck > 0f || route == null)) return;
             _shownRoute = route; _routeCheck = 0.25f;
@@ -319,19 +362,20 @@ namespace GTA.UI
                 _mapImage.localEulerAngles = new Vector3(0, 0, yaw);
             }
             UpdateRoute(me);
+            UpdateEstate(me, yaw, car);
             float heading = car != null ? car.transform.eulerAngles.y : _player.transform.eulerAngles.y;
             _arrow.localEulerAngles = new Vector3(0, 0, yaw - heading);
             _north.anchoredPosition = Quaternion.Euler(0, 0, yaw) * new Vector3(0f, MapSize * 0.5f + 4f, 0f);
 
             if (police != null) UpdatePolice(me, yaw);
-            var target = job != null ? job.Target : null;
+            var target = (job != null ? job.Target : null) ?? _estate.Destination?.door;
             _blip.gameObject.SetActive(target.HasValue);
             if (target.HasValue)
             {
                 var d = target.Value - me;
                 var v = Quaternion.Euler(0, 0, yaw) * new Vector3(d.x, d.z, 0f) * (MapSize / MetresShown);
                 _blip.anchoredPosition = Vector2.ClampMagnitude(v, MapSize * 0.47f);
-                _blip.GetComponent<Image>().color = job.Current == TaxiJob.Phase.ToClient ? new Color(1f, 0.85f, 0.2f) : new Color(0.3f, 1f, 0.45f);
+                _blip.GetComponent<Image>().color = job == null || job.Target == null ? UiKit.Blue : job.Current == TaxiJob.Phase.ToClient ? new Color(1f, 0.85f, 0.2f) : new Color(0.3f, 1f, 0.45f);
             }
             Animate(car);
         }

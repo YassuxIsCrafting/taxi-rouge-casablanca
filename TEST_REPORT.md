@@ -542,3 +542,20 @@ Images/s à l'arrêt, trois relevés par lancement, ancien exe puis nouveau :
 
 Aucun coût mesurable : les écarts viennent du PC. Défaut trouvé et corrigé : le bloom se déclenchait sur tout le ciel clair (seuil 1,1 → 2,5).
 Les rais de soleil sont plus faibles qu'avant dès que le soleil dépasse 4° ; ceux du soir ne changent pas.
+
+## Achats : taxi et logements — 1er janvier 2027 (éditeur, non publié)
+
+| # | Contrôle | Résultat | Preuve |
+|---|---|---|---|
+| 147 | Nouvelle partie : 2 000 DH, taxi à vendre près du départ, acheté 1 500 DH, conduit sans police | ✅ | `EstatePlayTests` |
+| 148 | Taxi non acheté : une étoile de recherche dès qu'on le prend | ✅ | `EstatePlayTests`, capture |
+| 149 | Six logements : porte sur un trottoir, place sur la rue, six immeubles différents | ✅ | `HomeListingsTests` |
+| 150 | Villa : refusée sans argent, achetée, sommeil 12 h → 20 h, taxi revenu au trottoir, partie suivante devant la porte | ✅ | `EstatePlayTests` |
+| 151 | Prix, menu Immobilier et commandes lisibles | ✅ | captures, `immobilier.png` |
+
+56 essais en jeu et 64 essais éditeur passent.
+
+Défaut trouvé et corrigé : les essais utilisaient la partie enregistrée ; une villa achetée à la main déplaçait leur départ et en faisait échouer trois. Ils la
+mettent maintenant de côté.
+Essais adaptés : les courses utilisent le taxi du joueur ; « voiture garée libre » ne concerne plus les taxis.
+Limites : prix non réglés sur une longue partie ; intérieurs absents ; touche B essayée par son action, pas au clavier ; exe non reconstruit.

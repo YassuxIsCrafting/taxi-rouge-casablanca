@@ -90,14 +90,14 @@ namespace GTA.Tests
             VehicleController parked = null; float bestD = float.MaxValue;
             foreach (var v in Object.FindObjectsByType<VehicleController>())
             {
-                if (v.GetComponent<TrafficDriver>() != null || !v.IsParked) continue;
+                if (v.GetComponent<TrafficDriver>() != null || !v.IsParked || v.Category == VehicleCategory.Taxi) continue;
                 float d = Vector3.Distance(v.transform.position, _pvi.transform.position);
                 if (d < bestD) { bestD = d; parked = v; }
             }
             Assert.That(parked, Is.Not.Null);
             _pvi.EnterVehicle(parked); _pvi.DriveOverride = Vector2.zero; _pvi.HandbrakeOverride = true;
             yield return new WaitForSeconds(0.5f);
-            Assert.That(_police.Wanted.Stars, Is.Zero, "a taxi waiting at the kerb is the player's job");
+            Assert.That(_police.Wanted.Stars, Is.Zero, "an ordinary parked car is free to take");
 
             PedestrianAgent victim = null;
             for (float t = 0; t < 20f && victim == null; t += 0.5f)

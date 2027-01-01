@@ -55,6 +55,10 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 ## GPS ✅ (2026-12-19)
 - Itinéraire par les rues sur la mini-carte, distance restante, tarif et chrono sur le trajet réel. Dans la version 0.2.0.
 
+## Achats : taxi et logements ✅ (2027-01-01)
+- 2 000 DH de départ, taxi à acheter, vol de taxi puni, six logements (appartements, penthouse, villas), sommeil, départ chez soi.
+- Suite possible : intérieurs visitables, garage pour plusieurs voitures, achat des supercars, loyers.
+
 ## Interface + courses de taxi ✅ (2026-12-18)
 - HUD (argent, objectif, chrono, mini-carte, quartier, vitesse), courses de taxi rémunérées.
 - Suite pour la démo : son, menu pause/options, build .exe testé, variété des voitures et passants, écran de crédits, 2e type de mission.

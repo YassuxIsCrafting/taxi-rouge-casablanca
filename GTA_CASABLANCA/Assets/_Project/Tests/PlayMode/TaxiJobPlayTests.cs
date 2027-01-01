@@ -21,6 +21,7 @@ namespace GTA.Tests
         [UnitySetUp]
         public IEnumerator Load()
         {
+            _owned = Ownership.Saved; Ownership.Saved = "taxi";
             PlayerMoney.ResetTo(200);
             yield return SceneManager.LoadSceneAsync(SceneNames.CityMain, LoadSceneMode.Single);
             yield return new WaitForSeconds(3f);
@@ -29,6 +30,9 @@ namespace GTA.Tests
             _pvi = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerVehicleInteraction>();
             Assert.That(_job, Is.Not.Null); Assert.That(_hud, Is.Not.Null);
         }
+
+        [TearDown] public void GiveBack() => Ownership.Saved = _owned;
+        string _owned;
 
         static void Put(VehicleController car, Vector3 p)
         {
@@ -42,15 +46,8 @@ namespace GTA.Tests
         {
             Assert.That(_hud.MoneyText, Is.EqualTo("200 DH"));
             Assert.That(_hud.ObjectiveText, Does.Contain("taxi"));
-            VehicleController taxi = null; float best = float.MaxValue;
-            foreach (var v in Object.FindObjectsByType<VehicleController>())
-            {
-                var ai = v.GetComponent<TrafficDriver>();
-                if (v.HasDriver || v.Category != VehicleCategory.Taxi || (ai != null && ai.Active)) continue;
-                float d = (v.transform.position - _pvi.transform.position).sqrMagnitude;
-                if (d < best) { best = d; taxi = v; }
-            }
-            Assert.That(taxi, Is.Not.Null, "a parked taxi");
+            var taxi = Object.FindAnyObjectByType<Estate>().Taxi;
+            Assert.That(taxi, Is.Not.Null, "the player's taxi waits by the start");
             _pvi.EnterVehicle(taxi);
             for (float t = 0; t < 5f && _job.Current != TaxiJob.Phase.ToClient; t += 0.1f) yield return new WaitForSeconds(0.1f);
             Assert.That(_job.Current, Is.EqualTo(TaxiJob.Phase.ToClient), "a client calls");
@@ -82,9 +79,7 @@ namespace GTA.Tests
         [UnityTest]
         public IEnumerator LeavingTheTaxi_CancelsTheRide()
         {
-            VehicleController taxi = null;
-            foreach (var v in Object.FindObjectsByType<VehicleController>())
-                if (!v.HasDriver && v.Category == VehicleCategory.Taxi && (v.GetComponent<TrafficDriver>() == null || !v.GetComponent<TrafficDriver>().Active)) { taxi = v; break; }
+            var taxi = Object.FindAnyObjectByType<Estate>().Taxi;
             _pvi.EnterVehicle(taxi);
             for (float t = 0; t < 5f && _job.Current != TaxiJob.Phase.ToClient; t += 0.1f) yield return new WaitForSeconds(0.1f);
             Assert.That(_job.Current, Is.EqualTo(TaxiJob.Phase.ToClient));

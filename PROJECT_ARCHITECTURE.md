@@ -191,7 +191,10 @@ TaxiJob (GTA.Missions, City_Main)  OffDuty → ToClient → ToDestination → Of
   GPS : RouteMap (GTA.Traffic) = Dijkstra depuis la destination sur les carrefours, une fois par course ; Trace(position)
         redonne le trajet restant ; GameHud le dessine 4 fois/s sur la mini-carte, avec la distance
   Fare() : 15 DH + 6 DH/100 m, +25 % si > 40 % du temps restant ; événement Message → HUD
-PlayerMoney (GTA.Economy)  Wallet persistant (PlayerPrefs), 200 DH au départ
+PlayerMoney (GTA.Economy)  Wallet persistant (PlayerPrefs), 2 000 DH donnés une fois
+Ownership (GTA.Economy)  achats persistants (taxi, logements, dans l'ordre) ; LastHome = départ de la partie
+HomeListings (GTA.Missions)  choisit les logements dans le CityLayout (déterministe), porte sur le trottoir, place au bord de la rue
+Estate (GTA.Missions, ajouté par GameHud)  achat (touche B), vol d'un taxi → CrimeCommitted, sommeil (DayNight.Hour), taxi garé, GPS
 CityZones (GTA.City)  noms des quartiers, zone d'un point
 GameHud (GTA.UI)  canvas construit en code ; mini-carte = texture 5 m/px du CityLayout, pivot sur le joueur, rotation caméra
 ```

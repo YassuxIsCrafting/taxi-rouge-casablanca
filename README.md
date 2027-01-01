@@ -159,7 +159,7 @@ ajoutés aux taxis sont générés par [build_vehicles.py](Tools/Blender/build_v
 ## Police et étoiles de recherche
 
 Voler une voiture occupée ou renverser un passant : **une étoile** (cinq au maximum). Percuter la circulation compte moins : il faut
-trois chocs. Prendre un taxi garé n'est pas un délit.
+trois chocs. Prendre un taxi garé qui n'est pas à toi : une étoile aussi. Les autres voitures garées restent libres.
 
 - Une voiture de police par étoile arrive par les rues, gyrophare et sirène, et suit la dernière position connue du joueur.
 - **Se faire arrêter** : rester à l'arrêt 3 s à côté d'une voiture de police. Amende de 60 DH par étoile, puis on repart à pied.
@@ -171,9 +171,30 @@ trois chocs. Prendre un taxi garé n'est pas un délit.
 La voiture est générée par [build_vehicles.py](Tools/Blender/build_vehicles.py) (marquage générique, sans insigne officiel) et mise en place
 par **GTA ▸ Police ▸ Build Police**. Pas encore faits : policiers à pied, barrages, armes.
 
+## Ton taxi et tes logements
+
+Une nouvelle partie commence avec **2 000 DH**, et un taxi à vendre (1 500 DH) devant toi. **B** pour acheter, n'importe quel taxi garé
+convient. Sans l'acheter, c'est un vol : la police arrive. Une ancienne partie reçoit les 2 000 DH une fois, en plus de son argent.
+
+Six logements sont à vendre (**Échap ▸ Immobilier** : un clic lance le GPS), de vrais immeubles de la ville :
+
+| Logement | Quartier | Prix |
+|---|---|---|
+| Studio | Quartiers populaires | 600 DH |
+| Appartement | Maârif | 1 500 DH |
+| Grand appartement | Centre-ville | 2 500 DH |
+| Penthouse | Quartier des affaires | 5 000 DH |
+| Villa | Les Villas | 8 000 DH |
+| Grande villa | Les Villas | 12 000 DH |
+
+Devant ta porte, **B** pour dormir jusqu'au soir ou au matin : ton taxi revient au trottoir. La partie suivante commence devant le dernier
+logement acheté. Les intérieurs ne se visitent pas encore.
+
+![Devant une villa à vendre](Docs/Screenshots/immobilier.png)
+
 ## Courses de taxi et interface
 
-La première activité du jeu : monte dans un taxi rouge (E), un client appelle.
+La première activité du jeu : monte dans ton taxi (E), un client appelle.
 
 1. **Va le chercher** : un repère jaune (et un point jaune sur la mini-carte) marque le trottoir où il attend, à 120-350 m.
 2. **Arrête-toi à côté** : il monte, et sa destination s'affiche en vert, avec un chrono.

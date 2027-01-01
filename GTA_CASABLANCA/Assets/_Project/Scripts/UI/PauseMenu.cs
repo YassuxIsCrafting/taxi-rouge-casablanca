@@ -10,7 +10,8 @@ namespace GTA.UI
     /// <summary>Échap: pause with Reprendre / Options / Commandes / Menu principal / Quitter. Built in code by GameHud.</summary>
     public sealed class PauseMenu : MonoBehaviour
     {
-        GameObject _root, _main, _options, _controls;
+        GameObject _root, _main, _options, _controls, _homes;
+        GTA.Missions.Estate _estate; readonly System.Collections.Generic.List<Text> _prices = new();
         Text _title, _mouse, _volume, _quality, _qualityHelp, _view, _viewHelp, _definition, _definitionHelp, _invert;
 
         static readonly string[] QualityHelp =
@@ -47,6 +48,7 @@ namespace GTA.UI
 
             _main = Page("Main", 520);
             Button(_main, "Reprendre", "IconPlay", Close);
+            Button(_main, "Immobilier", "IconPin", () => Show(_homes));
             Button(_main, "Options", "IconSliders", () => Show(_options));
             Button(_main, "Commandes", "IconKeys", () => Show(_controls));
             Button(_main, "Menu principal", "IconHome", () => { Close(); Load(SceneNames.MainMenu); });
@@ -67,10 +69,16 @@ namespace GTA.UI
             _volume = Option(_options, "Volume", () => GameSettings.Volume = Step(GameSettings.Volume, 0f, 1f, 0.1f));
             Button(_options, "Retour", "IconBack", () => Show(_main));
 
+            _homes = Page("Homes", 900); _estate = GetComponent<GTA.Missions.Estate>();
+            if (_estate != null) foreach (var h in _estate.Homes) _prices.Add(Option(_homes, $"{h.name} · {h.district}", () => { _estate.GoTo(h); Close(); }));
+            var how = UiKit.Label(_homes.transform, "Help", "Clique : le GPS t'y emmène. À la porte, B pour acheter, puis pour dormir.", 22, UiKit.Dim, TextAnchor.MiddleLeft);
+            how.gameObject.AddComponent<LayoutElement>().preferredHeight = 50;
+            Button(_homes, "Retour", "IconBack", () => Show(_main));
+
             _controls = Page("Controls", 900);
-            Keys("À pied", ("Se déplacer", "Z Q S D  ·  W A S D  ·  flèches"), ("Courir", "Maj"), ("Sauter", "Espace"), ("Regarder", "Souris"));
+            Keys("À pied", ("Se déplacer", "Z Q S D  ·  W A S D  ·  flèches"), ("Courir", "Maj"), ("Sauter", "Espace"), ("Regarder", "Souris"), ("Acheter, dormir", "B"));
             Keys("En voiture", ("Monter, descendre", "E"), ("Conduire", "Z Q S D  ·  flèches"), ("Frein à main", "Espace"), ("Klaxon", "H"));
-            var tip = UiKit.Label(_controls.transform, "Tip", "Courses : monte dans un taxi rouge, rejoins le client (point jaune),\npuis dépose-le au point vert avant la fin du chrono.", 24, UiKit.Dim, TextAnchor.MiddleLeft);
+            var tip = UiKit.Label(_controls.transform, "Tip", "Courses : monte dans ton taxi, rejoins le client (point jaune),\npuis dépose-le au point vert avant la fin du chrono.", 24, UiKit.Dim, TextAnchor.MiddleLeft);
             tip.gameObject.AddComponent<LayoutElement>().preferredHeight = 86;
             Button(_controls, "Retour", "IconBack", () => Show(_main));
 
@@ -88,6 +96,11 @@ namespace GTA.UI
 
         void Refresh()
         {
+            for (int i = 0; i < _prices.Count; i++)
+            {
+                var h = _estate.Homes[i]; bool mine = GTA.Economy.Ownership.Owns(h.id);
+                _prices[i].text = mine ? "À toi" : $"{h.price:N0} DH".Replace(',', ' '); _prices[i].color = mine ? UiKit.Green : UiKit.Gold;
+            }
             int q = QualitySettings.GetQualityLevel();
             _mouse.text = $"{GameSettings.MouseSensitivity:0.0}";
             _invert.text = GameSettings.InvertY ? "Oui" : "Non";
@@ -114,8 +127,8 @@ namespace GTA.UI
 
         void Show(GameObject page)
         {
-            _main.SetActive(page == _main); _options.SetActive(page == _options); _controls.SetActive(page == _controls);
-            _title.text = page == _options ? "Options" : page == _controls ? "Commandes" : "Pause";
+            _main.SetActive(page == _main); _options.SetActive(page == _options); _controls.SetActive(page == _controls); _homes.SetActive(page == _homes);
+            _title.text = page == _options ? "Options" : page == _homes ? "Immobilier" : page == _controls ? "Commandes" : "Pause";
             Refresh();
         }
 

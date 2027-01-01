@@ -83,7 +83,7 @@ namespace GTA.Missions
             switch (Current)
             {
                 case Phase.OffDuty:
-                    Objective = inTaxi ? "En service : un client va appeler…" : "Monte dans un taxi rouge (E) pour faire des courses.";
+                    Objective = inTaxi ? "En service : un client va appeler…" : Ownership.HasTaxi ? "Monte dans ton taxi (E) pour faire des courses." : "Achète un taxi (B) pour faire des courses.";
                     if (inTaxi && (_cooldown -= dt) <= 0f) NewClient(car.transform.position);
                     break;
 

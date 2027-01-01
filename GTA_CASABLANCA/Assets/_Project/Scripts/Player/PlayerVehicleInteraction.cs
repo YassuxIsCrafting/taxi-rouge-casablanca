@@ -115,6 +115,17 @@ namespace GTA.Player
             SwitchCamera(false);
         }
 
+        /// <summary>Moves the player on foot somewhere else in the city, camera included (the ground there may still be loading).</summary>
+        public void WarpTo(Vector3 position, Quaternion rotation)
+        {
+            if (_vehicle != null) return;
+            _pc.Teleport(position, rotation);
+            if (_vcam == null) _vcam = FindAnyObjectByType<CinemachineCamera>();
+            if (_vcam == null) return;
+            if (_vcam.TryGetComponent(out CinemachineOrbitalFollow orbit)) orbit.HorizontalAxis.Value = rotation.eulerAngles.y;
+            _vcam.PreviousStateIsValid = false;
+        }
+
         void SwitchCamera(bool driving)
         {
             if (_vcam == null) _vcam = FindAnyObjectByType<CinemachineCamera>();
