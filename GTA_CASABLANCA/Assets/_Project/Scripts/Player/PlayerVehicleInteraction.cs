@@ -94,7 +94,7 @@ namespace GTA.Player
         public void EnterVehicle(VehicleController v)
         {
             if (v == null || _vehicle != null || !v.CanInteract(gameObject)) return;
-            _vehicle = v;
+            _vehicle = VehicleController.Player = v;
             // keep the car alive whatever sector it came from: move it into the player's (persistent) scene
             v.transform.SetParent(null, true);
             if (v.gameObject.scene != gameObject.scene) SceneManager.MoveGameObjectToScene(v.gameObject, gameObject.scene);
@@ -107,7 +107,7 @@ namespace GTA.Player
         {
             if (_vehicle == null) return;
             var v = _vehicle;
-            _vehicle = null;
+            _vehicle = VehicleController.Player = null;
             v.SetDriver(false);
             int blockers = LayerMask.GetMask("Default", GameLayers.Building, GameLayers.Prop, GameLayers.Vehicle);
             Vector3 p = v.FindExitPoint(0.3f, 1.8f, blockers);

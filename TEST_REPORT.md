@@ -488,3 +488,33 @@ que dans une même série. ⚠️ Images/s non mesurées au volant ; faisceaux e
 Essai corrigé : `Leaves_LieAroundTheTrees…` a échoué une fois sur la suite complète (aucune feuille posée à l'instant regardé) ; il attend maintenant qu'une
 feuille se pose, 10 s au plus.
 Limites : un objet placé dans un faisceau n'y découpe pas d'ombre ; 4 voitures à la fois ; les trouées de lumière sont un motif, pas les vrais nuages.
+
+## Supercars et flou de vitesse — 1er janvier 2027 (exe local non publié)
+
+| # | Contrôle | Résultat | Preuve |
+|---|---|---|---|
+| 136 | Trois supercars près du départ, chacune sort sans toucher les autres, jamais dans le trafic | ✅ | `RaceCars_WaitByTheStart_AndNeverDriveInTheTraffic` |
+| 137 | Plus de 200 km/h, virage sans tête-à-queue, arrêt contre un mur (3 modèles) : Lynx 246, Vortex 259, Hyper 268 km/h en 11 s | ✅ | `RaceCar_Passes200_TurnsWithoutSpinning_AndAWallStopsIt` |
+| 138 | Flou nul à l'arrêt et à 54 km/h ; à 216 km/h le contraste du mur passe de 0,087 à 0,008-0,020, celui de la voiture ne change pas (3 qualités) | ✅ | `SpeedPlayTests`, essai du flou |
+| 139 | Façades qui filent vers l'horizon, voiture nette à 199 et 208 km/h | ✅ | captures dans l'éditeur |
+| 140 | EditMode 61 / 61, PlayMode 53 / 53 | ✅ | Test Runner |
+| 141 | Exe : 0 exception (5 lancements) | ✅ | journaux |
+
+Images/s (PC sur secteur, 1080p, distance Moyen, joueur immobile, donc sans flou ; trois relevés de 10 s, le premier pendant le chargement) :
+
+| Qualité, heure | Avant | Après |
+|---|---|---|
+| Moyen, 16 h 30, 1re série | 24, 27, 26 | 22, 27, 26 |
+| Moyen, 16 h 30, 2e série | 10, 21, 23 | 10, 21, 23 |
+| Moyen, 22 h | 12, 21, 26 | 12, 23, 26 |
+| Bas, 16 h 30 | 36, 43, 37 | 29, 39, 37 |
+| Ultra, 16 h 30 | 7, 15, 15 | 7, 13, 14 |
+
+Au volant à plus de 180 km/h, dans l'éditeur seulement, une seconde de mesure à la fois : 13 à 22 images/s avec le flou, 21 à 25 sans. Mesures dispersées :
+le flou coûte des images/s à haute vitesse, le chiffre exact n'est pas établi.
+⚠️ Le PC a ralenti pendant la série, avec l'ancien exe comme avec le nouveau. ⚠️ Supercars et flou vus dans l'éditeur, pas conduits dans l'exe.
+
+Défaut trouvé par l'essai du flou et corrigé : le trajet vertical était inversé, ce qui laissait le mur presque net et traçait de fausses traînées verticales.
+Essai adapté : ceux des particules prenaient une supercar comme « voiture garée ordinaire » ; ils attendent maintenant une voiture de rue.
+Limites : les instants sont reconstruits à partir d'une seule image et du mouvement de la caméra, la ville n'est pas dessinée plusieurs fois ; les autres
+voitures sont floutées par le mouvement de la caméra, pas par le leur.

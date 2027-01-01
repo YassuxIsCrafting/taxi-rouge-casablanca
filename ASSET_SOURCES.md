@@ -87,6 +87,7 @@ gros plan des deux côtés de la chaussure : le motif latéral est une forme abs
 | `Art/Vehicles/Civilian/*.fbx` (citadine, berline, grand taxi, SUV, fourgon, bus, police sans insigne officiel) | générés par `Tools/Blender/build_vehicles.py`, formes génériques sans marque | propriété du projet |
 | `Art/Characters/Pedestrians/Ped_0..13.fbx` | générés par `build_protagonist.py` (variantes `build_pedestrians.js`) | propriété du projet |
 | `Art/Vehicles/Taxi/Taxi.fbx` + `Textures/` | **Meshy (CC BY 4.0)**, décimé par `import_meshy_taxi.py` | CC BY 4.0 — attribution Meshy |
+| `Art/Vehicles/Civilian/{Lynx,Vortex,Hyper}.fbx` (supercars) | modélisées par `Tools/Blender/build_wedges.py` et `build_hyper.py`, inspirées de photos de supercars existantes, sans logo ni nom de marque | propriété du projet |
 | `Art/City/Props/*.fbx` (palmier, lampadaire, ficus, fontaine, conteneur, banc, **mosquée**) | générés par `Tools/Blender/build_city_props.py` | propriété du projet (mosquée : création originale, non copie d'un édifice existant) |
 | `Art/City/Textures/Facades/*.png` (atlas de façades, silhouette) | générés par `FacadeTextureGenerator` sur les photos CC0 ci-dessus | propriété du projet |
 | `Art/Shaders/*`, `Art/Sky/*` (shaders, textures de bruit), `Resources/UI/*.png` | générés par `WeatheredSetup`, `LookSetup`, `UiSprites` | propriété du projet |

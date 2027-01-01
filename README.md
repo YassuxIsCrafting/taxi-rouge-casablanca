@@ -100,6 +100,23 @@ descendre (à l'arrêt ou presque, par la portière gauche ou la première sorti
 
 ![Au volant d'un taxi dans le centre](Docs/Screenshots/drive_city.png)
 
+### Supercars
+
+Trois voitures très rapides attendent garées près du départ, sur la grande place, et quelques autres sont garées en ville. Elles ne roulent jamais dans le trafic.
+
+| Voiture | Allure | Vitesse atteinte en 11 s |
+|---|---|---|
+| Lynx | rouge et noire, phares en Y | 246 km/h |
+| Vortex | grise, liserés rouges, dérive et grand aileron | 259 km/h |
+| Hyper | bleue et noire, grand arc argenté | 268 km/h |
+
+Modèles originaux inspirés de photos de supercars, sans logo ni marque ([build_wedges.py](Tools/Blender/build_wedges.py), [build_hyper.py](Tools/Blender/build_hyper.py)) ; formes simplifiées, non photoréalistes.
+
+**Flou de mouvement** : à partir de 90 km/h, plein effet à 180 km/h. Le décor file, la voiture du joueur reste nette.
+
+![Les trois supercars](Docs/Screenshots/supercars_place.png)
+![La Lynx à 199 km/h](Docs/Screenshots/speed_blur.png)
+
 ## Trafic
 
 Une trentaine de voitures IA circulent autour du joueur : petits taxis rouges, citadines, berlines, grands taxis, SUV,

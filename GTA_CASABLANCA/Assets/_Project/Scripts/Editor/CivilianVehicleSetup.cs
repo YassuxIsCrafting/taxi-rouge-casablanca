@@ -27,7 +27,7 @@ namespace GTA.Editor
         {
             public string name, paints; public VehicleCategory category = VehicleCategory.Car;
             public float weight, mass, top, power = 1f, radius, track, front, rear;   // wheels: Blender axles, front = +Z here
-            public float length, width, belt, height, seatZ; public bool parks = true; public float minRoadHalf, camera = 1f;
+            public float length, width, belt, height, seatZ; public bool parks = true; public float minRoadHalf, camera = 1f; public bool race;
         }
 
         static readonly Spec[] Specs =
@@ -38,6 +38,11 @@ namespace GTA.Editor
             new() { name = "Suv", weight = .11f, mass = 1700, top = 38, radius = .37f, track = .80f, front = 1.32f, rear = -1.32f, length = 4.40f, width = 1.84f, belt = 1.15f, height = 1.70f, seatZ = .1f, paints = "Black White Grey Navy Burgundy Beige", camera = 1.1f },
             new() { name = "Van", weight = .08f, mass = 1900, top = 32, power = .85f, radius = .34f, track = .82f, front = 1.62f, rear = -1.55f, length = 5.0f, width = 1.92f, belt = 1.26f, height = 2.15f, seatZ = .75f, paints = "White White Silver Blue", camera = 1.25f, minRoadHalf = 5f },
             new() { name = "Bus", weight = .04f, mass = 8000, top = 24, power = .6f, radius = .48f, track = 1.06f, front = 2.75f, rear = -2.55f, length = 9.85f, width = 2.5f, belt = 1.15f, height = 2.88f, seatZ = 3.9f, paints = "BusBlue BusGreen", parks = false, category = VehicleCategory.Bus, camera = 1.9f, minRoadHalf = 6.2f },
+            // race cars: never in the traffic, a few parked, two waiting near the start (PlaceRaceCars)
+            new() { name = "Lynx", weight = .03f, mass = 1350, top = 100, power = 1.42f, radius = .355f, track = .86f, front = 1.36f, rear = -1.36f, length = 4.62f, width = 2.02f, belt = .90f, height = 1.16f, seatZ = .05f, paints = "LynxRed White HyperBlue", race = true },
+            new() { name = "Vortex", weight = .02f, mass = 1300, top = 106, power = 1.48f, radius = .355f, track = .86f, front = 1.36f, rear = -1.36f, length = 4.66f, width = 2.02f, belt = .90f, height = 1.15f, seatZ = .05f, paints = "VortexGrey White LynxRed", race = true },
+            // two-tone hypercar (build_hyper.py): the paint is the front half, the rest is always black
+            new() { name = "Hyper", weight = .02f, mass = 1500, top = 112, power = 1.50f, radius = .35f, track = .85f, front = 1.37f, rear = -1.34f, length = 4.56f, width = 2.00f, belt = .92f, height = 1.20f, seatZ = -.1f, paints = "HyperBlue LynxRed White", race = true },
         };
 
         static readonly Spec Police = new() { name = "Police", mass = 1350, top = 41, power = 1.15f, radius = .32f, track = .76f, front = 1.42f, rear = -1.38f, length = 4.60f, width = 1.74f, belt = .97f, height = 1.44f, seatZ = .05f, category = VehicleCategory.Police };
@@ -47,6 +52,7 @@ namespace GTA.Editor
             ["White"] = new(.86f, .86f, .84f), ["Silver"] = new(.58f, .60f, .62f), ["Grey"] = new(.24f, .25f, .27f), ["Black"] = new(.035f, .035f, .04f),
             ["Blue"] = new(.10f, .26f, .52f), ["Navy"] = new(.04f, .08f, .20f), ["Yellow"] = new(.86f, .62f, .10f), ["Green"] = new(.12f, .34f, .22f),
             ["Orange"] = new(.80f, .30f, .07f), ["Red"] = new(.58f, .06f, .05f), ["Burgundy"] = new(.26f, .03f, .06f), ["Beige"] = new(.68f, .60f, .46f),
+            ["HyperBlue"] = new(.01f, .36f, .82f), ["LynxRed"] = new(.66f, .045f, .012f), ["VortexGrey"] = new(.36f, .37f, .39f),
             ["BusBlue"] = new(.10f, .34f, .60f), ["BusGreen"] = new(.10f, .42f, .30f),
         };
 
@@ -64,7 +70,7 @@ namespace GTA.Editor
             ProjectSetup.EnsureFolder(MaterialDir); ProjectSetup.EnsureFolder(PrefabDir);
             var list = new List<CityConfig.CarModel> { new() { prefab = taxi, weight = TaxiWeight, parks = true, paints = new Material[0] } };
             foreach (var s in Specs)
-                list.Add(new CityConfig.CarModel { prefab = BuildPrefab(s), weight = s.weight, parks = s.parks, minRoadHalf = s.minRoadHalf, paints = Array.ConvertAll(s.paints.Split(' '), Paint) });
+                list.Add(new CityConfig.CarModel { prefab = BuildPrefab(s), weight = s.weight, parks = s.parks, traffic = !s.race, minRoadHalf = s.minRoadHalf, paints = Array.ConvertAll(s.paints.Split(' '), Paint) });
             return list.ToArray();
         }
 
@@ -82,6 +88,9 @@ namespace GTA.Editor
             "VEH_Paint" => Paint("Silver"),
             "VEH_BlueL" or "VEH_BlueR" => Mat("Police_LightOff", new Color(.02f, .07f, .30f), .9f, 0f),
             "VEH_Stripe" => Mat("Police_Stripe", new Color(.02f, .06f, .25f), .5f, 0f),
+            "VEH_Gloss" => Mat("Hyper_Gloss", new Color(.010f, .010f, .012f), .93f, .1f),
+            "VEH_Silver" => Mat("Hyper_Silver", new Color(.74f, .75f, .77f), .85f, .3f),
+            "VEH_Accent" => Mat("Race_Accent", new Color(.70f, .015f, .015f), .70f, 0f),
             _ => throw new Exception("Unknown material slot " + slot),
         };
 
@@ -148,11 +157,40 @@ namespace GTA.Editor
             so.FindProperty("halfLength").floatValue = s.length * .5f; so.FindProperty("halfWidth").floatValue = s.width * .5f;
             so.FindProperty("cameraScale").floatValue = s.camera;
             so.FindProperty("groundMask").intValue = LayerMask.GetMask("Default", GameLayers.Terrain, GameLayers.Road, GameLayers.Building, GameLayers.Prop);
+            if (s.race)
+            {   // stiff, glued to the road, steering held back at speed
+                axle = rest + s.radius - s.mass * 9.81f / (4f * spring * 2.5f);
+                for (int i = 0; i < 4; i++) w.GetArrayElementAtIndex(i).vector3Value = new Vector3(i % 2 == 0 ? -s.track : s.track, axle, i < 2 ? s.front : s.rear);
+                so.FindProperty("spring").floatValue = spring * 2.5f; so.FindProperty("damper").floatValue = 4200f * k * 2f; so.FindProperty("maxStrut").floatValue = 5f;
+                so.FindProperty("grip").floatValue = 2.3f; so.FindProperty("brakeForce").floatValue = 26000f * k; so.FindProperty("downforce").floatValue = 1.4f * k;
+                so.FindProperty("steerAngleHigh").floatValue = 5f; so.FindProperty("steerToGrip").floatValue = 1.15f; so.FindProperty("centerOfMass").vector3Value = new Vector3(0, .22f, 0f);
+            }
             so.ApplyModifiedPropertiesWithoutUndo();
 
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{PrefabDir}/{s.name}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
+        }
+
+        /// <summary>One race car of each model waiting by the start, along the boulevard (a straight of 1.2 km). Not streamed: they are always there.</summary>
+        [MenuItem("GTA/Vehicles/Place Race Cars In City")]
+        public static string PlaceRaceCars()
+        {
+            var scene = EditorSceneManager.OpenScene($"{ProjectSetup.ScenesDir}/{SceneNames.CityMain}.unity", OpenSceneMode.Single);
+            AddRaceCars(); EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
+            return "Race cars by the start";
+        }
+
+        public static void AddRaceCars()
+        {
+            var old = GameObject.Find("Race Cars"); if (old != null) Object.DestroyImmediate(old);
+            var host = new GameObject("Race Cars").transform; float x = 90f;
+            foreach (var (model, paint) in new[] { ("Hyper", "HyperBlue"), ("Lynx", "LynxRed"), ("Vortex", "VortexGrey") })
+            {
+                var car = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>($"{PrefabDir}/{model}.prefab"), host);
+                car.transform.SetPositionAndRotation(new Vector3(x, 0.02f, 160.6f), Quaternion.Euler(0f, -115f, 0f)); x -= 8f;       // nose out: each one leaves without touching the next
+                var mr = car.GetComponentInChildren<MeshRenderer>(); var mats = mr.sharedMaterials; mats[0] = Paint(paint); mr.sharedMaterials = mats;
+            }
         }
 
         /// <summary>The police car prefab, and a PoliceManager in City_Main wired to the HUD.</summary>

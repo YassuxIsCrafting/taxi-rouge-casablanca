@@ -64,11 +64,13 @@ MonoBehaviour:
   - prefab: {fileID: 3376737296141275319, guid: 84438e1106a41a9418111d287b1fb40e, type: 3}
     weight: 0.34
     parks: 1
+    traffic: 1
     minRoadHalf: 0
     paints: []
   - prefab: {fileID: 1256293419419727597, guid: ef51e94a34c3a054e858bce6bb9c3fcb, type: 3}
     weight: 0.2
     parks: 1
+    traffic: 1
     minRoadHalf: 0
     paints:
     - {fileID: 2100000, guid: 2f483b336fb0479419278a5246667dd7, type: 2}
@@ -81,6 +83,7 @@ MonoBehaviour:
   - prefab: {fileID: 5904222640991178931, guid: 5bde51d4199cfb645adc5e425ac7c99d, type: 3}
     weight: 0.15
     parks: 1
+    traffic: 1
     minRoadHalf: 0
     paints:
     - {fileID: 2100000, guid: 7c8e47c708843d54cb021a809fe56515, type: 2}
@@ -93,12 +96,14 @@ MonoBehaviour:
   - prefab: {fileID: 6929843417602504853, guid: e53bff28f9650864c9baab167757312a, type: 3}
     weight: 0.08
     parks: 1
+    traffic: 1
     minRoadHalf: 0
     paints:
     - {fileID: 2100000, guid: 2f483b336fb0479419278a5246667dd7, type: 2}
   - prefab: {fileID: 129576134977279163, guid: 9296e32797eeeac43be484ce1e9b0ac3, type: 3}
     weight: 0.11
     parks: 1
+    traffic: 1
     minRoadHalf: 0
     paints:
     - {fileID: 2100000, guid: 7c8e47c708843d54cb021a809fe56515, type: 2}
@@ -110,6 +115,7 @@ MonoBehaviour:
   - prefab: {fileID: 474871621809935691, guid: 40ba91d5396f49e459c41f0f59195aaa, type: 3}
     weight: 0.08
     parks: 1
+    traffic: 1
     minRoadHalf: 5
     paints:
     - {fileID: 2100000, guid: 2f483b336fb0479419278a5246667dd7, type: 2}
@@ -119,10 +125,38 @@ MonoBehaviour:
   - prefab: {fileID: 4864920936918473442, guid: cb8ede6b2bae5644fa48542472379040, type: 3}
     weight: 0.04
     parks: 0
+    traffic: 1
     minRoadHalf: 6.2
     paints:
     - {fileID: 2100000, guid: 83c7a75012f956741a2b59730192bf01, type: 2}
     - {fileID: 2100000, guid: abf581e487e26c745b2a9b64ddd65aef, type: 2}
+  - prefab: {fileID: 1400788508269854064, guid: d74b29ddad4db70499d12fc09f263aa8, type: 3}
+    weight: 0.03
+    parks: 1
+    traffic: 0
+    minRoadHalf: 0
+    paints:
+    - {fileID: 2100000, guid: cb8bb57944b851d4db18a59033895aa5, type: 2}
+    - {fileID: 2100000, guid: 2f483b336fb0479419278a5246667dd7, type: 2}
+    - {fileID: 2100000, guid: 799ceb33ec906b049948f8413ee46d14, type: 2}
+  - prefab: {fileID: 8776582010764711647, guid: e63affffbb9aa2547ba090b8a1acab49, type: 3}
+    weight: 0.02
+    parks: 1
+    traffic: 0
+    minRoadHalf: 0
+    paints:
+    - {fileID: 2100000, guid: 726b4908b5ffcf84dbf6c7e9c6359c4c, type: 2}
+    - {fileID: 2100000, guid: 2f483b336fb0479419278a5246667dd7, type: 2}
+    - {fileID: 2100000, guid: cb8bb57944b851d4db18a59033895aa5, type: 2}
+  - prefab: {fileID: 3804377995051574099, guid: 52a9699f0310c2d4e9a0a02c2f5cb0e8, type: 3}
+    weight: 0.02
+    parks: 1
+    traffic: 0
+    minRoadHalf: 0
+    paints:
+    - {fileID: 2100000, guid: 799ceb33ec906b049948f8413ee46d14, type: 2}
+    - {fileID: 2100000, guid: cb8bb57944b851d4db18a59033895aa5, type: 2}
+    - {fileID: 2100000, guid: 2f483b336fb0479419278a5246667dd7, type: 2}
   skyMap: {fileID: 2800000, guid: 1c4e8dde411070446b59dbd054d8d212, type: 3}
   props:
   - kind: 0

@@ -118,7 +118,7 @@ namespace GTA.UI
                 UiKit.Place(_stars[i].rectTransform, topRight, new Vector2(-46 - i * 46, -112), new Vector2(40, 40));
             }
 
-            // speed dial: three quarters of a ring, filled up to 160 km/h
+            // speed dial: three quarters of a ring, filled up to 160 km/h, more for the race cars
             _dial = UiKit.Picture(root, "Speed", "Disc", UiKit.Night, 0).rectTransform;
             UiKit.Place(_dial, new Vector2(1, 0), new Vector2(-44, 40), new Vector2(210, 210));
             Arc("Track", new Color(1f, 1f, 1f, 0.14f)).fillAmount = 0.75f;
@@ -178,7 +178,7 @@ namespace GTA.UI
             _moneyPulse = Mathf.MoveTowards(_moneyPulse, 0f, dt * 2.5f);
             _moneyPill.localScale = Vector3.one * (1f + 0.18f * _moneyPulse * _moneyPulse);
             Set(_objectivePill, _objective.text != ""); Set(_timerPill, _timer.text != ""); Set(_dial, car != null);
-            if (car != null) _gauge.fillAmount = Mathf.Lerp(_gauge.fillAmount, 0.75f * Mathf.Clamp01(car.Speed * 3.6f / 160f), 1f - Mathf.Exp(-10f * dt));
+            if (car != null) _gauge.fillAmount = Mathf.Lerp(_gauge.fillAmount, 0.75f * Mathf.Clamp01(car.Speed * 3.6f / Mathf.Max(160f, car.MaxSpeed * 2.9f)), 1f - Mathf.Exp(-10f * dt));
         }
 
         static void Set(RectTransform rt, bool on) { if (rt.gameObject.activeSelf != on) rt.gameObject.SetActive(on); }

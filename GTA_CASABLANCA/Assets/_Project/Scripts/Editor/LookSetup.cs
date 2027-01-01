@@ -183,6 +183,7 @@ namespace GTA.Editor
 
             SoftShadows($"{dir}/PC_Renderer.asset"); SoftShadows($"{dir}/Ultra_Renderer.asset");
             Air($"{dir}/Mobile_Renderer.asset", 4, 10, 100f); Air($"{dir}/PC_Renderer.asset", 3, 16, 140f); Air($"{dir}/Ultra_Renderer.asset", 2, 28, 200f);
+            Speed($"{dir}/Mobile_Renderer.asset", 8); Speed($"{dir}/PC_Renderer.asset", 10); Speed($"{dir}/Ultra_Renderer.asset", 16);
 
             var qs = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/QualitySettings.asset")[0]);
             var levels = qs.FindProperty("m_QualitySettings");
@@ -234,6 +235,14 @@ namespace GTA.Editor
             var data = AssetDatabase.LoadAssetAtPath<ScriptableRendererData>(renderer); var air = (AirLight)Feature(data, typeof(AirLight));
             air.shader = Shader.Find("Hidden/GTA/Air Light"); air.gaps = AssetDatabase.LoadAssetAtPath<Texture2D>(WeatheredSetup.NoisePath); air.divider = divider; air.steps = steps; air.reach = reach;
             air.Create(); EditorUtility.SetDirty(air); EditorUtility.SetDirty(data); data.SetDirty();
+        }
+
+        /// <summary>Motion blur of the very high speeds.</summary>
+        static void Speed(string renderer, int instants)
+        {
+            var data = AssetDatabase.LoadAssetAtPath<ScriptableRendererData>(renderer); var blur = (SpeedBlur)Feature(data, typeof(SpeedBlur));
+            blur.shader = Shader.Find("Hidden/GTA/Speed Blur"); blur.instants = instants;
+            blur.Create(); EditorUtility.SetDirty(blur); EditorUtility.SetDirty(data); data.SetDirty();
         }
 
         /// <summary>The feature of this type in the renderer, added if missing.</summary>

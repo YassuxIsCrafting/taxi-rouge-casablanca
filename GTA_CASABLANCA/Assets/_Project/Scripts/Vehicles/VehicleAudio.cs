@@ -53,9 +53,10 @@ namespace GTA.Vehicles
             else if (!running && _engine.isPlaying) _engine.Stop();
             if (running)
             {
-                float k = Mathf.Clamp01(_speed / 30f);
-                float gear = Mathf.Repeat(k * 4f, 1f);                       // fake gear changes
-                _engine.pitch = 0.7f + gear * 0.6f + k * 0.5f + (_car.HasDriver ? _throttle * 0.15f : 0f);
+                bool race = _car.MaxSpeed > 60f;                                   // higher note, more gears
+                float k = Mathf.Clamp01(_speed / (race ? _car.MaxSpeed * 0.75f : 30f));
+                float gear = Mathf.Repeat(k * (race ? 6f : 4f), 1f);                       // fake gear changes
+                _engine.pitch = (race ? 1.05f : 0.7f) + gear * 0.6f + k * 0.5f + (_car.HasDriver ? _throttle * 0.15f : 0f);
                 _engine.volume = (_car.HasDriver ? 0.55f : 0.3f) * (0.6f + 0.4f * Mathf.Max(k, _throttle));
             }
             bool horn = Time.time < _hornUntil && near;

@@ -45,6 +45,10 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 - Rais de soleil coupés par les immeubles, faisceaux des phares la nuit.
 - Suite possible : halo des lampadaires.
 
+## Supercars et flou de vitesse ✅ (2027-01-01)
+- Lynx, Vortex et Hyper, de 246 à 268 km/h ; flou de mouvement à haute vitesse.
+- Suite possible : courses contre la montre ou contre des adversaires.
+
 ## GPS ✅ (2026-12-19)
 - Itinéraire par les rues sur la mini-carte, distance restante, tarif et chrono sur le trajet réel. Dans la version 0.2.0.
 

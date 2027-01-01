@@ -218,6 +218,8 @@ MonoBehaviour:
   grip: 1.6
   handbrakeRearGrip: 0.45
   downforce: 2.6
+  steerToGrip: 0
+  maxStrut: 100
   centerOfMass: {x: 0, y: 0.35, z: 0.05}
 --- !u!1 &6201159006294937426
 GameObject:

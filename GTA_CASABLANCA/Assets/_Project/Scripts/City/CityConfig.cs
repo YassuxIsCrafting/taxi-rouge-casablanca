@@ -35,6 +35,7 @@ namespace GTA.City
             public GameObject prefab;
             public float weight = 1f;
             public bool parks = true;
+            [Tooltip("Driven by the traffic (race cars only park).")] public bool traffic = true;
             [Tooltip("Narrowest road (half width, m) this model drives on.")] public float minRoadHalf;
             [Tooltip("Colours, put in material slot 0. Empty = keep the prefab's materials.")] public Material[] paints;
         }
@@ -53,7 +54,7 @@ namespace GTA.City
                 if (t <= 0f) break;
             }
             return last;
-            bool Fits(CarModel c) => c.prefab != null && (!parked || c.parks) && c.minRoadHalf <= roadHalf;
+            bool Fits(CarModel c) => c.prefab != null && (parked ? c.parks : c.traffic) && c.minRoadHalf <= roadHalf;
         }
 
         /// <summary>Instantiates the model in one of its colours (taxi when model is null).</summary>

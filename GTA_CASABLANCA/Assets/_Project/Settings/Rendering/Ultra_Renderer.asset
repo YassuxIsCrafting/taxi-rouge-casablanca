@@ -42,7 +42,8 @@ MonoBehaviour:
   - {fileID: 7833122117494664109}
   - {fileID: -2642827037588377067}
   - {fileID: 942619135687272556}
-  m_RendererFeatureMap: ad6b866f10d7b46c1532bfc5cfca52db6c2820151cdb140dl
+  - {fileID: 8202765647689602479}
+  m_RendererFeatureMap: ad6b866f10d7b46c1532bfc5cfca52db6c2820151cdb140dafd5507ee513d671l
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
@@ -115,3 +116,20 @@ MonoBehaviour:
     BlurQuality: 0
     Falloff: 100
     SampleCount: -1
+--- !u!114 &8202765647689602479
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebba6965acdcd9d4dbc541e97737f33d, type: 3}
+  m_Name: SpeedBlur
+  m_EditorClassIdentifier: GTA.City::GTA.City.SpeedBlur
+  m_Active: 1
+  shader: {fileID: 4800000, guid: d2d46605f0edcad4cb00583e02cecf46, type: 3}
+  instants: 16
+  shutter: 0.03
+  speeds: {x: 25, y: 50}

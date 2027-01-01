@@ -21,7 +21,7 @@ namespace GTA.Tests.PlayMode
             yield return SceneManager.LoadSceneAsync(SceneNames.CityMain, LoadSceneMode.Single);
             _fx = Object.FindAnyObjectByType<StreetParticles>(); _pc = Object.FindAnyObjectByType<PlayerCharacterController>();
             Assert.That(_fx, Is.Not.Null, "Street Particles missing from City_Main"); _L = CityRuntime.GetLayout(_fx.config.seed);
-            for (float t = 0f; t < 12f && Object.FindAnyObjectByType<VehicleController>() == null; t += 0.25f) yield return new WaitForSeconds(0.25f);
+            for (float t = 0f; t < 12f && Nearest() == null; t += 0.25f) yield return new WaitForSeconds(0.25f);
         }
 
         VehicleController Nearest()
@@ -29,7 +29,7 @@ namespace GTA.Tests.PlayMode
             VehicleController best = null; float d = float.MaxValue;
             foreach (var v in Object.FindObjectsByType<VehicleController>())
             {
-                if (v.InTraffic) continue;
+                if (v.InTraffic || v.MaxSpeed > 60f) continue;              // an ordinary parked car
                 float e = (v.transform.position - _pc.transform.position).sqrMagnitude; if (e < d) { d = e; best = v; }
             }
             return best;

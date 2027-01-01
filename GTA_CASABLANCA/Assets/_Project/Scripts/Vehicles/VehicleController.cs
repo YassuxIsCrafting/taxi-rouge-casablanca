@@ -49,6 +49,8 @@ namespace GTA.Vehicles
         [SerializeField] float grip = 1.6f;             // friction coefficient (arcade)
         [SerializeField] float handbrakeRearGrip = 0.45f;
         [SerializeField] float downforce = 2.5f;
+        [SerializeField, Tooltip("Race cars: at speed the wheels turn no more than the tyres can hold (times this). 0 = off")] float steerToGrip = 0f;
+        [SerializeField, Tooltip("Most a wheel may push up, times the weight it carries (kerbs taken at high speed)")] float maxStrut = 100f;
         [SerializeField] Vector3 centerOfMass = new(0f, 0.35f, 0.05f);
 
         Rigidbody _rb;
@@ -62,6 +64,11 @@ namespace GTA.Vehicles
         public VehicleCategory Category => category;
         public float HalfLength => halfLength;
         public float HalfWidth => halfWidth;
+        /// <summary>Speed the engine pulls towards, never quite reached (m/s).</summary>
+        public float MaxSpeed => maxSpeed;
+        /// <summary>The car the player drives, null on foot.</summary>
+        public static VehicleController Player { get; set; }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Forget() => Player = null;
         public float CameraScale => cameraScale;
         public Transform DriverSeat => driverSeat != null ? driverSeat : transform;
         public Transform CameraTarget => cameraTarget != null ? cameraTarget : transform;
@@ -155,6 +162,12 @@ namespace GTA.Vehicles
             float speedRatio = Mathf.Clamp01(Mathf.Abs(vForward) / maxSpeed);
 
             float targetSteer = _steerInput * Mathf.Lerp(steerAngleLow, steerAngleHigh, speedRatio);
+            if (steerToGrip > 0f && vForward > 5f)
+            {
+                float v2 = vForward * vForward, hold = grip * (9.81f + downforce * v2 / _rb.mass);
+                float most = Mathf.Atan((wheels[0].z - wheels[2].z) * hold * steerToGrip / v2) * Mathf.Rad2Deg;
+                targetSteer = Mathf.Clamp(targetSteer, -most, most);
+            }
             _steerAngle = Mathf.MoveTowards(_steerAngle, targetSteer, steerSpeed * dt);
             float massPerWheel = _rb.mass / wheels.Length;
 
@@ -180,7 +193,7 @@ namespace GTA.Vehicles
                 float compression = maxDist - hit.distance;
                 float compVel = (compression - _compression[i]) / dt;
                 _compression[i] = compression;
-                float suspension = Mathf.Max(0f, compression * spring + compVel * damper);
+                float suspension = Mathf.Clamp(compression * spring + compVel * damper, 0f, maxStrut * massPerWheel * 9.81f);
                 _rb.AddForceAtPosition(up * suspension, origin);
 
                 // wheel frame on the ground plane
