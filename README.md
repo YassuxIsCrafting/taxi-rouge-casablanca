@@ -143,7 +143,7 @@ ajoutés aux taxis sont générés par [build_vehicles.py](Tools/Blender/build_v
 |---|---|
 | ![](Docs/Screenshots/traffic_street.png) | ![](Docs/Screenshots/traffic_aerial.png) |
 
-## Démo 0.3.0 (Windows)
+## Démo 0.4.0 (Windows)
 
 - Télécharger : release GitHub (voir [Docs/Launcher/FICHE.md](Docs/Launcher/FICHE.md)), décompresser, lancer `TaxiRouge.exe`.
 - Menu principal : Jouer, Crédits, Quitter. En jeu, **Échap** : pause, options (sensibilité, axe inversé, volume, qualité), commandes.
