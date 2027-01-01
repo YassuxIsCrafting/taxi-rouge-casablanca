@@ -117,6 +117,12 @@ Modèles originaux inspirés de photos de supercars, sans logo ni marque ([build
 ![Les trois supercars](Docs/Screenshots/supercars_place.png)
 ![La Lynx à 199 km/h](Docs/Screenshots/speed_blur.png)
 
+### Étalonnage de cinéma
+
+Ombres bleutées, lumières dorées, léger halo autour du soleil et des lampes, bords de l'image assombris. L'interface n'est pas touchée.
+
+![Face au soleil, avant et après](Docs/Screenshots/etalonnage.png)
+
 ## Trafic
 
 Une trentaine de voitures IA circulent autour du joueur : petits taxis rouges, citadines, berlines, grands taxis, SUV,

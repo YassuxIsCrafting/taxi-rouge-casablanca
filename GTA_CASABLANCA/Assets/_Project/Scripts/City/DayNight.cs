@@ -72,7 +72,7 @@ namespace GTA.City
             sun.transform.rotation = Quaternion.LookRotation(isMoon ? to : -to);
             c /= power; c.a = 1f; sun.color = c.gamma; sun.intensity = power; sun.useColorTemperature = false;
             Shader.SetGlobalFloat(Softness, shadowSoftness);
-            AirLight.Sun = isMoon ? moon * (shafts * 0.5f) : day * (shafts * Mathf.Lerp(1f, 0.3f, Mathf.InverseLerp(15f, 55f, e)));      // the low sun is the one seen in the air
+            AirLight.Sun = isMoon ? moon * (shafts * 0.5f) : day * (shafts * Mathf.Lerp(1f, 0.3f, Mathf.InverseLerp(4f, 24f, e)));      // the low sun is the one seen in the air
 
             var ambient = _cycle.Ambient(to);
             RenderSettings.sun = sun; RenderSettings.skybox = sky;

@@ -518,3 +518,27 @@ Défaut trouvé par l'essai du flou et corrigé : le trajet vertical était inve
 Essai adapté : ceux des particules prenaient une supercar comme « voiture garée ordinaire » ; ils attendent maintenant une voiture de rue.
 Limites : les instants sont reconstruits à partir d'une seule image et du mouvement de la caméra, la ville n'est pas dessinée plusieurs fois ; les autres
 voitures sont floutées par le mouvement de la caméra, pas par le leur.
+
+## Étalonnage de cinéma — 1er janvier 2027 (exe local non publié)
+
+Mêmes vues, temps figé, éditeur, qualité Moyen.
+
+| # | Contrôle | Résultat | Preuve |
+|---|---|---|---|
+| 142 | Ombres bleutées : bleu/rouge des pixels sombres 0,78 → 1,23 (16 h 24) et 0,90 → 1,25 (15 h) | ✅ | captures mesurées |
+| 143 | Lumières dorées : rouge/bleu des pixels clairs 1,14 → 1,21 et 1,12 → 1,15 | ✅ | captures mesurées |
+| 144 | Halo léger : face au soleil à 16 h 24, 21,5 % de l'image brûlée avant, 0,1 % après ; le disque et les façades se voient | ✅ | `etalonnage.png` |
+| 145 | Bords assombris (vignette 0,22 → 0,33), interface intacte, nuit lisible | ✅ | captures, `GradingTests` |
+| 146 | 53 essais en jeu et 62 essais éditeur ; exe construit, 5 lancements sans exception | ✅ | `TestResults.xml`, journaux de l'exe |
+
+Images/s à l'arrêt, trois relevés par lancement, ancien exe puis nouveau :
+
+| Réglage | Avant | Après |
+|---|---|---|
+| Moyen, 16 h 30 | 22, 27, 25 et 20, 28, 26 | 15, 22, 25 et 30, 31, 31 |
+| Moyen, 22 h | 21, 35, 29 | 20, 34, 34 |
+| Bas, 16 h 30 | 49, 60, 50 | 45, 60, 60 |
+| Ultra, 16 h 30 | 13, 23, 23 | 11, 23, 23 |
+
+Aucun coût mesurable : les écarts viennent du PC. Défaut trouvé et corrigé : le bloom se déclenchait sur tout le ciel clair (seuil 1,1 → 2,5).
+Les rais de soleil sont plus faibles qu'avant dès que le soleil dépasse 4° ; ceux du soir ne changent pas.

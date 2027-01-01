@@ -242,6 +242,8 @@ Tags : `Vehicle NPC Police Interactable SpawnPoint Sector` (+ `Player`, `MainCam
 - **Lumière dans l'air** : `AirLight` (ScriptableRendererFeature des 3 renderers, posé par `LookSetup.Air`) et `AirLight.shader`. Petite image (1/4, 1/3, 1/2
   selon la qualité) : rayon suivi jusqu'à la profondeur, carte d'ombres du soleil (10 / 16 / 28 points), cônes des phares ; lissage, puis ajout avant le
   post-traitement. `DayNight` donne la couleur, `NightLights` les lampes (8 au plus).
+- **Étalonnage** : `City_VolumeProfile`, écrit par `LookSetup.BuildGrading` (ne pas régler à la main). Le seuil du bloom (2,5) est au-dessus du ciel clair :
+  seuls le soleil, ses reflets et les lampes rayonnent ; plus bas, tout le ciel brûle. Les rais de `DayNight` faiblissent quand le soleil monte de 4° à 24°.
 - **Flou de vitesse** : `SpeedBlur` (ScriptableRendererFeature des 3 renderers, posé par `LookSetup.Speed`) et `SpeedBlur.shader`, avant le post-traitement.
   Le trajet de chaque point à l'écran vient de la profondeur et de la caméra de l'image précédente ; moyenne de 8 / 10 / 16 instants selon la qualité, pose
   de 0,03 s quel que soit le nombre d'images/s, puis lissage le long du trajet. La voiture du joueur (`VehicleController.Player`) est masquée par sa boîte.

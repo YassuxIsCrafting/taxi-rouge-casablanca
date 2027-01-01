@@ -117,7 +117,8 @@ namespace GTA.Editor
         }
 
         // ---------------------------------------------------------------- colour grading
-        static void BuildGrading()
+        /// <summary>A film look: blue in the shadows, gold in the lights, a soft halo around the sun, darker edges.</summary>
+        public static void BuildGrading()
         {
             var p = AssetDatabase.LoadAssetAtPath<VolumeProfile>(ProjectSetup.CityVolumeProfile);
             T Get<T>() where T : VolumeComponent
@@ -128,10 +129,10 @@ namespace GTA.Editor
             Get<Tonemapping>().mode.Override(TonemappingMode.ACES);
             var col = Get<ColorAdjustments>(); col.postExposure.Override(0.35f); col.contrast.Override(6f); col.saturation.Override(9f);
             var smh = Get<ShadowsMidtonesHighlights>();
-            smh.shadows.Override(new Vector4(0.95f, 1.0f, 1.07f, 0.02f)); smh.midtones.Override(new Vector4(1.0f, 1.0f, 0.99f, 0f)); smh.highlights.Override(new Vector4(1.05f, 1.0f, 0.92f, 0f));
-            var bloom = Get<Bloom>(); bloom.threshold.Override(1.1f); bloom.intensity.Override(0.38f); bloom.scatter.Override(0.62f); bloom.tint.Override(new Color(1f, 0.93f, 0.82f));
+            smh.shadows.Override(new Vector4(0.78f, 0.97f, 1.28f, 0.025f)); smh.midtones.Override(new Vector4(1.0f, 1.0f, 0.99f, 0f)); smh.highlights.Override(new Vector4(1.03f, 0.925f, 0.81f, 0f));
+            var bloom = Get<Bloom>(); bloom.threshold.Override(2.5f); bloom.intensity.Override(1f); bloom.scatter.Override(0.7f); bloom.tint.Override(new Color(1f, 0.84f, 0.6f));      // above the bright sky: only the sun, its glints and the lamps glow
             bloom.highQualityFiltering.Override(false); bloom.downscale.Override(BloomDownscaleMode.Half);
-            var vig = Get<Vignette>(); vig.intensity.Override(0.22f); vig.smoothness.Override(0.45f);
+            var vig = Get<Vignette>(); vig.intensity.Override(0.33f); vig.smoothness.Override(0.45f);
             foreach (var c in p.components) EditorUtility.SetDirty(c);
             EditorUtility.SetDirty(p);
         }

@@ -45,6 +45,9 @@ Les estimations sont indicatives. Chaque phase se termine par une vérification 
 - Rais de soleil coupés par les immeubles, faisceaux des phares la nuit.
 - Suite possible : halo des lampadaires.
 
+## Étalonnage de cinéma ✅ (2027-01-01)
+- Ombres bleutées, lumières dorées, halo du soleil, bords assombris.
+
 ## Supercars et flou de vitesse ✅ (2027-01-01)
 - Lynx, Vortex et Hyper, de 246 à 268 km/h ; flou de mouvement à haute vitesse.
 - Suite possible : courses contre la montre ou contre des adversaires.
