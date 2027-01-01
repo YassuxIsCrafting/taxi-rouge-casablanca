@@ -14,7 +14,22 @@ namespace GTA.Tests.PlayMode
     {
         int _level;
         [SetUp] public void Keep() => _level = QualitySettings.GetQualityLevel();
-        [TearDown] public void Restore() => QualitySettings.SetQualityLevel(_level, true);
+        [TearDown] public void Restore() { QualitySettings.SetQualityLevel(_level, true); GameSettings.OverrideDefinition(-1); }
+
+        [UnityTest]
+        public IEnumerator Definition_LimitsTheLinesDrawn_AtEveryQuality()
+        {
+            yield return SceneManager.LoadSceneAsync(SceneNames.CityMain, LoadSceneMode.Single);
+            for (int q = 0; q < 3; q++)
+            {
+                QualitySettings.SetQualityLevel(q, true);
+                GameSettings.OverrideDefinition(3); yield return null; yield return null;
+                int all = RenderDefinition.Drawn.y;
+                Assert.That(all, Is.EqualTo(Screen.height * (q == 0 ? 0.8f : 1f)).Within(1.5f), "every pixel, but for Bas");
+                GameSettings.OverrideDefinition(0); yield return null; yield return null;
+                Assert.That(RenderDefinition.Drawn.y, Is.EqualTo(all * RenderDefinition.Scale(720, Screen.height)).Within(1.5f));
+            }
+        }
 
         [UnityTest]
         public IEnumerator Reflections_FollowTheQualityLevel()

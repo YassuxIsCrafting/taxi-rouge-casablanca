@@ -11,7 +11,7 @@ namespace GTA.UI
     public sealed class PauseMenu : MonoBehaviour
     {
         GameObject _root, _main, _options, _controls;
-        Text _title, _mouse, _volume, _quality, _qualityHelp, _view, _viewHelp, _invert;
+        Text _title, _mouse, _volume, _quality, _qualityHelp, _view, _viewHelp, _definition, _definitionHelp, _invert;
 
         static readonly string[] QualityHelp =
         {
@@ -56,6 +56,9 @@ namespace GTA.UI
             _quality = Option(_options, "Qualité graphique", () => GameSettings.Quality = (GameSettings.Quality + 1) % QualitySettings.names.Length);
             _qualityHelp = UiKit.Label(_options.transform, "Quality Help", "", 22, UiKit.Dim, TextAnchor.UpperLeft);
             _qualityHelp.gameObject.AddComponent<LayoutElement>().preferredHeight = 40;
+            _definition = Option(_options, "Définition", () => GameSettings.Definition = (GameSettings.Definition + 1) % GameSettings.DefinitionNames.Length);
+            _definitionHelp = UiKit.Label(_options.transform, "Definition Help", "", 22, UiKit.Dim, TextAnchor.UpperLeft);
+            _definitionHelp.gameObject.AddComponent<LayoutElement>().preferredHeight = 40;
             _view = Option(_options, "Distance d'affichage", () => GameSettings.ViewLevel = (GameSettings.ViewLevel + 1) % GameSettings.ViewNames.Length);
             _viewHelp = UiKit.Label(_options.transform, "View Help", "", 22, UiKit.Dim, TextAnchor.UpperLeft);
             _viewHelp.gameObject.AddComponent<LayoutElement>().preferredHeight = 40;
@@ -92,6 +95,9 @@ namespace GTA.UI
             _quality.text = QualitySettings.names[q];
             _view.text = GameSettings.ViewNames[GameSettings.ViewLevel];
             _viewHelp.text = ViewHelp[GameSettings.ViewLevel];
+            RenderDefinition.Apply(); var drawn = RenderDefinition.Drawn;
+            _definition.text = GameSettings.DefinitionNames[GameSettings.Definition];
+            _definitionHelp.text = $"Ville dessinée en {drawn.x} × {drawn.y}" + (drawn.y < Screen.height ? " : plus bas, plus fluide. Les textes restent nets." : ", tous les pixels de la fenêtre.");
             _qualityHelp.text = q < QualityHelp.Length ? QualityHelp[q] : "";
         }
 

@@ -236,6 +236,8 @@ Tags : `Vehicle NPC Police Interactable SpawnPoint Sector` (+ `Player`, `MainCam
 - `*_Mask.png` des façades : R métal (vitres), G mur nu, B toile des stores, A brillance.
 - Relief : `MeshSink.Opening` renfonce fenêtres, portes et vitrines (12 à 32 cm, table `FacadeAtlas.Opening`) ; `Relief()` creuse les joints
   dans le shader ; `ASHLAR` = pierre de taille. `LEATHER` et `GLASS` : cuir et vitres. La rugosité de chaque matière est dans les tables de `WeatheredSetup`.
+- Définition (Options, `GameSettings.Definition`) : 720p, 900p, 1080p ou Écran. `RenderDefinition` règle l’échelle de rendu URP selon la hauteur de la
+  fenêtre, multipliée par celle de la qualité (Bas : 0,8) ; l’interface garde tous les pixels. Exe : `-definition 0|1|2|3`.
 - Distance d’affichage (Options, `GameSettings.ViewLevel`) : Nul 120 m, Moyen 250 m, Bien 450 m, Épique 900 m. `WorldStreamer` charge le sol, les
   collisions et le mobilier par secteur ; `CityDetailStreamer` charge les immeubles détaillés par carrés de 125 m : tout autour à moins de 130 m,
   puis seulement devant la caméra (libérés 8 s après être sortis de la vue). Ailleurs, `CitySkyline` montre la version légère.

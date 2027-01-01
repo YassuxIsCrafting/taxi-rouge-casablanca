@@ -1,7 +1,7 @@
 {
     "name": "GTA.Core",
     "rootNamespace": "GTA.Core",
-    "references": [],
+    "references": ["Unity.RenderPipelines.Core.Runtime","Unity.RenderPipelines.Universal.Runtime"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

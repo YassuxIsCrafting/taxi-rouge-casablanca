@@ -388,3 +388,25 @@ de pixels). Remesuré après avoir fermé Caméra, Edge et Teams, qualité Moyen
 
 ✅ Le jour-nuit tourne comme la 0.3.0 (60 est le plafond du jeu, un petit écart en 1280 × 720 ne se verrait pas). ⚠️ Sur un écran très défini, les deux
 versions restent vers 30 images/s en Moyen : il manque un réglage de définition dans les Options.
+
+### Réglage « Définition » (1er janvier 2027)
+
+Options → Définition : 720p, 900p, 1080p (par défaut) ou Écran. Exe local non publié, fenêtre de 2880 × 1827, distance Moyen, joueur immobile :
+
+| Qualité | Définition | Ville dessinée en | Images/s (trois relevés de 10 s, le premier pendant le chargement) |
+|---|---|---|---|
+| Moyen | Écran (comme avant) | 2880 × 1827 | 24, 32, 31 |
+| Moyen | 1080p, par défaut | 1702 × 1080 | 36, 49, 49 |
+| Moyen, 22 h | 1080p | 1702 × 1080 | 44, 49, 49 |
+| Moyen | 900p | 1419 × 900 | 40, 57, 53 |
+| Moyen | 720p | 1135 × 720 | 43, 60, 60 |
+| Bas | 1080p | 1362 × 864 | 54, 60, 60 |
+
+| # | Contrôle | Résultat | Preuve |
+|---|---|---|---|
+| 116 | La définition limite les lignes dessinées dans les trois qualités, jamais plus que la fenêtre | ✅ | `Definition_LimitsTheLinesDrawn_AtEveryQuality`, `Definition_NeverDrawsMoreThanTheWindow` |
+| 117 | Ligne dans les Options, clic, taille réelle affichée, textes nets | ✅ | capture |
+| 118 | EditMode 45 / 45, PlayMode 31 / 31 | ✅ | Test Runner |
+
+Défaut trouvé à la mesure et corrigé : avec `-definition` au lancement, la réduction s'appliquait deux fois. Ce cas n'a pas de test automatique, il se
+vérifie dans le journal (`drawn=`).
