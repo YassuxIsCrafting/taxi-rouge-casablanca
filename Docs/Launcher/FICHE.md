@@ -33,11 +33,13 @@ Champs du formulaire « Nouveau jeu », à copier tels quels.
 >   qui marchent, traversent, s'écartent quand tu fonces sur eux.
 > • Cycle jour-nuit : soleil, lune et étoiles, avec fenêtres, lampadaires et phares allumés la nuit.
 > • Les courses de taxi : monte dans un taxi rouge, un client appelle. Va le chercher, puis dépose-le à son adresse avant
->   la fin du chrono. 15 DH de prise en charge, 6 DH par 100 m, pourboire si tu es rapide. Ton argent est sauvegardé.
+>   la fin du chrono. 30 DH de prise en charge, 20 DH par 100 m, pourboire si tu es rapide. Ton argent est sauvegardé.
+> • Tu commences avec 2 000 DH : achète ton taxi, puis un studio, un appartement ou une villa. Les logements sont meublés,
+>   tu peux y entrer et y dormir.
 > • La police : étoiles de recherche, poursuites, arrestation et amende.
 > • Mini-carte avec GPS, quartiers, menu pause avec options (sensibilité, volume, qualité graphique, définition, distance d'affichage).
 >
-> Version de démonstration 0.4.0 : d'autres missions, plus de personnages, la médina et la corniche
+> Version de démonstration 0.5.0 : d'autres missions, plus de personnages, la médina et la corniche
 > animées arriveront dans les prochaines versions.
 >
 > Configuration conseillée : Windows 10/11 64 bits, carte graphique compatible DirectX 11 ou 12, 8 Go de RAM, clavier et souris.
@@ -57,11 +59,11 @@ Champs du formulaire « Nouveau jeu », à copier tels quels.
 
 | Champ | Valeur |
 |---|---|
-| URL du build | https://github.com/YassuxIsCrafting/taxi-rouge-casablanca/releases/download/v0.4.0/TaxiRouge_0.4.0_Windows.zip |
+| URL du build | https://github.com/YassuxIsCrafting/taxi-rouge-casablanca/releases/download/v0.5.0/TaxiRouge_0.5.0_Windows.zip |
 | Type d'installation | Auto (le fichier est un .zip) |
 | Exécutable du jeu | `TaxiRouge.exe` |
-| Version | 0.4.0 |
-| Taille (octets) | 1068752911 |
+| Version | 0.5.0 |
+| Taille (octets) | 1325233634 |
 
 ## Boutique
 
