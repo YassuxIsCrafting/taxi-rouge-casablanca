@@ -37,6 +37,7 @@ namespace GTA.Editor
             visual.transform.localRotation = Quaternion.Euler(0f, 180f, 0f); // the prop export faces -Z: turn it to the car's +Z forward
             var mat = City.CitySetup.TaxiMaterial();
             foreach (var r in visual.GetComponentsInChildren<MeshRenderer>()) r.sharedMaterial = mat;
+            if (visual.GetComponentInChildren<MeshRenderer>().transform != visual.transform) throw new System.Exception("Taxi.fbx: the body must be the root, the wheels its children");
 
             Transform Child(string name, Vector3 local)
             {
@@ -54,6 +55,12 @@ namespace GTA.Editor
             so.FindProperty("cameraTarget").objectReferenceValue = camTarget;
             var ep = so.FindProperty("exitPoints"); ep.arraySize = exits.Length;
             for (int i = 0; i < exits.Length; i++) ep.GetArrayElementAtIndex(i).objectReferenceValue = exits[i];
+            // the axles of the model (Tools/Blender/import_meshy_taxi.py prints them), origins placed so that the car settles with its tyres on the ground
+            const float radius = .308f, track = .704f, front = 1.138f, rear = -1.335f;
+            float axle = .30f + radius - 1250f * 9.81f / (4f * 38000f);
+            var w = so.FindProperty("wheels"); w.arraySize = 4;
+            for (int i = 0; i < 4; i++) w.GetArrayElementAtIndex(i).vector3Value = new Vector3(i % 2 == 0 ? -track : track, axle, i < 2 ? front : rear);
+            so.FindProperty("wheelRadius").floatValue = radius;
             so.FindProperty("groundMask").intValue = LayerMask.GetMask("Default", GameLayers.Terrain, GameLayers.Road, GameLayers.Building, GameLayers.Prop);
             so.ApplyModifiedPropertiesWithoutUndo();
 

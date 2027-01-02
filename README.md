@@ -93,6 +93,8 @@ descendre (à l'arrêt ou presque, par la portière gauche ou la première sorti
   latérale limitée par la friction, moteur / frein / marche arrière, braquage qui diminue avec la vitesse, frein à main
   qui fait glisser l'arrière, appui aérodynamique, remise sur roues automatique après un tonneau.
 - ~0 à 80 km/h en 6 s, ~110 km/h en pointe ; franchit les bordures de trottoir ; s'arrête contre les murs.
+- **Roues qui tournent vraiment** : chaque voiture est une carrosserie et quatre roues séparées. Elles roulent selon la distance parcourue, braquent,
+  suivent la suspension, et le frein à main bloque celles de l'arrière. Pareil pour le trafic et la police.
 - Voitures garées « endormies » (cinématiques, aucun coût) jusqu'à ce qu'on y monte ; une voiture prise est rattachée à
   la scène principale (le streaming ne la détruit pas) et ne réapparaît pas à sa place d'origine.
 - Caméra de conduite plus reculée, qui suit la voiture et se replace derrière elle.

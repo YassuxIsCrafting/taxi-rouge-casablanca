@@ -95,6 +95,44 @@ namespace GTA.Tests
         }
 
         [UnityTest]
+        public IEnumerator Wheels_RollWithTheRoad_Steer_AndLock()
+        {
+            var w = _car.GetComponent<VehicleWheels>();
+            Assert.That(w, Is.Not.Null); Assert.That(w.Count, Is.EqualTo(4), "the taxi has four wheels of its own");
+            yield return GetIn();
+            // pushed at walking pace: the angle is the distance covered divided by the radius
+            _pvi.DriveOverride = Vector2.zero;
+            yield return new WaitForSeconds(1f);
+            float from = w.Spin(0), way = 0f; var last = _car.transform.position; float until = Time.time + 2f;
+            while (Time.time < until)
+            {
+                _car.Body.linearVelocity = _car.transform.forward * 1f; yield return new WaitForEndOfFrame();
+                way += Vector3.Dot(_car.transform.position - last, _car.transform.forward); last = _car.transform.position;
+            }
+            Assert.That(way, Is.GreaterThan(1f));
+            Assert.That(w.Spin(0) - from, Is.EqualTo(way / w.Radius(0) * Mathf.Rad2Deg).Within(8f), "a wheel rolls without slipping");
+            // the hub stays in its place, the front wheels turn towards the curve, the rear ones do not
+            var hub = _car.transform.InverseTransformPoint(w.Get(0).position);
+            Assert.That(hub.y, Is.EqualTo(w.Radius(0)).Within(.1f)); Assert.That(hub.x, Is.LessThan(-.6f)); Assert.That(hub.z, Is.GreaterThan(1f));
+            yield return Drive(new Vector2(1f, .3f), 1f);
+            Assert.That(w.SteerAngle, Is.GreaterThan(15f), "right");
+            Assert.That(Axle(0), Is.EqualTo(w.SteerAngle).Within(2f)); Assert.That(Axle(2), Is.EqualTo(0f).Within(1f));
+            yield return Drive(new Vector2(0f, 1f), 3f);
+            _pvi.DriveOverride = Vector2.zero; _pvi.HandbrakeOverride = true;
+            yield return new WaitForSeconds(.1f);
+            float rear = w.Spin(2), front = w.Spin(0);
+            yield return new WaitForSeconds(.3f);
+            Assert.That(w.Spin(2), Is.EqualTo(rear), "the handbrake holds the rear wheels"); Assert.That(w.Spin(0), Is.GreaterThan(front + 30f));
+
+            // yaw of a wheel's axle in the car (an axle has no side: folded to +-90)
+            float Axle(int i)
+            {
+                var a = _car.transform.InverseTransformDirection(w.Get(i).right); float d = -Mathf.Atan2(a.z, a.x) * Mathf.Rad2Deg;
+                return d > 90f ? d - 180f : d < -90f ? d + 180f : d;
+            }
+        }
+
+        [UnityTest]
         public IEnumerator Camera_FollowsTheCar()
         {
             yield return GetIn();

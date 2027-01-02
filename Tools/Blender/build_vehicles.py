@@ -2,12 +2,13 @@
 GTA CASABLANCA - civilian vehicles, modelled from scratch (Blender 5.x, headless):
   blender --background --factory-startup --python build_vehicles.py -- <out_dir> [preview_dir] [Name ...]
 
-Original, unbranded designs: Hatch, Sedan, GrandTaxi (sedan + roof sign), Suv, Van, Bus, Police (sedan + light bar). One mesh per vehicle, front towards -Y,
+Original, unbranded designs: Hatch, Sedan, GrandTaxi (sedan + roof sign), Suv, Van, Bus, Police (sedan + light bar). A body and its four wheels (car_wheels.py), front towards -Y,
 origin on the ground. Slot 0 is always VEH_Paint: the game swaps it for the paint of its choice.
 A body is a lofted half section (8 points) along the length, mirrored; windows are inset panels, wheel arches are cut out.
 """
 import bpy, bmesh, math, os, sys
 from mathutils import Vector as V, Matrix
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import car_wheels
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 OUT, PREVIEW, ONLY = argv[0], (argv[1] if len(argv) > 1 else ""), argv[2:]
@@ -133,16 +134,17 @@ def build(name, d):
                               matrix=Matrix.Translation(c) @ Matrix.Rotation(sgn * math.pi / 2, 4, "Y"))
         for f in bm.faces: f.material_index = IDX[mat]
         return add(bm, "part")
-    wt = R * .62
+    wt = R * .62; wheels = []
     for ay in d["axles"]:
         for s in (1, -1):
-            x = s * d["track"]
+            x = s * d["track"]; first = len(objs)
             t = disc((x, ay, R), R, wt, "Tyre", 28); apply(t, "BEVEL", width=.03, segments=2, limit_method="ANGLE", angle_limit=1.0)
             disc((x + s * (wt / 2 - .004), ay, R), R * .66, .03, "Chrome", 24, R * .60, s)
             disc((x + s * (wt / 2 + .008), ay, R), R * .20, .03, "Black", 12, None, s)
             for k in range(5):     # dark slots between the spokes
                 a = k * 2 * math.pi / 5 + .3
                 disc((x + s * (wt / 2 + .010), ay + math.cos(a) * R * .41, R + math.sin(a) * R * .41), R * .12, .012, "Black", 8)
+            wheels.append((objs[first:], (x, ay, R))); del objs[first:]
     def at(y):
         for i in range(len(st) - 1):
             if st[i][0] <= y <= st[i + 1][0]:
@@ -232,6 +234,7 @@ def build(name, d):
     body.name = body.data.name = name
     bpy.ops.object.shade_smooth_by_angle(angle=math.radians(32))
     apply(body, "TRIANGULATE")
+    wheels = [car_wheels.assemble(parts, hub, bpy.context.scene, 32) for parts, hub in wheels]; car_wheels.attach(body, wheels); print(car_wheels.check(body, wheels))
     co = [v.co for v in body.data.vertices]; dims = [round(max(c[i] for c in co) - min(c[i] for c in co), 2) for i in range(3)]
     print(f"VEHICLE_DONE {name} tris={len(body.data.polygons)} dims={dims} minz={min(c.z for c in co):.3f} slots={sorted({MATS[p.material_index][0] for p in body.data.polygons})}")
     if PREVIEW:
@@ -246,6 +249,7 @@ def build(name, d):
         bpy.data.objects.remove(cam)
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.object.select_all(action="DESELECT"); body.select_set(True)
+    for w in wheels: w.select_set(True)
     bpy.ops.export_scene.fbx(filepath=os.path.abspath(os.path.join(OUT, name + ".fbx")), use_selection=True, object_types={"MESH"},
         apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z", axis_up="Y", bake_space_transform=True, mesh_smooth_type="FACE", path_mode="STRIP")
 

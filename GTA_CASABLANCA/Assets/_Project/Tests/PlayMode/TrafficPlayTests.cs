@@ -48,6 +48,26 @@ namespace GTA.Tests
         }
 
         [UnityTest]
+        public IEnumerator Traffic_WheelsRoll_AndParkedOnesRest()
+        {
+            var near = new List<(VehicleWheels w, Vector3 at, Quaternion a, bool traffic)>();
+            foreach (var c in Object.FindObjectsByType<VehicleController>())
+            {
+                var w = c.GetComponent<VehicleWheels>(); Assert.That(w.Count, Is.EqualTo(4), c.name + ": four wheels of its own");
+                near.Add((w, c.transform.position, w.Get(0).localRotation, c.InTraffic));
+            }
+            int rolling = 0, still = 0, wrong = 0; yield return new WaitForSeconds(2f);
+            foreach (var (w, at, a, traffic) in near)
+            {
+                if (w == null || !w.GetComponentInChildren<MeshRenderer>().isVisible) continue;
+                float d = Vector3.Distance(w.transform.position, at); bool turned = Quaternion.Angle(a, w.Get(0).localRotation) > .5f;
+                if (traffic && d > 3f) { if (turned) rolling++; else wrong++; }
+                else if (!traffic && d < .01f) { if (turned) wrong++; else still++; }
+            }
+            Assert.That(rolling, Is.GreaterThan(0), "cars that drive turn their wheels"); Assert.That(still, Is.GreaterThan(0)); Assert.That(wrong, Is.LessThanOrEqualTo(1), $"{rolling} rolling, {still} at rest");
+        }
+
+        [UnityTest]
         public IEnumerator Carjack_TakesOverATrafficCar()
         {
             TrafficDriver target = null;

@@ -29,6 +29,7 @@ namespace GTA.Vehicles
             new(-0.76f, 0.55f, 1.27f), new(0.76f, 0.55f, 1.27f), new(-0.76f, 0.55f, -1.22f), new(0.76f, 0.55f, -1.22f),
         };
         [SerializeField] float wheelRadius = 0.33f;
+        [SerializeField] int spokes = 5;                // of the modelled rims (VehicleWheels)
         [SerializeField] float restLength = 0.30f;
         [SerializeField] float spring = 38000f;
         [SerializeField] float damper = 4200f;
@@ -85,6 +86,13 @@ namespace GTA.Vehicles
         }
         /// <summary>How fast the tyre rubs over the ground instead of rolling (m/s).</summary>
         public float WheelSlide(int i) => _rb.isKinematic ? 0f : _slide[i];
+        public int Spokes => spokes;
+        /// <summary>Angle of the front wheels (degrees, right positive).</summary>
+        public float SteerAngle => _steerAngle;
+        /// <summary>The handbrake holds the rear wheels while the car still moves.</summary>
+        public bool RearLocked => _handbrake && _hasDriver && !_rb.isKinematic;
+        /// <summary>How far the suspension holds a hub above its place at rest (m).</summary>
+        public float WheelTravel(int i) => wheels[i].y - restLength - wheelRadius + _compression[i];
         public bool IsParked => _rb != null && _rb.isKinematic;
         /// <summary>Driven by the traffic (set by its driver): it has its lights on at night.</summary>
         public bool InTraffic { get; set; }
@@ -98,6 +106,7 @@ namespace GTA.Vehicles
         {
             _rb = GetComponent<Rigidbody>();
             if (GetComponent<VehicleAudio>() == null) gameObject.AddComponent<VehicleAudio>();
+            if (GetComponent<VehicleWheels>() == null) gameObject.AddComponent<VehicleWheels>();
             _rb.mass = Mathf.Max(_rb.mass, 800f);
             _rb.centerOfMass = centerOfMass;
             _rb.interpolation = RigidbodyInterpolation.Interpolate;

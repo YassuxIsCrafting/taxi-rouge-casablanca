@@ -3,6 +3,7 @@ GTA CASABLANCA - what the supercars share (build_hyper.py, build_wedges.py): a s
 turned wheels, ribbons laid on the skin, preview pictures and the FBX export. Works in a scene of its own; the rest of the open file is left alone.
 """
 import bpy, bmesh, math, os
+import importlib, car_wheels; importlib.reload(car_wheels)
 from types import SimpleNamespace
 from mathutils import Vector as V, Matrix
 from mathutils.bvhtree import BVHTree
@@ -50,7 +51,7 @@ def kit(name, colour, crease=34):
         m = bpy.data.materials.get("VEH_" + n) or bpy.data.materials.new("VEH_" + n); m.use_nodes = True; b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         b.inputs["Base Color"].default_value = (*rgb, 1); b.inputs["Roughness"].default_value = rough; b.inputs["Metallic"].default_value = metal
         m.diffuse_color = (*rgb, 1); m.roughness = rough; m.metallic = metal; mats.append(m)
-    objs = []
+    objs = []; wheels = []; calipers = []
     def add(bm, nm="part"):
         me = bpy.data.meshes.new(nm); bm.to_mesh(me); bm.free()
         for m in mats: me.materials.append(m)
@@ -163,9 +164,9 @@ def kit(name, colour, crease=34):
                 else: b.faces.new(cur)
                 prev = cur
             b.faces.new(prev[::-1]); bmesh.ops.recalc_face_normals(b, faces=b.faces); solid(b, mat, Matrix.Identity(4))
-    def wheel(ay, R, w, tr, metal="Silver", spokes=5, fork=.30, band=None, caliper="Paint"):
+    def wheel(ay, R, w, tr, metal="Silver", spokes=5, fork=.30, band=None, caliper="Accent"):
         for s in (1, -1):
-            M = Matrix.Translation((s * tr, ay, R)) @ (Matrix.Identity(4) if s > 0 else Matrix.Rotation(math.pi, 4, "Z")); h = w / 2; r = R * .745
+            M = Matrix.Translation((s * tr, ay, R)) @ (Matrix.Identity(4) if s > 0 else Matrix.Rotation(math.pi, 4, "Z")); h = w / 2; r = R * .745; first = len(objs)
             lathe([(r, -h), (R * .95, -h), (R, -h + .025), (R, h - .025), (R * .95, h), (r, h - .004), (r, -h)], "Tyre", M, 36)
             lathe([(r + .002, h - .006), (r - .004, h + .003), (r - .018, h - .002), (r - .020, h - .075), (r + .002, h - .075), (r + .002, h - .006)], metal, M, 36)
             if band: lathe([(r + .022, h - .003), (r + .020, h + .003), (r + .004, h + .004), (r + .002, h - .003)], band, M, 36)
@@ -181,8 +182,8 @@ def kit(name, colour, crease=34):
                         if prev:
                             for j in range(4): b.faces.new((prev[j], prev[(j + 1) % 4], cur[(j + 1) % 4], cur[j]))
                         prev = cur
-            bmesh.ops.recalc_face_normals(b, faces=b.faces); solid(b, metal, M)
-            box((s * (tr + h - .055), ay + .17, R + .02), (.03, .085, .19), caliper, .012)
+            bmesh.ops.recalc_face_normals(b, faces=b.faces); solid(b, metal, M); wheels.append((objs[first:], (s * tr, ay, R))); del objs[first:]
+            box((s * (tr + h - .055), ay + .17, R + .02), (.03, .085, .19), caliper, .012); calipers.append((objs[first:], (s * tr, ay, R))); del objs[first:]
 
     def finish(out, preview):
         body = k.body; NAME = name; OUT, PREVIEW = out, preview
@@ -193,6 +194,7 @@ def kit(name, colour, crease=34):
         for f in bm.faces: f.smooth = True
         bm.faces.sort(key=lambda f: f.material_index)      # Unity numbers the slots in the order of the faces: the paint first
         bm.to_mesh(me); bm.free()
+        turning = [car_wheels.assemble(parts, hub, scene, crease) for parts, hub in wheels] + [car_wheels.assemble(parts, hub, scene, crease, "Caliper_") for parts, hub in calipers]; car_wheels.attach(body, turning); print(car_wheels.check(body, turning))
         co = [v.co for v in me.vertices]; dims = [round(max(c[i] for c in co) - min(c[i] for c in co), 2) for i in range(3)]
         info = f"VEHICLE_DONE {NAME} tris={len(me.polygons)} dims={dims} minz={min(c.z for c in co):.3f} slots={sorted({MATS[p.material_index][0] for p in me.polygons})}"; print(info)
         if PREVIEW:
@@ -206,9 +208,9 @@ def kit(name, colour, crease=34):
             for o in (sun, cam, floor): bpy.data.objects.remove(o)
         os.makedirs(OUT, exist_ok=True)
         vl = scene.view_layers[0]
-        for o in scene.objects: o.select_set(o is body, view_layer=vl)
+        for o in scene.objects: o.select_set(o is body or o in turning, view_layer=vl)
         vl.objects.active = body
-        with bpy.context.temp_override(scene=scene, view_layer=vl, active_object=body, object=body, selected_objects=[body]):
+        with bpy.context.temp_override(scene=scene, view_layer=vl, active_object=body, object=body, selected_objects=[body] + turning):
             bpy.ops.export_scene.fbx(filepath=os.path.abspath(os.path.join(OUT, NAME + ".fbx")), use_selection=True, object_types={"MESH"},
                 apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z", axis_up="Y", bake_space_transform=True, mesh_smooth_type="FACE", path_mode="STRIP")
         return info

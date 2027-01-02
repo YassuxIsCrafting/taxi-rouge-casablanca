@@ -573,5 +573,18 @@ Limites : prix non réglés sur une longue partie ; intérieurs absents ; touche
 
 57 essais en jeu et 65 essais éditeur passent.
 
+### Roues qui tournent (0.5.0)
+
+| N° | Vérification | Résultat | Preuve |
+|---|---|---|---|
+| 158 | Les 11 voitures ont une carrosserie et quatre roues séparées, centrées sur leur moyeu | ✅ | journal Blender, `Traffic_WheelsRoll_AndParkedOnesRest` |
+| 159 | Au pas, angle de la roue = distance parcourue / rayon ; roues avant braquées, roues arrière droites ; frein à main : arrière bloqué | ✅ | `Wheels_RollWithTheRoad_Steer_AndLock` |
+| 160 | Le trafic fait tourner ses roues, les voitures garées non | ✅ | `Traffic_WheelsRoll_AndParkedOnesRest` |
+| 161 | Hyper : l'étrier de frein traversait la jante braquée ; il braque maintenant avec la roue | ✅ | captures, `roues.png` |
+| 162 | .exe : 42 à 45 images/s en Moyen, comme la 0.4.0 au même endroit ; +60 Mo de mémoire (pièces meublées et roues) ; aucune erreur | ✅ | trois lancements par version, en alternance |
+| 163 | L'essai du flou de vitesse échouait par moments (la traînée dépend des images/s) : cadence fixée, trois passages identiques | ✅ | `SpeedPlayTests` |
+
+Les 59 essais en jeu ont tourné en entier (58 réussis, et le flou de vitesse, corrigé depuis). Après l'étrier : voitures, trafic, variété, police et vitesse relancés. 65 essais éditeur passent.
+
 Défauts trouvés et corrigés : angles salis par l'occlusion ambiante, pièces trop sombres de jour, grain du bois trop marqué, drap qui perçait la couverture.
 Limites : trois plans pour six logements ; la caméra est proche du personnage dans le studio ; touche B essayée par son action, pas au clavier.

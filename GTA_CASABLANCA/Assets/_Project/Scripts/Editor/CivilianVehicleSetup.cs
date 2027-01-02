@@ -27,7 +27,7 @@ namespace GTA.Editor
         {
             public string name, paints; public VehicleCategory category = VehicleCategory.Car;
             public float weight, mass, top, power = 1f, radius, track, front, rear;   // wheels: Blender axles, front = +Z here
-            public float length, width, belt, height, seatZ; public bool parks = true; public float minRoadHalf, camera = 1f; public bool race;
+            public float length, width, belt, height, seatZ; public bool parks = true; public float minRoadHalf, camera = 1f; public bool race; public int spokes = 5;
         }
 
         static readonly Spec[] Specs =
@@ -40,7 +40,7 @@ namespace GTA.Editor
             new() { name = "Bus", weight = .04f, mass = 8000, top = 24, power = .6f, radius = .48f, track = 1.06f, front = 2.75f, rear = -2.55f, length = 9.85f, width = 2.5f, belt = 1.15f, height = 2.88f, seatZ = 3.9f, paints = "BusBlue BusGreen", parks = false, category = VehicleCategory.Bus, camera = 1.9f, minRoadHalf = 6.2f },
             // race cars: never in the traffic, a few parked, two waiting near the start (PlaceRaceCars)
             new() { name = "Lynx", weight = .03f, mass = 1350, top = 100, power = 1.42f, radius = .355f, track = .86f, front = 1.36f, rear = -1.36f, length = 4.62f, width = 2.02f, belt = .90f, height = 1.16f, seatZ = .05f, paints = "LynxRed White HyperBlue", race = true },
-            new() { name = "Vortex", weight = .02f, mass = 1300, top = 106, power = 1.48f, radius = .355f, track = .86f, front = 1.36f, rear = -1.36f, length = 4.66f, width = 2.02f, belt = .90f, height = 1.15f, seatZ = .05f, paints = "VortexGrey White LynxRed", race = true },
+            new() { name = "Vortex", weight = .02f, mass = 1300, top = 106, power = 1.48f, radius = .355f, track = .86f, front = 1.36f, rear = -1.36f, length = 4.66f, width = 2.02f, belt = .90f, height = 1.15f, seatZ = .05f, paints = "VortexGrey White LynxRed", race = true, spokes = 8 },
             // two-tone hypercar (build_hyper.py): the paint is the front half, the rest is always black
             new() { name = "Hyper", weight = .02f, mass = 1500, top = 112, power = 1.50f, radius = .35f, track = .85f, front = 1.37f, rear = -1.34f, length = 4.56f, width = 2.00f, belt = .92f, height = 1.20f, seatZ = -.1f, paints = "HyperBlue LynxRed White", race = true },
         };
@@ -94,12 +94,36 @@ namespace GTA.Editor
             _ => throw new Exception("Unknown material slot " + slot),
         };
 
+        /// <summary>One material for a whole wheel: a strip of swatches, in the order of PALETTE in Tools/Blender/car_wheels.py.</summary>
+        static Material WheelMaterial()
+        {
+            var m = Mat("Car_Wheel", Color.white, 1f, 1f);
+            if (m.GetTexture("_BaseMap") != null && m.GetTexture("_MetallicGlossMap") != null) return m;
+            var parts = Array.ConvertAll(new[] { "VEH_Tyre", "VEH_Chrome", "VEH_Black", "VEH_Gloss", "VEH_Silver", "VEH_Accent" }, Part);
+            m.SetTexture("_BaseMap", Strip("Car_Wheel_BaseColor", true, p => p.GetColor("_BaseColor")));
+            m.SetTexture("_MetallicGlossMap", Strip("Car_Wheel_MetallicSmoothness", false, p => { float v = p.GetFloat("_Metallic"); return new Color(v, v, v, p.GetFloat("_Smoothness")); }));
+            m.EnableKeyword("_METALLICSPECGLOSSMAP"); EditorUtility.SetDirty(m); AssetDatabase.SaveAssets();
+            return AssetDatabase.LoadAssetAtPath<Material>($"{MaterialDir}/Car_Wheel.mat");
+
+            Texture2D Strip(string name, bool srgb, Func<Material, Color> pick)
+            {
+                var path = $"{MaterialDir}/{name}.png"; var t = new Texture2D(parts.Length, 1, TextureFormat.RGBA32, false, !srgb);
+                t.SetPixels(Array.ConvertAll(parts, p => pick(p))); File.WriteAllBytes(path, t.EncodeToPNG()); Object.DestroyImmediate(t);
+                AssetDatabase.ImportAsset(path);
+                var ti = (TextureImporter)AssetImporter.GetAtPath(path);
+                ti.sRGBTexture = srgb; ti.mipmapEnabled = false; ti.filterMode = FilterMode.Point; ti.npotScale = TextureImporterNPOTScale.None; ti.textureCompression = TextureImporterCompression.Uncompressed; ti.wrapMode = TextureWrapMode.Clamp;
+                ti.SaveAndReimport();
+                return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            }
+        }
+
         static Material Mat(string name, Color c, float smooth, float metal)
         {
             var path = $"{MaterialDir}/{name}.mat";
             var m = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (m == null) { m = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(m, path); }
             m.SetColor("_BaseColor", c); m.SetFloat("_Smoothness", smooth); m.SetFloat("_Metallic", metal); m.enableInstancing = true;
+            WeatheredSetup.Finish(m);
             EditorUtility.SetDirty(m);
             return m;
         }
@@ -112,6 +136,7 @@ namespace GTA.Editor
             mi.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
             mi.importCameras = mi.importLights = false; mi.isReadable = false; mi.SaveAndReimport();
 
+            var wheel = WheelMaterial();                     // before anything is instantiated: the first time, it imports its textures
             int layer = LayerMask.NameToLayer(GameLayers.Vehicle);
             var root = new GameObject(s.name) { tag = GameTags.Vehicle, layer = layer };
             root.AddComponent<Rigidbody>().mass = s.mass;
@@ -130,6 +155,9 @@ namespace GTA.Editor
             var mats = mr.sharedMaterials;
             if (mats[0].name != "VEH_Paint") throw new Exception($"{s.name}: slot 0 is {mats[0].name}, expected VEH_Paint");
             mr.sharedMaterials = Array.ConvertAll(mats, m => Part(m.name));
+            var turning = Array.FindAll(visual.GetComponentsInChildren<MeshRenderer>(), r => r.name.StartsWith("Wheel_"));
+            if (mr.transform != visual.transform || turning.Length != 4) throw new Exception($"{s.name}: expected the body at the root and four wheels under it, found {turning.Length}");
+            foreach (var r in visual.GetComponentsInChildren<MeshRenderer>()) if (r != mr) r.sharedMaterial = wheel;
 
             Transform Child(string n, Vector3 p) { var t = new GameObject(n).transform; t.SetParent(root.transform, false); t.localPosition = p; return t; }
             float door = s.width * .5f + .55f, floor = s.name == "Bus" ? .5f : s.belt - .42f;
@@ -148,6 +176,7 @@ namespace GTA.Editor
             var w = so.FindProperty("wheels"); w.arraySize = 4;
             for (int i = 0; i < 4; i++) w.GetArrayElementAtIndex(i).vector3Value = new Vector3(i % 2 == 0 ? -s.track : s.track, axle, i < 2 ? s.front : s.rear);
             so.FindProperty("wheelRadius").floatValue = s.radius;
+            so.FindProperty("spokes").intValue = s.spokes;
             so.FindProperty("restLength").floatValue = rest;
             so.FindProperty("spring").floatValue = spring; so.FindProperty("damper").floatValue = 4200f * k;
             so.FindProperty("maxSpeed").floatValue = s.top;
@@ -169,6 +198,8 @@ namespace GTA.Editor
 
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{PrefabDir}/{s.name}.prefab");
             Object.DestroyImmediate(root);
+            foreach (var r in prefab.GetComponentsInChildren<MeshRenderer>())
+                if (Array.IndexOf(r.sharedMaterials, null) >= 0) throw new Exception($"{s.name}: {r.name} lost a material that was just created. Run the build once more.");
             return prefab;
         }
 

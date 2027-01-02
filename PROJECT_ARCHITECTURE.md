@@ -157,6 +157,11 @@ Player ─ PlayerVehicleInteraction : E → monte dans le véhicule le plus proc
           Move → accélérateur/direction, Jump → frein à main ; caméra : Follow = CameraTarget, rayon 7,5 m, amortissement réduit
 ```
 
+- **Roues** : `VehicleWheels` (ajouté au réveil) prend les quatre objets `Wheel_*` du modèle. Angle = distance parcourue / rayon ; braquage du
+  `VehicleController`, ou lu dans la courbe pour le trafic. Au-delà d'une vitesse, le pas par image est limité (158° / nombre de branches), sinon la jante
+  semblerait tourner à l'envers. Rien n'est calculé pour une voiture garée ou hors champ.
+- **Modèles** : carrosserie à la racine, roues enfants avec l'origine au moyeu (`Tools/Blender/car_wheels.py`). Les roues modélisées ont un seul matériau,
+  `Car_Wheel`, dont la texture est une bande de six couleurs ; celles du taxi gardent la texture Meshy.
 - **Repos** : sans conducteur et immobile 1,5 s, la voiture redevient cinématique (aucun rayon, aucun coût).
 - **Streaming** : à la montée, la voiture est détachée de son secteur et déplacée dans la scène du joueur ;
   `CityRuntime.TakeSpot` empêche qu'un secteur rechargé la fasse réapparaître à son emplacement.

@@ -34,8 +34,15 @@ namespace GTA.Editor
         {
             ("Car_Glass", Surf.Glass, .97f, 0f), ("Car_Lamp", Surf.Glass, .94f, 0f), ("Car_RedLamp", Surf.Glass, .92f, 0f), ("Car_Amber", Surf.Glass, .92f, 0f),
             ("Police_LightOff", Surf.Glass, .92f, 0f), ("Police_LightOn", Surf.Glass, .92f, 0f), ("Car_Chrome", Surf.Glass, .92f, 1f),
-            ("Car_Black", Surf.Plain, .38f, 0f), ("Car_Tyre", Surf.Plain, .12f, 0f), ("Car_Plate", Surf.Paint, .45f, 0f), ("Race_Accent", Surf.Paint, .70f, 0f), ("Hyper_Gloss", Surf.Glass, .93f, .1f), ("Hyper_Silver", Surf.Glass, .85f, .3f), ("Police_Stripe", Surf.Paint, .60f, 0f),
+            ("Car_Black", Surf.Plain, .38f, 0f), ("Car_Tyre", Surf.Plain, .12f, 0f), ("Car_Wheel", Surf.Plain, 1f, 1f), ("Car_Plate", Surf.Paint, .45f, 0f), ("Race_Accent", Surf.Paint, .70f, 0f), ("Hyper_Gloss", Surf.Glass, .93f, .1f), ("Hyper_Silver", Surf.Glass, .85f, .3f), ("Police_Stripe", Surf.Paint, .60f, 0f),
         };
+
+        /// <summary>Gives a part of the cars its look again (the cars' builder writes plain values first).</summary>
+        public static void Finish(Material m)
+        {
+            int k = Array.FindIndex(Parts, p => p.name == m.name); if (k < 0) return;
+            Set(m, Parts[k].surf); m.SetFloat("_Smoothness", Parts[k].smooth); m.SetFloat("_Metallic", Parts[k].metal);
+        }
 
         [MenuItem("GTA/Look/Weather Every Surface")]
         public static string Apply()

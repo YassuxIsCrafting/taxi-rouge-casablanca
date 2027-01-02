@@ -46,3 +46,6 @@ desktop.ini
 # ---- Carte source : les GLB bruts (1,8 Go) restent locaux ; ils entrent dans Git tuile par tuile via Assets/ ----
 Gen-map_export/Meshes_GLB/*.glb
 *.blend1
+
+# Python
+__pycache__/

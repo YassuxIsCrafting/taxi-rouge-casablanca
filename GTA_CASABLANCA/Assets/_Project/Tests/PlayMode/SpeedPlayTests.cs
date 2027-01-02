@@ -109,12 +109,14 @@ namespace GTA.Tests.PlayMode
             _cam = new GameObject("Camera").AddComponent<Camera>(); _made.Add(_cam.gameObject); _cam.fieldOfView = 50; _rt = new RenderTexture(W, H, 24); _made.Add(_rt); _cam.targetTexture = _rt;
             VehicleController.Player = car.GetComponent<VehicleController>();
             var wall = new float[3]; var body = new float[3]; var amount = new float[3]; float[] speeds = { 0f, 15f, 60f };
+            Time.captureDeltaTime = 1f / 30f;                     // the trail depends on the images per second: always the same here
             for (int k = 0; k < 3; k++)
             {
                 float x = 0;
                 for (int i = 0; i < 30; i++) { yield return null; x += speeds[k] * Mathf.Min(Time.deltaTime, 0.1f); car.transform.position = new Vector3(x, 0, 0); _cam.transform.position = new Vector3(x, 1, -6); }
                 yield return new WaitForEndOfFrame(); var p = Picture(); amount[k] = SpeedBlur.Amount; wall[k] = Contrast(p, 30, 180, 60, 300); body[k] = Contrast(p, W / 2 - 40, W / 2 + 40, 150, 210);
             }
+            Time.captureDeltaTime = 0f;
             Debug.Log($"[speed] q{quality}: blur {amount[0]:F2} {amount[1]:F2} {amount[2]:F2}, wall {wall[0]:F3} {wall[1]:F3} {wall[2]:F3}, car {body[0]:F3} {body[1]:F3} {body[2]:F3}");
 #if UNITY_EDITOR
             UnityEditor.ShaderUtil.allowAsyncCompilation = true;
